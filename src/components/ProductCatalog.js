@@ -1,4 +1,5 @@
 import { getProductsByCat, formatPrice } from '../data/products.js';
+import bannerProducts from '../assets/banners/banner-products.jpg';
 
 export function renderProductCatalog(activeCat = 'all', meta = { label: 'Sản phẩm', sub: 'Tất cả sản phẩm chính hãng Ondata' }) {
   const categories = [
@@ -73,7 +74,7 @@ export function renderProductCatalog(activeCat = 'all', meta = { label: 'Sản p
         </nav>
 
         <div class="catalog-hero catalog-hero--photo" id="catalog-hero">
-          <img src="/images/banners/banner-products-v3.jpg" alt="Màn hình Ondata — 3 kích thước cho văn phòng, học tập và giải trí. Full HD, 95% sRGB, VGA + HDMI, bảo hành đến 3 năm." />
+          <img src="${bannerProducts}" alt="Màn hình Ondata — 3 kích thước cho văn phòng, học tập và giải trí. Full HD, 95% sRGB, VGA + HDMI, bảo hành đến 3 năm." />
         </div>
 
         <div class="catalog-layout">
