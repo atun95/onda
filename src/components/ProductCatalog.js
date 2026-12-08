@@ -73,7 +73,7 @@ export function renderProductCatalog(activeCat = 'all', meta = { label: 'Sản p
         </nav>
 
         <div class="catalog-hero catalog-hero--photo" id="catalog-hero">
-          <img src="/images/banners/banner-products.jpg" alt="Sản phẩm màn hình Ondata — hiển thị mượt mà cho văn phòng, học tập và giải trí." />
+          <img src="/images/banners/banner-products.jpg?v=2" alt="Màn hình Ondata — 3 kích thước cho văn phòng, học tập và giải trí. Full HD, 95% sRGB, VGA + HDMI, bảo hành đến 3 năm." />
         </div>
 
         <div class="catalog-layout">
