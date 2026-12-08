@@ -74,7 +74,7 @@ export function renderHomeHero() {
           </aside>
 
           <div class="main-hero-banner main-hero-banner--photo">
-            <img src="/images/banners/banner-home.jpg?v=2" alt="Màn hình Ondata — Hiển thị rõ nét, làm việc hiệu quả. Phân phối chính thức bởi Công ty TNHH Máy tính Xin Chen." />
+            <img src="/images/banners/banner-home-v3.jpg" alt="Màn hình Ondata — Hiển thị rõ nét, làm việc hiệu quả. Phân phối chính thức bởi Công ty TNHH Máy tính Xin Chen." />
             <a class="banner-hotspot" style="left:78.86%;top:15.67%;width:15.5%;height:13.3%" href="tel:0867036698" aria-label="Hotline 0867 036 698">Hotline</a>
             <a class="banner-hotspot" style="left:78.86%;top:37.6%;width:15.5%;height:12.5%" href="tel:0916666804" aria-label="Kinh doanh 0916 666 804">Kinh doanh</a>
             <a class="banner-hotspot" style="left:78.86%;top:57.99%;width:17.36%;height:11.91%" href="/lien-he">Liên hệ báo giá</a>
