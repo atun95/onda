@@ -51,6 +51,30 @@ if (is_file($rootHtaccessFrom) && realpath($rootHtaccessFrom) !== realpath($root
     jsonOut(500, ['ok' => false, 'message' => 'Không chép được .htaccess']);
 }
 
+$indexFrom = $here . '/index.html';
+$indexTo = $liveRoot . '/index.html';
+if (is_file($indexFrom) && realpath($indexFrom) !== realpath($indexTo) && !copy($indexFrom, $indexTo)) {
+    jsonOut(500, ['ok' => false, 'message' => 'Không chép được index.html']);
+}
+
+$assetsFrom = $here . '/assets';
+$assetsTo = $liveRoot . '/assets';
+if (is_dir($assetsFrom) && realpath($assetsFrom) !== realpath($assetsTo)) {
+    if (!is_dir($assetsTo) && !mkdir($assetsTo, 0775, true) && !is_dir($assetsTo)) {
+        jsonOut(500, ['ok' => false, 'message' => 'Không tạo được thư mục assets trên hosting']);
+    }
+    foreach (scandir($assetsFrom) ?: [] as $file) {
+        if ($file === '.' || $file === '..') {
+            continue;
+        }
+        $from = $assetsFrom . '/' . $file;
+        $to = $assetsTo . '/' . $file;
+        if (is_file($from) && !copy($from, $to)) {
+            jsonOut(500, ['ok' => false, 'message' => 'Không chép được assets/' . $file]);
+        }
+    }
+}
+
 $sourceCatalog = $here . '/data/catalog.json';
 $liveCatalog = $dataTarget . '/catalog.json';
 $sourceRows = is_file($sourceCatalog) ? json_decode((string) file_get_contents($sourceCatalog), true) : [];
