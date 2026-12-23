@@ -89,6 +89,11 @@ if ($json === false || file_put_contents($tmp, $json, LOCK_EX) === false || !ren
     jsonOut(500, ['ok' => false, 'message' => 'Không cập nhật được giá sản phẩm']);
 }
 
+$ordersFile = $dataTarget . '/orders.json';
+if (!is_file($ordersFile) && file_put_contents($ordersFile, "[]\n", LOCK_EX) === false) {
+    jsonOut(500, ['ok' => false, 'message' => 'Không tạo được file đơn hàng']);
+}
+
 jsonOut(200, [
     'ok' => true,
     'copied' => $copied,
