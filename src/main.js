@@ -14,11 +14,14 @@ import { renderSupportPage, initSupportPageInteractions } from './components/Sup
 import { renderAboutPage, initAboutPageInteractions } from './components/AboutPage.js';
 import { renderChatBox, initChatBoxInteractions } from './components/ChatBox.js';
 import { renderAdminPage, initAdminPage } from './components/AdminPage.js';
-import { getProductById, getProductsByCat, PRODUCTS, searchProducts } from './data/products.js';
+import { getProductById, getProductsByCat, PRODUCTS, searchProducts, formatPrice, hasPrice } from './data/products.js';
 import { loadCatalog } from './data/catalogStore.js';
+import { addToCart, cartCount as readCartCount, clearCart, removeFromCart, setCartQty } from './data/cart.js';
+import { blockedCartCount, cartLines, renderCartPage, renderCheckoutPage, renderOrderSuccess } from './components/CartPage.js';
 
 /* ── App State ──────────────────────────────────────────── */
-let cartCount = 0;
+let cartCount = readCartCount();
+let lastOrder = null;
 let activeNewsFilter = 'all';
 
 // Map category id → display info used by catalog hero
@@ -101,6 +104,14 @@ function getRoute() {
     return { page: 'support', sub };
   }
 
+  if (path.startsWith('/gio-hang')) {
+    return { page: 'cart' };
+  }
+
+  if (path.startsWith('/dat-hang')) {
+    return { page: 'checkout' };
+  }
+
   if (path.startsWith('/admin')) {
     return { page: 'admin' };
   }
@@ -172,8 +183,118 @@ function initHomeInteractions() {
 }
 
 /* ── Page: Product Detail ───────────────────────────── */
+function refreshCartBadge() {
+  cartCount = readCartCount();
+  const badge = document.getElementById('cart-badge');
+  if (badge) badge.textContent = String(cartCount);
+}
+
+function addProductToCart(id, qty = 1, buyNow = false) {
+  const product = getProductById(id);
+  if (!product || !hasPrice(product)) {
+    showToast('Sản phẩm này đang để giá Liên hệ.');
+    return;
+  }
+  addToCart(product.id, qty);
+  refreshCartBadge();
+  if (buyNow) {
+    navigate('/dat-hang');
+    return;
+  }
+  showToast(`Đã thêm ${product.name} vào giỏ hàng.`);
+}
+window.addProductToCart = addProductToCart;
+
+function initCartPageInteractions() {
+  document.querySelectorAll('[data-qty-minus]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-qty-minus');
+      const line = cartLines().find((item) => item.id === id);
+      if (!line) return;
+      setCartQty(id, line.qty - 1);
+      renderApp();
+    });
+  });
+  document.querySelectorAll('[data-qty-plus]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const id = button.getAttribute('data-qty-plus');
+      const line = cartLines().find((item) => item.id === id);
+      if (!line) return;
+      setCartQty(id, line.qty + 1);
+      renderApp();
+    });
+  });
+  document.querySelectorAll('[data-qty-input]').forEach((input) => {
+    input.addEventListener('change', () => {
+      setCartQty(input.getAttribute('data-qty-input'), input.value);
+      renderApp();
+    });
+  });
+  document.querySelectorAll('[data-remove-cart]').forEach((button) => {
+    button.addEventListener('click', () => {
+      removeFromCart(button.getAttribute('data-remove-cart'));
+      renderApp();
+    });
+  });
+}
+
+function initCheckoutInteractions() {
+  const form = document.getElementById('checkout-form');
+  if (!form) return;
+  const button = form.querySelector('button[type="submit"]');
+  const syncOrderButton = () => {
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const address = form.address.value.trim();
+    button.disabled = !name || !phone || !address;
+  };
+  form.addEventListener('input', syncOrderButton);
+  syncOrderButton();
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const errorBox = document.getElementById('checkout-error');
+    syncOrderButton();
+    if (button.disabled) return;
+    button.disabled = true;
+    if (errorBox) errorBox.hidden = true;
+    try {
+      await loadCatalog();
+      const lines = cartLines();
+      if (!lines.length || blockedCartCount()) {
+        throw new Error('Sản phẩm trong giỏ chưa có giá bán nên chưa đặt hàng được.');
+      }
+      const response = await fetch('/api/order.php', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.value.trim(),
+          phone: form.phone.value.trim(),
+          address: form.address.value.trim(),
+          note: form.note.value.trim(),
+          items: lines.map((line) => ({ id: line.id, qty: line.qty })),
+        }),
+      });
+      const data = await response.json().catch(() => null);
+      if (!data || data.ok !== true) {
+        throw new Error(data?.message || 'Chưa đặt được đơn hàng. Hãy thử lại.');
+      }
+      clearCart();
+      lastOrder = data;
+      navigate('/dat-hang/thanh-cong');
+    } catch (error) {
+      syncOrderButton();
+      if (errorBox) {
+        errorBox.hidden = false;
+        errorBox.textContent = error.message;
+      }
+    }
+  });
+}
+
 function initDetailPageInteractions(product) {
-  initProductDetailInteractions(product);
+  initProductDetailInteractions(product, (item, qty, buyNow) => {
+    addProductToCart(item.id, qty, Boolean(buyNow));
+  });
 
   // Catalog product cards → navigate to detail
   document.querySelectorAll('.catsidebar-link[data-cat]').forEach(link => {
@@ -279,7 +400,7 @@ function initSharedInteractions() {
                 <span class="search-item-name">${p.name}</span>
                 <span class="search-item-cat">${p.badge ? `<span class="search-badge">${p.badge}</span>` : ''} ${getCatName(p.cat)}</span>
               </div>
-              <span class="search-item-price">Liên hệ</span>
+              <span class="search-item-price">${formatPrice(p.price)}</span>
             </div>
           `).join('')}
         `;
@@ -296,7 +417,7 @@ function initSharedInteractions() {
                   <span class="search-item-name">${p.name}</span>
                   <span class="search-item-cat">${p.badge ? `<span class="search-badge">${p.badge}</span>` : ''} ${getCatName(p.cat)}</span>
                 </div>
-                <span class="search-item-price">Liên hệ</span>
+                <span class="search-item-price">${formatPrice(p.price)}</span>
               </div>
             `).join('')}
           `;
@@ -498,10 +619,11 @@ function applyPageSeo(product) {
 }
 
 /* ── Main render ────────────────────────────────────────── */
-function renderApp() {
+async function renderApp() {
   const app = document.querySelector('#app');
   if (!app) return;
 
+  cartCount = readCartCount();
   const route = getRoute();
 
   const isHome    = route.page === 'home';
@@ -511,7 +633,13 @@ function renderApp() {
   const isNews    = route.page === 'news';
   const isContact = route.page === 'contact';
   const isSupport = route.page === 'support';
+  const isCart    = route.page === 'cart';
+  const isCheckout = route.page === 'checkout';
   const isAdmin   = route.page === 'admin';
+
+  if (isCart || isCheckout || isCatalog || isDetail) {
+    await loadCatalog();
+  }
 
   document.body.classList.add('theme-onda-dark');
 
@@ -527,7 +655,7 @@ function renderApp() {
   applyPageSeo(isDetail ? product : null);
 
   app.innerHTML = `
-    ${renderNavbar(cartCount, isAbout || isCatalog || isDetail || isNews || isContact || isSupport)}
+    ${renderNavbar(cartCount, isAbout || isCatalog || isDetail || isNews || isContact || isSupport || isCart || isCheckout)}
     <main id="main-content">
       ${ isHome    ? renderHome()                      : '' }
       ${ isAbout   ? renderAboutPage()                 : '' }
@@ -536,6 +664,8 @@ function renderApp() {
       ${ isNews    ? renderNewsPage(activeNewsFilter)  : '' }
       ${ isContact ? renderContactPage()               : '' }
       ${ isSupport ? renderSupportPage(route.sub)      : '' }
+      ${ isCart    ? renderCartPage()                  : '' }
+      ${ isCheckout ? (window.location.pathname.replace(/\/+$/, '') === '/dat-hang/thanh-cong' && lastOrder ? renderOrderSuccess(lastOrder) : renderCheckoutPage()) : '' }
     </main>
     ${renderFooter()}
     ${renderChatBox()}
@@ -564,6 +694,8 @@ function renderApp() {
   if (isSupport) {
     initSupportPageInteractions(route.sub, showToast);
   }
+  if (isCart) initCartPageInteractions();
+  if (isCheckout) initCheckoutInteractions();
 
   document.getElementById('menu-home')?.classList.toggle('active', isHome);
   document.getElementById('menu-about')?.classList.toggle('active', isAbout);

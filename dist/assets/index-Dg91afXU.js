@@ -1,4 +1,4 @@
-(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))i(s);new MutationObserver(s=>{for(const a of s)if(a.type==="childList")for(const h of a.addedNodes)h.tagName==="LINK"&&h.rel==="modulepreload"&&i(h)}).observe(document,{childList:!0,subtree:!0});function e(s){const a={};return s.integrity&&(a.integrity=s.integrity),s.referrerPolicy&&(a.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?a.credentials="include":s.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function i(s){if(s.ep)return;s.ep=!0;const a=e(s);fetch(s.href,a)}})();function vt(t=0){return`
+(function(){const n=document.createElement("link").relList;if(n&&n.supports&&n.supports("modulepreload"))return;for(const s of document.querySelectorAll('link[rel="modulepreload"]'))i(s);new MutationObserver(s=>{for(const a of s)if(a.type==="childList")for(const c of a.addedNodes)c.tagName==="LINK"&&c.rel==="modulepreload"&&i(c)}).observe(document,{childList:!0,subtree:!0});function e(s){const a={};return s.integrity&&(a.integrity=s.integrity),s.referrerPolicy&&(a.referrerPolicy=s.referrerPolicy),s.crossOrigin==="use-credentials"?a.credentials="include":s.crossOrigin==="anonymous"?a.credentials="omit":a.credentials="same-origin",a}function i(s){if(s.ep)return;s.ep=!0;const a=e(s);fetch(s.href,a)}})();function jt(t=0){return`
     <header class="navbar" id="navbar">
       <div class="nav-container">
         <!-- Top Row: Logo, Search Bar, Icons -->
@@ -43,6 +43,14 @@
               <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                 <path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/>
               </svg>
+            </a>
+            <a href="/gio-hang" class="nav-action-icon nav-cart-link" id="btn-cart" title="Giỏ hàng">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="9" cy="20" r="1.4"/>
+                <circle cx="18" cy="20" r="1.4"/>
+                <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.6a2 2 0 0 0 2-1.6L21 8H7"/>
+              </svg>
+              <span class="cart-badge" id="cart-badge">${t}</span>
             </a>
             <a href="/lien-he" class="nav-quote-pill" id="btn-nav-quote" title="Liên hệ báo giá">
               <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
@@ -112,7 +120,7 @@
         </nav>
       </div>
     </header>
-  `}const bt="/assets/banner-home-GrnpNJbz.jpg";function ft(){return`
+  `}const Kt="/assets/banner-home-GrnpNJbz.jpg";function Ft(){return`
     <section class="home-top-section">
       <div class="container">
         <div class="home-mobile-cats" aria-label="Danh mục">
@@ -187,7 +195,7 @@
           </aside>
 
           <div class="main-hero-banner main-hero-banner--photo">
-            <img src="${bt}" alt="Màn hình Ondata — Hiển thị rõ nét, làm việc hiệu quả. Phân phối chính thức bởi Công ty TNHH Máy tính Xin Chen." />
+            <img src="${Kt}" alt="Màn hình Ondata — Hiển thị rõ nét, làm việc hiệu quả. Phân phối chính thức bởi Công ty TNHH Máy tính Xin Chen." />
             <a class="banner-hotspot" style="left:78.86%;top:15.67%;width:15.5%;height:13.3%" href="tel:0867036698" aria-label="Hotline 0867 036 698">Hotline</a>
             <a class="banner-hotspot" style="left:78.86%;top:37.6%;width:15.5%;height:12.5%" href="tel:0916666804" aria-label="Kinh doanh 0916 666 804">Kinh doanh</a>
             <a class="banner-hotspot" style="left:78.86%;top:57.99%;width:17.36%;height:11.91%" href="/lien-he">Liên hệ báo giá</a>
@@ -239,7 +247,7 @@
         </div>
       </div>
     </section>
-  `}const U=["/images/monitors/monitor-01.png?v=2","/images/monitors/monitor-02.png?v=2"],z=[{id:"aio",name:"Máy tính All-in-one",icon:"aio",desc:"Máy tính tất cả trong một tinh gọn, mạnh mẽ"},{id:"monitor",name:"Màn hình",icon:"monitor",desc:"Hiển thị sắc nét, tần số quét cao, bảo vệ mắt"},{id:"keyboard",name:"Bàn phím",icon:"keyboard",desc:"Bàn phím cơ & công thái học gõ êm mượt"},{id:"mouse",name:"Chuột",icon:"mouse",desc:"Chuột quang học, wireless độ nhạy cao"},{id:"ram",name:"RAM",icon:"ram",desc:"Bộ nhớ DDR4/DDR5 tốc độ cao, đa nhiệm tối ưu"},{id:"accessories",name:"Phụ kiện",icon:"accessories",desc:"Giá treo, hub chuyển đổi, lót chuột cao cấp"}];let H=[{id:"od215100vv",cat:"monitor",name:"Màn hình ONDATA OD215100VV 21.5 inch 100Hz Full HD VA",images:U,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:"Màn hình ONDATA OD215100VV 21.5 inch 100Hz Full HD VA",description:"Màn hình ONDATA OD215100VV 21.5 inch Full HD, 100Hz, tấm nền VA, 95% sRGB, HDMI + VGA, giảm ánh sáng xanh.",keywords:"màn hình ONDATA OD215100VV, màn hình 21.5 inch, màn hình 100Hz, màn hình VA Full HD, màn hình văn phòng, màn hình 95% sRGB, màn hình HDMI VGA"},specs:[{icon:"monitor",label:"Kích thước",value:'21.5" VA Full HD'},{icon:"cpu",label:"Tần số quét",value:"100Hz"},{icon:"gpu",label:"Độ tương phản",value:"3000:1 (Typ.)"},{icon:"ram",label:"Dải màu",value:"95% sRGB"},{icon:"shield",label:"Kết nối",value:"HDMI + VGA"},{icon:"shield",label:"Treo tường",value:"VESA 75×75 mm"}],desc:"Màn hình ONDATA OD215100VV là màn hình LCD 21.5 inch, độ phân giải Full HD 1920×1080, tấm nền VA, tần số quét 100Hz. Màn hình phủ 95% sRGB, có công nghệ giảm ánh sáng xanh và đủ hai cổng HDMI, VGA. Sản phẩm phù hợp cho văn phòng, học tập, giải trí và công việc thiết kế cơ bản.",features:["Tần số quét 100Hz, thao tác mượt hơn màn hình 60Hz","Tấm nền VA, độ tương phản 3000:1","Phủ 95% sRGB, 16.7 triệu màu","HDMI + VGA, hỗ trợ VESA 75×75 mm"],techSpecs:{Model:"OD215100VV","Kích thước":"21.5 inch, tỷ lệ 16:9","Vùng hiển thị":"478.654 (H) × 260.28 (V) mm","Tấm nền / đèn nền":"VA / ELED","Độ phân giải":"1920 × 1080 (Full HD), 102 PPI","Tần số quét":"100Hz","Thời gian phản hồi":"14ms (Typ.)","Độ sáng":"250 cd/m² (Max.)","Độ tương phản":"3000:1 (Typ.)","Dải màu":"95% sRGB (BT.709), 16.7 triệu màu","Góc nhìn":"178° (H) / 178° (V)","Cổng vào":"HDMI + VGA","Nguồn điện":"12V / 2.5A, adapter rời","Công suất":"Tối đa 26W; chờ < 0.5W","Nhiệt độ hoạt động / lưu trữ":"0°C ~ 40°C / -20°C ~ 60°C","Độ ẩm hoạt động / lưu trữ":"10~80% RH / 5~90% (không ngưng tụ)","Chân đế":"Chữ V, cố định",VESA:"75 × 75 mm","Kích thước sản phẩm":"494 × 153 × 367 mm","Kích thước đóng gói":"546 × 93 × 346 mm","Màu vỏ":"Đen"},detailHtml:`
+  `}const lt=["/images/monitors/monitor-01.png?v=2","/images/monitors/monitor-02.png?v=2"],tt=[{id:"aio",name:"Máy tính All-in-one",icon:"aio",desc:"Máy tính tất cả trong một tinh gọn, mạnh mẽ"},{id:"monitor",name:"Màn hình",icon:"monitor",desc:"Hiển thị sắc nét, tần số quét cao, bảo vệ mắt"},{id:"keyboard",name:"Bàn phím",icon:"keyboard",desc:"Bàn phím cơ & công thái học gõ êm mượt"},{id:"mouse",name:"Chuột",icon:"mouse",desc:"Chuột quang học, wireless độ nhạy cao"},{id:"ram",name:"RAM",icon:"ram",desc:"Bộ nhớ DDR4/DDR5 tốc độ cao, đa nhiệm tối ưu"},{id:"accessories",name:"Phụ kiện",icon:"accessories",desc:"Giá treo, hub chuyển đổi, lót chuột cao cấp"}];let q=[{id:"od215100vv",cat:"monitor",name:"Màn hình ONDATA OD215100VV 21.5 inch 100Hz Full HD VA",images:lt,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:"Màn hình ONDATA OD215100VV 21.5 inch 100Hz Full HD VA",description:"Màn hình ONDATA OD215100VV 21.5 inch Full HD, 100Hz, tấm nền VA, 95% sRGB, HDMI + VGA, giảm ánh sáng xanh.",keywords:"màn hình ONDATA OD215100VV, màn hình 21.5 inch, màn hình 100Hz, màn hình VA Full HD, màn hình văn phòng, màn hình 95% sRGB, màn hình HDMI VGA"},specs:[{icon:"monitor",label:"Kích thước",value:'21.5" VA Full HD'},{icon:"cpu",label:"Tần số quét",value:"100Hz"},{icon:"gpu",label:"Độ tương phản",value:"3000:1 (Typ.)"},{icon:"ram",label:"Dải màu",value:"95% sRGB"},{icon:"shield",label:"Kết nối",value:"HDMI + VGA"},{icon:"shield",label:"Treo tường",value:"VESA 75×75 mm"}],desc:"Màn hình ONDATA OD215100VV là màn hình LCD 21.5 inch, độ phân giải Full HD 1920×1080, tấm nền VA, tần số quét 100Hz. Màn hình phủ 95% sRGB, có công nghệ giảm ánh sáng xanh và đủ hai cổng HDMI, VGA. Sản phẩm phù hợp cho văn phòng, học tập, giải trí và công việc thiết kế cơ bản.",features:["Tần số quét 100Hz, thao tác mượt hơn màn hình 60Hz","Tấm nền VA, độ tương phản 3000:1","Phủ 95% sRGB, 16.7 triệu màu","HDMI + VGA, hỗ trợ VESA 75×75 mm"],techSpecs:{Model:"OD215100VV","Kích thước":"21.5 inch, tỷ lệ 16:9","Vùng hiển thị":"478.654 (H) × 260.28 (V) mm","Tấm nền / đèn nền":"VA / ELED","Độ phân giải":"1920 × 1080 (Full HD), 102 PPI","Tần số quét":"100Hz","Thời gian phản hồi":"14ms (Typ.)","Độ sáng":"250 cd/m² (Max.)","Độ tương phản":"3000:1 (Typ.)","Dải màu":"95% sRGB (BT.709), 16.7 triệu màu","Góc nhìn":"178° (H) / 178° (V)","Cổng vào":"HDMI + VGA","Nguồn điện":"12V / 2.5A, adapter rời","Công suất":"Tối đa 26W; chờ < 0.5W","Nhiệt độ hoạt động / lưu trữ":"0°C ~ 40°C / -20°C ~ 60°C","Độ ẩm hoạt động / lưu trữ":"10~80% RH / 5~90% (không ngưng tụ)","Chân đế":"Chữ V, cố định",VESA:"75 × 75 mm","Kích thước sản phẩm":"494 × 153 × 367 mm","Kích thước đóng gói":"546 × 93 × 346 mm","Màu vỏ":"Đen"},detailHtml:`
       <h2>Màn hình ONDATA OD215100VV 21.5 inch Full HD 100Hz tấm nền VA</h2>
       <p>Màn hình ONDATA OD215100VV là màn hình LCD 21.5 inch, độ phân giải Full HD 1920×1080, tấm nền VA, tần số quét 100Hz. Màn hình phủ 95% sRGB, có công nghệ giảm ánh sáng xanh và đủ hai cổng HDMI, VGA. Sản phẩm phù hợp cho văn phòng, học tập, giải trí và công việc thiết kế cơ bản.</p>
       <h3>Vì sao nên chọn màn hình ONDATA OD215100VV?</h3>
@@ -257,7 +265,7 @@
       <p>Cổng HDMI dùng cho máy tính, laptop, đầu thu đời mới. Cổng VGA giúp tận dụng thiết bị đời cũ. Màn hình hỗ trợ chuẩn VESA 75×75mm nên có thể gắn giá treo hoặc tay đỡ để tiết kiệm diện tích bàn.</p>
       <h3>7. Thiết kế gọn, tiết kiệm điện</h3>
       <p>Màn hình màu đen, chân đế cố định hình chữ V. Công suất tối đa 26W, tiêu thụ chờ dưới 0.5W. Đèn báo xanh khi hoạt động, đỏ khi không có tín hiệu hoặc ở chế độ chờ.</p>
-    `},{id:"od238120iv",cat:"monitor",name:'Màn hình ONDATA OD238120IV 23.8" IPS Full HD 120Hz',images:U,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:'Màn hình ONDATA OD238120IV 23.8" IPS Full HD 120Hz',description:"ONDATA OD238120IV màn hình 23.8 inch IPS, Full HD, 120Hz mượt mà, phủ 95% sRGB, HDMI + VGA, hỗ trợ VESA.",keywords:"màn hình ONDATA OD238120IV, màn hình 24 inch 120Hz, màn hình 23.8 inch IPS, màn hình Full HD 120Hz, màn hình văn phòng 24 inch, màn hình ONDATA 120Hz, màn hình máy tính 120Hz giá tốt"},specs:[{icon:"monitor",label:"Kích thước",value:'23.8" IPS Full HD'},{icon:"cpu",label:"Tần số quét",value:"120Hz"},{icon:"gpu",label:"Tấm nền",value:"IPS, góc nhìn 178°"},{icon:"ram",label:"Dải màu",value:"95% sRGB"},{icon:"shield",label:"Kết nối",value:"HDMI + VGA"},{icon:"shield",label:"Treo tường",value:"VESA 75×75 mm"}],desc:"Màn hình ONDATA OD238120IV mang tần số quét 120Hz lên phân khúc màn hình 24 inch phổ thông, kết hợp tấm nền IPS Full HD cho màu sắc đẹp, góc nhìn rộng. Thiết kế viền mỏng, chân đế chữ V gọn gàng và khả năng treo tường VESA 75×75mm giúp máy phù hợp từ bàn làm việc gia đình đến văn phòng, phòng máy và cửa hàng.",features:["Tần số quét 120Hz, mượt hơn thấy rõ so với 60Hz","Tấm nền IPS, góc nhìn 178°","Độ phủ màu 95% sRGB, 16.7 triệu màu","Viền mỏng, VESA 75×75mm, HDMI + VGA"],techSpecs:{Model:"OD238120IV","Kích thước":"23.8 inch, tỷ lệ 16:9","Công nghệ LCD":"IPS, đèn nền DLED","Độ phân giải":"1920 × 1080 (Full HD)","Tần số quét":"120Hz","Độ phủ màu":"95% sRGB (BT.709)","Màu hiển thị":"16.7 triệu màu","Độ sáng":"250 cd/m² (tối đa)","Độ tương phản":"1000:1","Thời gian phản hồi":"14ms (Typ.)","Góc nhìn":"178° (H) / 178° (V)","Vùng hiển thị":"527.04 (H) × 296.46 (V) mm","Cổng kết nối":"Vào: VGA + HDMI; Ra: không có","Nguồn điện":"Adapter ngoài 12V/2.5A","Công suất":"Tối đa 30W; chờ < 0.5W","Nhiệt độ / độ ẩm hoạt động":"0°C ~ 40°C / 10 ~ 80% RH","Nhiệt độ / độ ẩm bảo quản":"-20°C ~ 60°C / 5 ~ 90% (không ngưng tụ)","Chân đế":"Chữ V cố định","Treo tường":"VESA 75×75mm","Kích thước sản phẩm":"539 × 153 × 407 mm","Kích thước đóng gói":"617 × 110 × 406 mm","Màu vỏ":"Đen","Đèn báo":"Xanh: đang hoạt động; đỏ: không tín hiệu hoặc chế độ chờ"},detailHtml:`
+    `},{id:"od238120iv",cat:"monitor",name:'Màn hình ONDATA OD238120IV 23.8" IPS Full HD 120Hz',images:lt,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:'Màn hình ONDATA OD238120IV 23.8" IPS Full HD 120Hz',description:"ONDATA OD238120IV màn hình 23.8 inch IPS, Full HD, 120Hz mượt mà, phủ 95% sRGB, HDMI + VGA, hỗ trợ VESA.",keywords:"màn hình ONDATA OD238120IV, màn hình 24 inch 120Hz, màn hình 23.8 inch IPS, màn hình Full HD 120Hz, màn hình văn phòng 24 inch, màn hình ONDATA 120Hz, màn hình máy tính 120Hz giá tốt"},specs:[{icon:"monitor",label:"Kích thước",value:'23.8" IPS Full HD'},{icon:"cpu",label:"Tần số quét",value:"120Hz"},{icon:"gpu",label:"Tấm nền",value:"IPS, góc nhìn 178°"},{icon:"ram",label:"Dải màu",value:"95% sRGB"},{icon:"shield",label:"Kết nối",value:"HDMI + VGA"},{icon:"shield",label:"Treo tường",value:"VESA 75×75 mm"}],desc:"Màn hình ONDATA OD238120IV mang tần số quét 120Hz lên phân khúc màn hình 24 inch phổ thông, kết hợp tấm nền IPS Full HD cho màu sắc đẹp, góc nhìn rộng. Thiết kế viền mỏng, chân đế chữ V gọn gàng và khả năng treo tường VESA 75×75mm giúp máy phù hợp từ bàn làm việc gia đình đến văn phòng, phòng máy và cửa hàng.",features:["Tần số quét 120Hz, mượt hơn thấy rõ so với 60Hz","Tấm nền IPS, góc nhìn 178°","Độ phủ màu 95% sRGB, 16.7 triệu màu","Viền mỏng, VESA 75×75mm, HDMI + VGA"],techSpecs:{Model:"OD238120IV","Kích thước":"23.8 inch, tỷ lệ 16:9","Công nghệ LCD":"IPS, đèn nền DLED","Độ phân giải":"1920 × 1080 (Full HD)","Tần số quét":"120Hz","Độ phủ màu":"95% sRGB (BT.709)","Màu hiển thị":"16.7 triệu màu","Độ sáng":"250 cd/m² (tối đa)","Độ tương phản":"1000:1","Thời gian phản hồi":"14ms (Typ.)","Góc nhìn":"178° (H) / 178° (V)","Vùng hiển thị":"527.04 (H) × 296.46 (V) mm","Cổng kết nối":"Vào: VGA + HDMI; Ra: không có","Nguồn điện":"Adapter ngoài 12V/2.5A","Công suất":"Tối đa 30W; chờ < 0.5W","Nhiệt độ / độ ẩm hoạt động":"0°C ~ 40°C / 10 ~ 80% RH","Nhiệt độ / độ ẩm bảo quản":"-20°C ~ 60°C / 5 ~ 90% (không ngưng tụ)","Chân đế":"Chữ V cố định","Treo tường":"VESA 75×75mm","Kích thước sản phẩm":"539 × 153 × 407 mm","Kích thước đóng gói":"617 × 110 × 406 mm","Màu vỏ":"Đen","Đèn báo":"Xanh: đang hoạt động; đỏ: không tín hiệu hoặc chế độ chờ"},detailHtml:`
       <h2>Màn hình ONDATA OD238120IV 23.8 inch IPS Full HD 120Hz</h2>
       <p>Đã đến lúc nói lời tạm biệt với màn hình 60Hz. Màn hình ONDATA OD238120IV mang tần số quét 120Hz lên phân khúc màn hình 24 inch phổ thông, kết hợp tấm nền IPS Full HD cho màu sắc đẹp, góc nhìn rộng. Thiết kế viền mỏng, chân đế chữ V gọn gàng và khả năng treo tường VESA 75×75mm giúp máy phù hợp từ bàn làm việc gia đình đến văn phòng, phòng máy và cửa hàng.</p>
       <h3>Vì sao nên chọn màn hình ONDATA OD238120IV?</h3>
@@ -279,7 +287,7 @@
       </ul>
       <h3>Tiết kiệm điện năng</h3>
       <p>Công suất tiêu thụ tối đa 30W, ở chế độ chờ dưới 0.5W. Phù hợp khi trang bị số lượng lớn cho văn phòng, trường học, phòng máy.</p>
-    `},{id:"od270100iv",cat:"monitor",name:"Màn hình ONDATA OD270100IV 27 inch IPS 100Hz Full HD",images:U,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:"Màn hình ONDATA OD270100IV 27 inch IPS 100Hz Full HD",description:"Màn hình ONDATA OD270100IV 27 inch IPS Full HD 100Hz, 95% sRGB, giảm ánh sáng xanh, HDMI + VGA, tặng kèm cáp HDMI.",keywords:"màn hình ONDATA OD270100IV, màn hình 27 inch 100Hz, màn hình IPS 27 inch Full HD, màn hình máy tính 27 inch, màn hình văn phòng 27 inch, màn hình ONDATA chính hãng, màn hình HDMI VGA 27 inch"},specs:[{icon:"monitor",label:"Kích thước",value:'27" IPS Full HD'},{icon:"cpu",label:"Tần số quét",value:"100Hz"},{icon:"gpu",label:"Tấm nền",value:"IPS, góc nhìn 178°"},{icon:"ram",label:"Dải màu",value:"95% sRGB"},{icon:"shield",label:"Kết nối",value:"HDMI + VGA, tặng cáp HDMI"},{icon:"shield",label:"Treo tường",value:"VESA 75×75 mm"}],desc:"Màn hình ONDATA OD270100IV là màn hình 27 inch tấm nền IPS, độ phân giải Full HD 1920×1080, tần số quét 100Hz. Màn hình có độ phủ màu 95% sRGB, công nghệ giảm ánh sáng xanh và kết nối HDMI + VGA, phù hợp cho văn phòng, học tập, thiết kế cơ bản và giải trí hằng ngày.",features:["Tần số quét 100Hz, mượt hơn màn hình 60Hz","Tấm nền IPS, góc nhìn rộng 178°","Dải màu 95% sRGB, màn hình lớn 27 inch","HDMI + VGA, VESA 75×75mm, tặng kèm cáp HDMI"],techSpecs:{Model:"OD270100IV","Kích thước màn hình":"27 inch","Tấm nền / đèn nền":"IPS / DLED","Tỷ lệ khung hình":"16:9","Độ phân giải":"1920×1080 (Full HD)","Tần số quét":"100Hz","Độ sáng":"250 cd/m² (tối đa)","Độ tương phản":"1000:1","Thời gian phản hồi":"14ms (Typ.)","Màu hiển thị":"16.7 triệu màu","Độ phủ màu":"95% sRGB (BT.709)","Góc nhìn":"178° (H) / 178° (V)","Vùng hiển thị":"597.888 (H) × 336.312 (V) mm","Cổng vào":"HDMI + VGA","Cổng ra":"Không có","Nguồn điện":"Adapter ngoài 12V/2.5A","Công suất":"Tối đa 30W; chế độ chờ < 0.5W","Điều khiển":"1 nút điều hướng","Chân đế":"Chữ V, cố định","Chuẩn treo tường":"VESA 75×75mm","Kích thước sản phẩm":"613.3 × 153 × 441 mm","Kích thước đóng gói":"682 × 123 × 440 mm","Màu vỏ":"Đen","Nhiệt độ hoạt động":"0°C ~ 40°C","Độ ẩm hoạt động":"10% ~ 80% RH","Điều kiện lưu trữ":"-20°C ~ 60°C; độ ẩm 5% ~ 90% (không ngưng tụ)"},detailHtml:`
+    `},{id:"od270100iv",cat:"monitor",name:"Màn hình ONDATA OD270100IV 27 inch IPS 100Hz Full HD",images:lt,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:"Màn hình ONDATA OD270100IV 27 inch IPS 100Hz Full HD",description:"Màn hình ONDATA OD270100IV 27 inch IPS Full HD 100Hz, 95% sRGB, giảm ánh sáng xanh, HDMI + VGA, tặng kèm cáp HDMI.",keywords:"màn hình ONDATA OD270100IV, màn hình 27 inch 100Hz, màn hình IPS 27 inch Full HD, màn hình máy tính 27 inch, màn hình văn phòng 27 inch, màn hình ONDATA chính hãng, màn hình HDMI VGA 27 inch"},specs:[{icon:"monitor",label:"Kích thước",value:'27" IPS Full HD'},{icon:"cpu",label:"Tần số quét",value:"100Hz"},{icon:"gpu",label:"Tấm nền",value:"IPS, góc nhìn 178°"},{icon:"ram",label:"Dải màu",value:"95% sRGB"},{icon:"shield",label:"Kết nối",value:"HDMI + VGA, tặng cáp HDMI"},{icon:"shield",label:"Treo tường",value:"VESA 75×75 mm"}],desc:"Màn hình ONDATA OD270100IV là màn hình 27 inch tấm nền IPS, độ phân giải Full HD 1920×1080, tần số quét 100Hz. Màn hình có độ phủ màu 95% sRGB, công nghệ giảm ánh sáng xanh và kết nối HDMI + VGA, phù hợp cho văn phòng, học tập, thiết kế cơ bản và giải trí hằng ngày.",features:["Tần số quét 100Hz, mượt hơn màn hình 60Hz","Tấm nền IPS, góc nhìn rộng 178°","Dải màu 95% sRGB, màn hình lớn 27 inch","HDMI + VGA, VESA 75×75mm, tặng kèm cáp HDMI"],techSpecs:{Model:"OD270100IV","Kích thước màn hình":"27 inch","Tấm nền / đèn nền":"IPS / DLED","Tỷ lệ khung hình":"16:9","Độ phân giải":"1920×1080 (Full HD)","Tần số quét":"100Hz","Độ sáng":"250 cd/m² (tối đa)","Độ tương phản":"1000:1","Thời gian phản hồi":"14ms (Typ.)","Màu hiển thị":"16.7 triệu màu","Độ phủ màu":"95% sRGB (BT.709)","Góc nhìn":"178° (H) / 178° (V)","Vùng hiển thị":"597.888 (H) × 336.312 (V) mm","Cổng vào":"HDMI + VGA","Cổng ra":"Không có","Nguồn điện":"Adapter ngoài 12V/2.5A","Công suất":"Tối đa 30W; chế độ chờ < 0.5W","Điều khiển":"1 nút điều hướng","Chân đế":"Chữ V, cố định","Chuẩn treo tường":"VESA 75×75mm","Kích thước sản phẩm":"613.3 × 153 × 441 mm","Kích thước đóng gói":"682 × 123 × 440 mm","Màu vỏ":"Đen","Nhiệt độ hoạt động":"0°C ~ 40°C","Độ ẩm hoạt động":"10% ~ 80% RH","Điều kiện lưu trữ":"-20°C ~ 60°C; độ ẩm 5% ~ 90% (không ngưng tụ)"},detailHtml:`
       <h2>Màn hình ONDATA OD270100IV 27 inch IPS Full HD 100Hz</h2>
       <p>Màn hình ONDATA OD270100IV là màn hình 27 inch tấm nền IPS, độ phân giải Full HD 1920×1080, tần số quét 100Hz. Màn hình có độ phủ màu 95% sRGB, công nghệ giảm ánh sáng xanh và kết nối HDMI + VGA, phù hợp cho văn phòng, học tập, thiết kế cơ bản và giải trí hằng ngày.</p>
       <p><strong>Giá bán:</strong> Liên hệ – gọi 0916666804 để nhận báo giá cho khách lẻ và đơn hàng số lượng lớn.</p>
@@ -307,7 +315,7 @@
         <li>Sách hướng dẫn sử dụng</li>
       </ul>
       <p>Phụ kiện mua thêm: giá treo tường.</p>
-    `}];function P(t){return t?(t=t.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g,"a"),t=t.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g,"e"),t=t.replace(/ì|í|ị|ỉ|ĩ/g,"i"),t=t.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g,"o"),t=t.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g,"u"),t=t.replace(/ỳ|ý|ỵ|ỷ|ỹ/g,"y"),t=t.replace(/đ/g,"d"),t=t.replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g,"A"),t=t.replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g,"E"),t=t.replace(/Ì|Í|Ị|Ỉ|Ĩ/g,"I"),t=t.replace(/Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g,"O"),t=t.replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g,"U"),t=t.replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g,"Y"),t=t.replace(/Đ/g,"D"),t=t.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g,""),t=t.replace(/\u02C6|\u0306|\u031B/g,""),t.toLowerCase().trim()):""}function nt(t){if(!t||!t.trim())return H;const n=P(t);return H.filter(e=>{const i=P(e.name),s=P(e.cat),a=e.desc?P(e.desc):"",h=e.id.toLowerCase();return i.includes(n)||s.includes(n)||h.includes(n)||a.includes(n)})}function pt(t){return t&&H.find(n=>n.id===t)||null}function yt(t){return!t||t==="all"?H:H.filter(n=>n.cat===t)}function et(t){return"Liên hệ"}function kt(t){H=Array.isArray(t)?t:[]}function wt(t,n){switch(t){case"aio":return`
+    `}];function Z(t){return t?(t=t.replace(/à|á|ạ|ả|ã|â|ầ|ấ|ậ|ẩ|ẫ|ă|ằ|ắ|ặ|ẳ|ẵ/g,"a"),t=t.replace(/è|é|ẹ|ẻ|ẽ|ê|ề|ế|ệ|ể|ễ/g,"e"),t=t.replace(/ì|í|ị|ỉ|ĩ/g,"i"),t=t.replace(/ò|ó|ọ|ỏ|õ|ô|ồ|ố|ộ|ổ|ỗ|ơ|ờ|ớ|ợ|ở|ỡ/g,"o"),t=t.replace(/ù|ú|ụ|ủ|ũ|ư|ừ|ứ|ự|ử|ữ/g,"u"),t=t.replace(/ỳ|ý|ỵ|ỷ|ỹ/g,"y"),t=t.replace(/đ/g,"d"),t=t.replace(/À|Á|Ạ|Ả|Ã|Â|Ầ|Ấ|Ậ|Ẩ|Ẫ|Ă|Ằ|Ắ|Ặ|Ẳ|Ẵ/g,"A"),t=t.replace(/È|É|Ẹ|Ẻ|Ẽ|Ê|Ề|Ế|Ệ|Ể|Ễ/g,"E"),t=t.replace(/Ì|Í|Ị|Ỉ|Ĩ/g,"I"),t=t.replace(/Ò|Ó|Ọ|Ỏ|Õ|Ô|Ồ|Ố|Ộ|Ổ|Ỗ|Ơ|Ờ|Ớ|Ợ|Ở|Ỡ/g,"O"),t=t.replace(/Ù|Ú|Ụ|Ủ|Ũ|Ư|Ừ|Ứ|Ự|Ử|Ữ/g,"U"),t=t.replace(/Ỳ|Ý|Ỵ|Ỷ|Ỹ/g,"Y"),t=t.replace(/Đ/g,"D"),t=t.replace(/\u0300|\u0301|\u0303|\u0309|\u0323/g,""),t=t.replace(/\u02C6|\u0306|\u031B/g,""),t.toLowerCase().trim()):""}function xt(t){if(!t||!t.trim())return q;const n=Z(t);return q.filter(e=>{const i=Z(e.name),s=Z(e.cat),a=e.desc?Z(e.desc):"",c=e.id.toLowerCase();return i.includes(n)||s.includes(n)||c.includes(n)||a.includes(n)})}function ct(t){return t&&q.find(n=>n.id===t)||null}function Wt(t){return!t||t==="all"?q:q.filter(n=>n.cat===t)}function B(t){const n=Number(t)||0;return n<=0?"Liên hệ":`${n.toLocaleString("vi-VN")}đ`}function ut(t){return Number(t==null?void 0:t.price)>0}function Qt(t){q=Array.isArray(t)?t:[]}function Xt(t,n){switch(t){case"aio":return`
         <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
           <rect x="2" y="3" width="20" height="13" rx="2"/>
           <circle cx="12" cy="5" r="0.75" fill="currentColor"/>
@@ -359,19 +367,19 @@
           <circle cx="16" cy="12" r="1.5"/>
           <line x1="12" y1="7" x2="12" y2="17" stroke-dasharray="2 2"/>
         </svg>
-      `}}function xt(t){switch(t){case"aio":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>';case"monitor":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="10.5" y2="17"/><line x1="16" y1="21" x2="13.5" y2="17"/></svg>';case"keyboard":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="7" y1="14" x2="17" y2="14"/></svg>';case"mouse":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>';case"ram":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><line x1="5" y1="16" x2="5" y2="18.5"/><line x1="8" y1="16" x2="8" y2="18.5"/><line x1="11" y1="16" x2="11" y2="18.5"/><line x1="13" y1="16" x2="13" y2="18.5"/><line x1="16" y1="16" x2="16" y2="18.5"/><line x1="19" y1="16" x2="19" y2="18.5"/></svg>';case"accessories":default:return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'}}function Tt(){return`
+      `}}function Ut(t){switch(t){case"aio":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>';case"monitor":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="10.5" y2="17"/><line x1="16" y1="21" x2="13.5" y2="17"/></svg>';case"keyboard":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="7" y1="14" x2="17" y2="14"/></svg>';case"mouse":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>';case"ram":return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><line x1="5" y1="16" x2="5" y2="18.5"/><line x1="8" y1="16" x2="8" y2="18.5"/><line x1="11" y1="16" x2="11" y2="18.5"/><line x1="13" y1="16" x2="13" y2="18.5"/><line x1="16" y1="16" x2="16" y2="18.5"/><line x1="19" y1="16" x2="19" y2="18.5"/></svg>';case"accessories":default:return'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'}}function _t(){return`
     <section class="home-featured-section" id="featured-products">
       <div class="container">
 
 
         <!-- 6 Rows Danh Mục (Mỗi mục 1 hàng 5 sản phẩm) -->
         <div class="featured-categories-rows">
-          ${z.map(n=>{const i=H.filter(s=>s.cat===n.id).slice(0,5).map(s=>{var a;return`
+          ${tt.map(n=>{const i=q.filter(s=>s.cat===n.id).slice(0,5).map(s=>{var a;return`
       <div class="product-item-card" data-id="${s.id}" data-cat="${s.cat}" style="cursor:pointer;">
         ${s.badge?`<span class="badge-tag">${s.badge}</span>`:""}
         <div class="product-thumb-container">
           ${(a=s.images)!=null&&a[0]?`<img class="product-thumb-photo" src="${s.images[0]}" alt="${String(s.name).replace(/"/g,"&quot;")}" />`:`<div class="tech-device-render">
-            ${wt(s.cat,s.name)}
+            ${Xt(s.cat,s.name)}
             <span class="device-label">${s.name.split(" ")[0]} ${s.name.split(" ")[1]||""}</span>
           </div>`}
         </div>
@@ -380,7 +388,7 @@
             ${s.name} <span class="product-ext-icon">↗</span>
           </h3>
           <div class="product-pricing">
-            <span class="current-price" style="color:#527d24;">Liên hệ</span>
+            <span class="current-price" style="color:#527d24;">${B(s.price)}</span>
           </div>
           <div class="product-stars-row">
             <span class="stars-gold">${"★".repeat(Math.floor(s.stars))}${s.stars%1>=.5?"½":""}</span>
@@ -393,7 +401,7 @@
       <div class="home-category-row-block" id="cat-block-${n.id}">
         <div class="section-top-bar">
           <div class="category-header-title-wrap">
-            <span class="category-header-icon">${xt(n.id)}</span>
+            <span class="category-header-icon">${Ut(n.id)}</span>
             <div>
               <h2 class="section-heading">${n.name}</h2>
               <span class="category-header-sub">${n.desc}</span>
@@ -413,7 +421,7 @@
         </div>
       </div>
     </section>
-  `}function Ct(){return`
+  `}function Yt(){return`
     <section class="home-promo-section" id="promo-banner">
       <div class="container">
         <div class="promo-banner-card">
@@ -444,7 +452,7 @@
         </div>
       </div>
     </section>
-  `}function Ht(){return`
+  `}function Zt(){return`
     <footer class="footer" id="footer">
       <div class="container">
         <div class="footer-main-grid">
@@ -521,32 +529,33 @@
         </div>
       </div>
     </footer>
-  `}const At="/assets/banner-products-_kc_DYpm.jpg";function Bt(t="all",n={label:"Sản phẩm",sub:"Tất cả sản phẩm chính hãng Ondata"}){const e=[{id:"aio",label:"Máy tính All-in-one",icon:Mt()},{id:"monitor",label:"Màn hình",icon:Lt()},{id:"keyboard",label:"Bàn phím",icon:Et()},{id:"mouse",label:"Chuột",icon:Dt()},{id:"ram",label:"RAM",icon:St()},{id:"accessories",label:"Phụ kiện",icon:$t()}],i=["Tất cả","Văn phòng","Gaming","Đồ họa","Ultrabook"],s=["Ondata","ASUS","Acer","HP","Lenovo","Dell","Khác"],a=["8GB","16GB","32GB"],h=["Còn hàng","Hết hàng","Đặt hàng"],c=yt(t),u=c.length>0?c.map((r,b)=>{var y;return`
-        <div class="catalog-product-card" id="catalog-product-${r.id}" data-product-id="${r.id}" data-product-cat="${r.cat}" style="cursor:pointer;">
-          ${r.badge?`<span class="badge-tag">${r.badge}</span>`:""}
+  `}const Jt="/assets/banner-products-_kc_DYpm.jpg";function tn(t="all",n={label:"Sản phẩm",sub:"Tất cả sản phẩm chính hãng Ondata"}){const e=[{id:"aio",label:"Máy tính All-in-one",icon:nn()},{id:"monitor",label:"Màn hình",icon:en()},{id:"keyboard",label:"Bàn phím",icon:sn()},{id:"mouse",label:"Chuột",icon:an()},{id:"ram",label:"RAM",icon:cn()},{id:"accessories",label:"Phụ kiện",icon:on()}],i=["Tất cả","Văn phòng","Gaming","Đồ họa","Ultrabook"],s=["Ondata","ASUS","Acer","HP","Lenovo","Dell","Khác"],a=["8GB","16GB","32GB"],c=["Còn hàng","Hết hàng","Đặt hàng"],h=Wt(t),v=h.length>0?h.map((o,f)=>{var u;return`
+        <div class="catalog-product-card" id="catalog-product-${o.id}" data-product-id="${o.id}" data-product-cat="${o.cat}" style="cursor:pointer;">
+          ${o.badge?`<span class="badge-tag">${o.badge}</span>`:""}
           <div class="catalog-product-thumb">
-            ${(y=r.images)!=null&&y[0]?`<img class="catalog-thumb-photo" src="${r.images[0]}" alt="${String(r.name).replace(/"/g,"&quot;")}" />`:`<div class="catalog-thumb-visual">
+            ${(u=o.images)!=null&&u[0]?`<img class="catalog-thumb-photo" src="${o.images[0]}" alt="${String(o.name).replace(/"/g,"&quot;")}" />`:`<div class="catalog-thumb-visual">
               <svg viewBox="0 0 160 110" xmlns="http://www.w3.org/2000/svg" style="width:100%">
                 <defs>
-                  <linearGradient id="cg${b}" x1="0" y1="0" x2="1" y2="1">
+                  <linearGradient id="cg${f}" x1="0" y1="0" x2="1" y2="1">
                     <stop offset="0%" stop-color="#1a2e1d"/>
                     <stop offset="100%" stop-color="#0d1a10"/>
                   </linearGradient>
                 </defs>
-                <rect width="160" height="110" rx="6" fill="url(#cg${b})"/>
+                <rect width="160" height="110" rx="6" fill="url(#cg${f})"/>
                 <ellipse cx="80" cy="55" rx="48" ry="28" fill="#7ea835" opacity=".12"/>
                 <text x="80" y="60" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="13" fill="#7ea835" opacity=".7">ONDATA</text>
               </svg>
             </div>`}
           </div>
           <div class="catalog-product-info">
-            <p class="catalog-product-name">${r.name}</p>
+            <p class="catalog-product-name">${o.name}</p>
             <div class="catalog-product-pricing">
-              <span class="catalog-product-price" style="color:#527d24;">Liên hệ</span>
+              <span class="catalog-product-price" style="color:#527d24;">${B(o.price)}</span>
             </div>
+            ${ut(o)?`<button type="button" class="catalog-add-cart" data-add-cart="${o.id}">Thêm giỏ</button>`:""}
             <div class="catalog-product-stars">
-              <span class="stars-gold">${"★".repeat(Math.floor(r.stars))}${r.stars%1>=.5?"½":""}</span>
-              <span class="reviews-count">(${r.reviews})</span>
+              <span class="stars-gold">${"★".repeat(Math.floor(o.stars))}${o.stars%1>=.5?"½":""}</span>
+              <span class="reviews-count">(${o.reviews})</span>
             </div>
           </div>
         </div>`}).join(""):`<div class="catalog-empty">
@@ -568,7 +577,7 @@
         </nav>
 
         <div class="catalog-hero catalog-hero--photo" id="catalog-hero">
-          <img src="${At}" alt="Màn hình Ondata — 3 kích thước cho văn phòng, học tập và giải trí. Full HD, 95% sRGB, VGA + HDMI, bảo hành đến 3 năm." />
+          <img src="${Jt}" alt="Màn hình Ondata — 3 kích thước cho văn phòng, học tập và giải trí. Full HD, 95% sRGB, VGA + HDMI, bảo hành đến 3 năm." />
         </div>
 
         <div class="catalog-layout">
@@ -584,11 +593,11 @@
               Danh mục sản phẩm
             </div>
             <ul class="catsidebar-menu">
-              ${e.map(r=>`
+              ${e.map(o=>`
                 <li class="catsidebar-item">
-                  <a href="/san-pham/${r.id}" class="catsidebar-link${r.id===t?" catsidebar-link--active":""}" id="cat-${r.id}" data-cat="${r.id}">
-                    <span class="catsidebar-icon">${r.icon}</span>
-                    <span>${r.label}</span>
+                  <a href="/san-pham/${o.id}" class="catsidebar-link${o.id===t?" catsidebar-link--active":""}" id="cat-${o.id}" data-cat="${o.id}">
+                    <span class="catsidebar-icon">${o.icon}</span>
+                    <span>${o.label}</span>
                   </a>
                 </li>
               `).join("")}
@@ -600,9 +609,9 @@
 
             <!-- TYPE FILTER TABS -->
             <div class="catalog-tabs" id="catalog-tabs" role="tablist">
-              ${i.map((r,b)=>`
-                <button class="catalog-tab${b===0?" catalog-tab--active":""}" id="tab-${b}" role="tab" data-tab="${b}">
-                  ${r}
+              ${i.map((o,f)=>`
+                <button class="catalog-tab${f===0?" catalog-tab--active":""}" id="tab-${f}" role="tab" data-tab="${f}">
+                  ${o}
                 </button>
               `).join("")}
             </div>
@@ -657,11 +666,11 @@
                     </svg>
                   </div>
                   <div class="filter-group-body" id="fg-brand">
-                    ${s.map((r,b)=>`
-                      <label class="filter-checkbox" id="filter-brand-${b}">
-                        <input type="checkbox" name="brand" value="${r}">
+                    ${s.map((o,f)=>`
+                      <label class="filter-checkbox" id="filter-brand-${f}">
+                        <input type="checkbox" name="brand" value="${o}">
                         <span class="checkmark"></span>
-                        <span class="filter-label-text">${r}</span>
+                        <span class="filter-label-text">${o}</span>
                       </label>
                     `).join("")}
                   </div>
@@ -675,11 +684,11 @@
                     </svg>
                   </div>
                   <div class="filter-group-body" id="fg-ram">
-                    ${a.map((r,b)=>`
-                      <label class="filter-checkbox" id="filter-ram-${b}">
-                        <input type="checkbox" name="ram" value="${r}">
+                    ${a.map((o,f)=>`
+                      <label class="filter-checkbox" id="filter-ram-${f}">
+                        <input type="checkbox" name="ram" value="${o}">
                         <span class="checkmark"></span>
-                        <span class="filter-label-text">${r}</span>
+                        <span class="filter-label-text">${o}</span>
                       </label>
                     `).join("")}
                   </div>
@@ -693,11 +702,11 @@
                     </svg>
                   </div>
                   <div class="filter-group-body" id="fg-status">
-                    ${h.map((r,b)=>`
-                      <label class="filter-checkbox" id="filter-status-${b}">
-                        <input type="checkbox" name="status" value="${r}">
+                    ${c.map((o,f)=>`
+                      <label class="filter-checkbox" id="filter-status-${f}">
+                        <input type="checkbox" name="status" value="${o}">
                         <span class="checkmark"></span>
-                        <span class="filter-label-text">${r}</span>
+                        <span class="filter-label-text">${o}</span>
                       </label>
                     `).join("")}
                   </div>
@@ -712,7 +721,7 @@
               <!-- PRODUCT GRID -->
               <div class="catalog-products-area" id="catalog-products-area">
                 <div class="catalog-products-grid" id="catalog-products-grid">
-                  ${u}
+                  ${v}
                 </div>
 
                 <!-- PAGINATION -->
@@ -741,7 +750,7 @@
 
       </div><!-- end catalog-container -->
     </section>
-  `}function Mt(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>'}function Lt(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="10.5" y2="17"/><line x1="16" y1="21" x2="13.5" y2="17"/></svg>'}function Et(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="7" y1="14" x2="17" y2="14"/></svg>'}function Dt(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>'}function St(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><line x1="5" y1="16" x2="5" y2="18.5"/><line x1="8" y1="16" x2="8" y2="18.5"/><line x1="11" y1="16" x2="11" y2="18.5"/><line x1="13" y1="16" x2="13" y2="18.5"/><line x1="16" y1="16" x2="16" y2="18.5"/><line x1="19" y1="16" x2="19" y2="18.5"/></svg>'}function $t(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'}function It(){var r,b,y;document.querySelectorAll(".catalog-tab").forEach(f=>{f.addEventListener("click",()=>{document.querySelectorAll(".catalog-tab").forEach(g=>g.classList.remove("catalog-tab--active")),f.classList.add("catalog-tab--active")})});const t=document.getElementById("catalog-filter-toggle"),n=document.getElementById("catalog-filters"),e=()=>{n&&(n.classList.remove("show-mobile"),document.body.classList.remove("filter-open"),t&&t.classList.remove("catalog-filters--open"))};t&&n&&t.addEventListener("click",()=>{if(window.matchMedia("(max-width: 860px)").matches){const g=!n.classList.contains("show-mobile");n.classList.toggle("show-mobile",g),document.body.classList.toggle("filter-open",g),t.classList.toggle("catalog-filters--open",g)}else n.classList.toggle("filters-hidden"),t.classList.toggle("catalog-filters--open")}),(r=document.getElementById("filter-sheet-close"))==null||r.addEventListener("click",()=>{window.matchMedia("(max-width: 860px)").matches?e():n&&(n.classList.add("filters-hidden"),t==null||t.classList.remove("catalog-filters--open"))}),(b=document.getElementById("filter-apply-btn"))==null||b.addEventListener("click",e),(y=document.getElementById("filter-backdrop"))==null||y.addEventListener("click",e),document.querySelectorAll(".filter-group-title").forEach(f=>{f.addEventListener("click",()=>{const g=f.getAttribute("data-group"),p=document.getElementById(`fg-${g}`);p&&(p.classList.toggle("fg-collapsed"),f.classList.toggle("fg-title-collapsed"))})});const i=document.getElementById("filter-reset-btn");i&&i.addEventListener("click",()=>{document.querySelectorAll('.catalog-filters input[type="checkbox"]').forEach(f=>{f.checked=!1})});let s=1;const a=document.querySelectorAll(".page-btn--num"),h=document.getElementById("page-prev"),c=document.getElementById("page-next");function u(f){s=f,a.forEach(g=>{g.classList.toggle("page-btn--active",parseInt(g.dataset.page)===s)}),h&&(h.disabled=s===1),c&&(c.disabled=s===a.length)}a.forEach(f=>f.addEventListener("click",()=>u(parseInt(f.dataset.page)))),h&&h.addEventListener("click",()=>{s>1&&u(s-1)}),c&&c.addEventListener("click",()=>{s<a.length&&u(s+1)}),document.querySelectorAll(".catalog-product-card[data-product-id]").forEach(f=>{f.addEventListener("click",()=>{const g=f.dataset.productId,p=f.dataset.productCat;g&&p&&(window.location.hash=`#/san-pham/${p}/${g}`)})})}function Ot(t){const n={cpu:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>',ram:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8V6M10 8V6M14 8V6M18 8V6M6 16v2M10 16v2M14 16v2M18 16v2"/></svg>',hdd:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M2 12v4c0 3.31 4.48 6 10 6s10-2.69 10-6v-4"/><path d="M15 10h.01"/></svg>',monitor:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>',gpu:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7V5M10 7V5M18 7V5M14 7V5M6 17v2M10 17v2M18 17v2M14 17v2"/></svg>',shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'};return n[t]||n.shield}function F(t){const n=Math.floor(t),e=t%1>=.4;let i="";for(let s=0;s<5;s++)s<n?i+='<svg class="star-icon star-full" width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>':s===n&&e?i+=`
+  `}function nn(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>'}function en(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="10.5" y2="17"/><line x1="16" y1="21" x2="13.5" y2="17"/></svg>'}function sn(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="7" y1="14" x2="17" y2="14"/></svg>'}function an(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>'}function cn(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><line x1="5" y1="16" x2="5" y2="18.5"/><line x1="8" y1="16" x2="8" y2="18.5"/><line x1="11" y1="16" x2="11" y2="18.5"/><line x1="13" y1="16" x2="13" y2="18.5"/><line x1="16" y1="16" x2="16" y2="18.5"/><line x1="19" y1="16" x2="19" y2="18.5"/></svg>'}function on(){return'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'}function hn(){var o,f,u;document.querySelectorAll(".catalog-tab").forEach(p=>{p.addEventListener("click",()=>{document.querySelectorAll(".catalog-tab").forEach(r=>r.classList.remove("catalog-tab--active")),p.classList.add("catalog-tab--active")})});const t=document.getElementById("catalog-filter-toggle"),n=document.getElementById("catalog-filters"),e=()=>{n&&(n.classList.remove("show-mobile"),document.body.classList.remove("filter-open"),t&&t.classList.remove("catalog-filters--open"))};t&&n&&t.addEventListener("click",()=>{if(window.matchMedia("(max-width: 860px)").matches){const r=!n.classList.contains("show-mobile");n.classList.toggle("show-mobile",r),document.body.classList.toggle("filter-open",r),t.classList.toggle("catalog-filters--open",r)}else n.classList.toggle("filters-hidden"),t.classList.toggle("catalog-filters--open")}),(o=document.getElementById("filter-sheet-close"))==null||o.addEventListener("click",()=>{window.matchMedia("(max-width: 860px)").matches?e():n&&(n.classList.add("filters-hidden"),t==null||t.classList.remove("catalog-filters--open"))}),(f=document.getElementById("filter-apply-btn"))==null||f.addEventListener("click",e),(u=document.getElementById("filter-backdrop"))==null||u.addEventListener("click",e),document.querySelectorAll(".filter-group-title").forEach(p=>{p.addEventListener("click",()=>{const r=p.getAttribute("data-group"),d=document.getElementById(`fg-${r}`);d&&(d.classList.toggle("fg-collapsed"),p.classList.toggle("fg-title-collapsed"))})});const i=document.getElementById("filter-reset-btn");i&&i.addEventListener("click",()=>{document.querySelectorAll('.catalog-filters input[type="checkbox"]').forEach(p=>{p.checked=!1})});let s=1;const a=document.querySelectorAll(".page-btn--num"),c=document.getElementById("page-prev"),h=document.getElementById("page-next");function v(p){s=p,a.forEach(r=>{r.classList.toggle("page-btn--active",parseInt(r.dataset.page)===s)}),c&&(c.disabled=s===1),h&&(h.disabled=s===a.length)}a.forEach(p=>p.addEventListener("click",()=>v(parseInt(p.dataset.page)))),c&&c.addEventListener("click",()=>{s>1&&v(s-1)}),h&&h.addEventListener("click",()=>{s<a.length&&v(s+1)}),document.querySelectorAll(".catalog-product-card[data-product-id]").forEach(p=>{p.addEventListener("click",()=>{const r=p.dataset.productId,d=p.dataset.productCat;r&&d&&(window.location.hash=`#/san-pham/${d}/${r}`)})}),document.querySelectorAll("[data-add-cart]").forEach(p=>{p.addEventListener("click",r=>{r.preventDefault(),r.stopPropagation();const d=p.getAttribute("data-add-cart");d&&typeof window.addProductToCart=="function"&&window.addProductToCart(d,1)})})}function ln(t){const n={cpu:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v2M15 2v2M9 20v2M15 20v2M2 9h2M2 15h2M20 9h2M20 15h2"/></svg>',ram:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="8" width="20" height="8" rx="1"/><path d="M6 8V6M10 8V6M14 8V6M18 8V6M6 16v2M10 16v2M14 16v2M18 16v2"/></svg>',hdd:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="6"/><path d="M2 12v4c0 3.31 4.48 6 10 6s10-2.69 10-6v-4"/><path d="M15 10h.01"/></svg>',monitor:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><polyline points="8 21 12 17 16 21"/></svg>',gpu:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="7" width="20" height="10" rx="2"/><path d="M6 7V5M10 7V5M18 7V5M14 7V5M6 17v2M10 17v2M18 17v2M14 17v2"/></svg>',shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>'};return n[t]||n.shield}function it(t){const n=Math.floor(t),e=t%1>=.4;let i="";for(let s=0;s<5;s++)s<n?i+='<svg class="star-icon star-full" width="16" height="16" viewBox="0 0 24 24" fill="#f59e0b" stroke="#f59e0b"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>':s===n&&e?i+=`
         <svg class="star-icon star-half" width="16" height="16" viewBox="0 0 24 24">
           <defs>
             <linearGradient id="half-star">
@@ -750,7 +759,7 @@
             </linearGradient>
           </defs>
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" fill="url(#half-star)"/>
-        </svg>`:i+='<svg class="star-icon star-empty" width="16" height="16" viewBox="0 0 24 24" fill="#e5e7eb" stroke="#d1d5db"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';return i}function Z(t=0,n="Laptop Ondata Pro 15"){switch(t){case 0:return`
+        </svg>`:i+='<svg class="star-icon star-empty" width="16" height="16" viewBox="0 0 24 24" fill="#e5e7eb" stroke="#d1d5db"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>';return i}function mt(t=0,n="Laptop Ondata Pro 15"){switch(t){case 0:return`
         <svg viewBox="0 0 540 380" xmlns="http://www.w3.org/2000/svg" class="pd-hero-svg">
           <defs>
             <!-- Screen wallpaper: Ondata elegant green wave -->
@@ -945,21 +954,21 @@
           <!-- Large trackpad -->
           <rect x="180" y="255" width="180" height="72" rx="6" fill="#c7d2cb" stroke="#8d9d93" stroke-width="1.2"/>
           <text x="270" y="295" text-anchor="middle" font-family="'Outfit',sans-serif" font-size="11" fill="#78887e" font-weight="600">Precision Touchpad</text>
-        </svg>`;default:return""}}function Nt(t){return String(t??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}function J(t,n,e){return`<img class="${e}" src="${t}" alt="${Nt(n)}" />`}function it(t,n=!1,e=null){var s;if((s=e==null?void 0:e.images)!=null&&s.length){const a=`Ảnh ${t+1}`;return`
+        </svg>`;default:return""}}function rn(t){return String(t??"").replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}function vt(t,n,e){return`<img class="${e}" src="${t}" alt="${rn(n)}" />`}function Tt(t,n=!1,e=null){var s;if((s=e==null?void 0:e.images)!=null&&s.length){const a=`Ảnh ${t+1}`;return`
       <button class="pd-thumb-btn pd-thumb-btn--photo${n?" pd-thumb-btn--active":""}" data-thumb="${t}" aria-label="${a}">
         <div class="pd-thumb-mini-preview">
-          ${J(e.images[t],e.name,"pd-thumb-photo")}
+          ${vt(e.images[t],e.name,"pd-thumb-photo")}
         </div>
         <span class="pd-thumb-caption">${a}</span>
       </button>
     `}const i=["Chính diện","Góc nghiêng","Mặt lưng","Cạnh bên","Bàn phím"];return`
     <button class="pd-thumb-btn${n?" pd-thumb-btn--active":""}" data-thumb="${t}" aria-label="${i[t]}">
       <div class="pd-thumb-mini-preview">
-        ${Z(t)}
+        ${mt(t)}
       </div>
       <span class="pd-thumb-caption">${i[t]}</span>
     </button>
-  `}function Vt(t){if(!t)return`
+  `}function dn(t){if(!t)return`
       <section class="pd-page">
         <div class="pd-container">
           <div class="pd-not-found">
@@ -969,27 +978,27 @@
           </div>
         </div>
       </section>
-    `;et(t.price),t.oldPrice&&et(t.oldPrice),t.discount||t.oldPrice&&Math.round((1-t.price/t.oldPrice)*100);const n=(t.specs||[]).map(c=>`
+    `;const n=B(t.price),e=t.oldPrice?B(t.oldPrice):"";t.discount||t.oldPrice&&Math.round((1-t.price/t.oldPrice)*100);const i=(t.specs||[]).map(o=>`
     <li class="pd-spec-item">
-      <span class="pd-spec-icon">${Ot(c.icon)}</span>
-      <span class="pd-spec-label">${c.label}:</span>
-      <span class="pd-spec-val">${c.value}</span>
+      <span class="pd-spec-icon">${ln(o.icon)}</span>
+      <span class="pd-spec-label">${o.label}:</span>
+      <span class="pd-spec-val">${o.value}</span>
     </li>
-  `).join(""),e=Object.entries(t.techSpecs||{}).map(([c,u])=>`
+  `).join(""),s=Object.entries(t.techSpecs||{}).map(([o,f])=>`
     <tr class="pd-ts-row">
-      <td class="pd-ts-key">${c}</td>
-      <td class="pd-ts-val">${u}</td>
+      <td class="pd-ts-key">${o}</td>
+      <td class="pd-ts-val">${f}</td>
     </tr>
-  `).join(""),i=(t.features||[]).map(c=>`
+  `).join(""),a=(t.features||[]).map(o=>`
     <li class="pd-feature-item">
       <span class="pd-check-icon">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#527d24" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
           <polyline points="20 6 9 17 4 12"/>
         </svg>
       </span>
-      <span class="pd-feature-text">${c}</span>
+      <span class="pd-feature-text">${o}</span>
     </li>
-  `).join(""),s=Array.isArray(t.images)&&t.images.length>0,a=s?t.images.map((c,u)=>it(u,u===0,t)).join(""):[0,1,2,3,4].map(c=>it(c,c===0)).join(""),h=s?J(t.images[0],t.name,"pd-hero-photo"):Z(0,t.name);return`
+  `).join(""),c=Array.isArray(t.images)&&t.images.length>0,h=c?t.images.map((o,f)=>Tt(f,f===0,t)).join(""):[0,1,2,3,4].map(o=>Tt(o,o===0)).join(""),v=c?vt(t.images[0],t.name,"pd-hero-photo"):mt(0,t.name);return`
     <section class="pd-page" id="pd-page">
       <div class="pd-container">
 
@@ -1010,13 +1019,13 @@
             <div class="pd-gallery-col">
               <div class="pd-hero-preview-box" id="pd-hero-preview-box">
                 <div class="pd-hero-art" id="pd-hero-art">
-                  ${h}
+                  ${v}
                 </div>
               </div>
 
               <!-- Thumbnails carousel row -->
               <div class="pd-thumbs-bar" id="pd-thumbs-bar">
-                ${a}
+                ${h}
               </div>
             </div>
 
@@ -1027,24 +1036,32 @@
               <!-- Rating row -->
               <div class="pd-rating-row">
                 <div class="pd-stars-wrap">
-                  ${F(t.stars||4.5)}
+                  ${it(t.stars||4.5)}
                 </div>
                 <span class="pd-rating-count">(${t.reviews??24} đánh giá)</span>
                 ${t.badge?`<span class="pd-top-badge">${t.badge}</span>`:""}
               </div>
 
-              <!-- Price section: Liên hệ -->
               <div class="pd-pricing-box">
-                <span class="pd-price" id="pd-price">Liên hệ</span>
+                <span class="pd-price" id="pd-price">${n}</span>
+                ${t.oldPrice>t.price&&t.price>0?`<span class="pd-old-price">${e}</span>`:""}
               </div>
 
               <!-- Key Specs List with Grey Icons -->
               <ul class="pd-specs-list">
-                ${n}
+                ${i}
               </ul>
 
-              <!-- Actions: Liên hệ báo giá & Hotline (k bán lẻ) -->
               <div class="pd-actions-group">
+                ${t.price>0?`
+                <div class="pd-qty-control">
+                  <button type="button" class="pd-qty-btn" id="pd-qty-minus" aria-label="Giảm số lượng">−</button>
+                  <input class="pd-qty-field" id="pd-qty-input" type="number" min="1" max="99" value="1" aria-label="Số lượng">
+                  <button type="button" class="pd-qty-btn" id="pd-qty-plus" aria-label="Tăng số lượng">+</button>
+                </div>
+                <button type="button" class="pd-btn-cart" id="pd-btn-cart">Thêm vào giỏ</button>
+                <button type="button" class="pd-btn-buy" id="pd-btn-buy">Mua ngay</button>
+                `:`
                 <a href="/lien-he" class="pd-btn-quote" id="pd-btn-quote">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -1058,6 +1075,7 @@
                   </svg>
                   <span>Hotline: 0867036698</span>
                 </a>
+                `}
               </div>
 
             </div>
@@ -1074,8 +1092,8 @@
               </svg>
             </div>
             <div class="pd-trust-text">
-              <h4 class="pd-trust-title">Miễn phí giao hàng toàn quốc</h4>
-              <p class="pd-trust-sub">Cho đơn hàng từ 1.000.000đ</p>
+              <h4 class="pd-trust-title">Phí giao hàng</h4>
+              <p class="pd-trust-sub">Từ 1.000.000đ miễn phí, dưới mức này chờ xác nhận</p>
             </div>
           </div>
 
@@ -1132,7 +1150,7 @@
                 <div class="pd-article">${t.detailHtml}</div>
               `:`
                 <ul class="pd-features-list">
-                  ${i}
+                  ${a}
                 </ul>
                 <div class="pd-editorial-block">
                   <h3 class="pd-editorial-title">Đặc điểm nổi bật của ${t.name}</h3>
@@ -1145,7 +1163,7 @@
             <div class="pd-panel pd-panel--hidden" id="pd-panel-tech" role="tabpanel">
               <table class="pd-tech-table">
                 <tbody>
-                  ${e}
+                  ${s}
                 </tbody>
               </table>
             </div>
@@ -1155,7 +1173,7 @@
               <div class="pd-reviews-summary">
                 <div class="pd-score-box">
                   <div class="pd-big-score">${t.stars||4.5}</div>
-                  <div class="pd-stars-wrap">${F(t.stars||4.5)}</div>
+                  <div class="pd-stars-wrap">${it(t.stars||4.5)}</div>
                   <span class="pd-score-sub">${t.reviews??24} đánh giá từ khách hàng</span>
                 </div>
 
@@ -1201,7 +1219,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="pd-stars-wrap">${F(5)}</div>
+                  <div class="pd-stars-wrap">${it(5)}</div>
                   <p class="pd-review-comment">Máy chạy rất êm và mát, mở chục tab Chrome và code visual studio không hề bị giật lag. Màn hình màu sắc đẹp, pin dùng được tầm 8 tiếng văn phòng. Đáng giá từng đồng!</p>
                 </div>
 
@@ -1216,7 +1234,7 @@
                       </div>
                     </div>
                   </div>
-                  <div class="pd-stars-wrap">${F(5)}</div>
+                  <div class="pd-stars-wrap">${it(5)}</div>
                   <p class="pd-review-comment">Giao hàng cực kỳ nhanh, đóng gói cẩn thận có xốp chống sốc dày. Máy nhẹ hơn tưởng tượng, bàn phím gõ nảy và êm tay. Nhân viên tư vấn kỹ càng.</p>
                 </div>
               </div>
@@ -1227,12 +1245,12 @@
 
       </div>
     </section>
-  `}function qt(t,n){var y,f;if(!t)return;const e=document.querySelectorAll(".pd-thumb-btn"),i=document.getElementById("pd-hero-art");e.forEach(g=>{g.addEventListener("click",()=>{const p=parseInt(g.dataset.thumb,10);e.forEach(m=>m.classList.remove("pd-thumb-btn--active")),g.classList.add("pd-thumb-btn--active"),i&&(i.style.opacity="0",i.style.transform="scale(0.96)",setTimeout(()=>{var m;i.innerHTML=(m=t.images)!=null&&m[p]?J(t.images[p],t.name,"pd-hero-photo"):Z(p,t.name),i.style.opacity="1",i.style.transform="scale(1)"},160))})});const s=document.getElementById("pd-qty-input"),a=document.getElementById("pd-qty-minus"),h=document.getElementById("pd-qty-plus");s&&a&&h&&(a.addEventListener("click",()=>{let g=parseInt(s.value,10)||1;g>1&&(s.value=g-1)}),h.addEventListener("click",()=>{let g=parseInt(s.value,10)||1;g<99&&(s.value=g+1)}),s.addEventListener("change",()=>{let g=parseInt(s.value,10)||1;g<1&&(g=1),g>99&&(g=99),s.value=g}));const c=document.getElementById("pd-btn-cart");c&&c.addEventListener("click",()=>{parseInt(s==null?void 0:s.value,10);const g=c.innerHTML;c.classList.add("pd-btn-cart--added"),c.innerHTML=`
+  `}function pn(t,n){var u,p;if(!t)return;const e=document.querySelectorAll(".pd-thumb-btn"),i=document.getElementById("pd-hero-art");e.forEach(r=>{r.addEventListener("click",()=>{const d=parseInt(r.dataset.thumb,10);e.forEach(m=>m.classList.remove("pd-thumb-btn--active")),r.classList.add("pd-thumb-btn--active"),i&&(i.style.opacity="0",i.style.transform="scale(0.96)",setTimeout(()=>{var m;i.innerHTML=(m=t.images)!=null&&m[d]?vt(t.images[d],t.name,"pd-hero-photo"):mt(d,t.name),i.style.opacity="1",i.style.transform="scale(1)"},160))})});const s=document.getElementById("pd-qty-input"),a=document.getElementById("pd-qty-minus"),c=document.getElementById("pd-qty-plus");s&&a&&c&&(a.addEventListener("click",()=>{let r=parseInt(s.value,10)||1;r>1&&(s.value=r-1)}),c.addEventListener("click",()=>{let r=parseInt(s.value,10)||1;r<99&&(s.value=r+1)}),s.addEventListener("change",()=>{let r=parseInt(s.value,10)||1;r<1&&(r=1),r>99&&(r=99),s.value=r}));const h=document.getElementById("pd-btn-cart");h&&h.addEventListener("click",()=>{const r=parseInt(s==null?void 0:s.value,10)||1;n&&n(t,r);const d=h.innerHTML;h.classList.add("pd-btn-cart--added"),h.innerHTML=`
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
           <polyline points="20 6 9 17 4 12"/>
         </svg>
         <span>Đã thêm vào giỏ!</span>
-      `,setTimeout(()=>{c.classList.remove("pd-btn-cart--added"),c.innerHTML=g},2e3)});const u=document.getElementById("pd-btn-buy");u&&u.addEventListener("click",()=>{parseInt(s==null?void 0:s.value,10)});const r=document.querySelectorAll(".pd-tab-btn"),b=document.querySelectorAll(".pd-panel");r.forEach(g=>{g.addEventListener("click",()=>{r.forEach(m=>{m.classList.remove("pd-tab-btn--active"),m.setAttribute("aria-selected","false")}),g.classList.add("pd-tab-btn--active"),g.setAttribute("aria-selected","true");const p=g.dataset.tab;b.forEach(m=>{const k=m.id===`pd-panel-${p}`;m.classList.toggle("pd-panel--hidden",!k)})})}),(y=document.getElementById("pd-crumb-home"))==null||y.addEventListener("click",g=>{g.preventDefault(),window.location.hash="#/"}),(f=document.getElementById("pd-crumb-cat"))==null||f.addEventListener("click",g=>{g.preventDefault(),window.location.hash=`#/san-pham/${t.cat}`})}const Pt=[{id:"all",label:"Tất cả"},{id:"buying-guide",label:"Tư vấn chọn mua"},{id:"tips",label:"Hướng dẫn sử dụng"},{id:"trends",label:"Xu hướng công nghệ"}],W=[{id:"chon-laptop-sinh-vien",featured:!0,category:"buying-guide",categoryLabel:"Tư vấn chọn mua",title:"Cách chọn laptop phù hợp cho sinh viên",date:"08/10/2025",readTime:"5 phút đọc",summary:"Tổng hợp kinh nghiệm chọn mua laptop tối ưu theo ngành học: Kinh tế, CNTT, Thiết kế đồ họa và Y dược với mức ngân sách hợp lý nhất.",content:`
+      `,setTimeout(()=>{h.classList.remove("pd-btn-cart--added"),h.innerHTML=d},2e3)});const v=document.getElementById("pd-btn-buy");v&&v.addEventListener("click",()=>{const r=parseInt(s==null?void 0:s.value,10)||1;n&&n(t,r,!0)});const o=document.querySelectorAll(".pd-tab-btn"),f=document.querySelectorAll(".pd-panel");o.forEach(r=>{r.addEventListener("click",()=>{o.forEach(m=>{m.classList.remove("pd-tab-btn--active"),m.setAttribute("aria-selected","false")}),r.classList.add("pd-tab-btn--active"),r.setAttribute("aria-selected","true");const d=r.dataset.tab;f.forEach(m=>{const x=m.id===`pd-panel-${d}`;m.classList.toggle("pd-panel--hidden",!x)})})}),(u=document.getElementById("pd-crumb-home"))==null||u.addEventListener("click",r=>{r.preventDefault(),window.location.hash="#/"}),(p=document.getElementById("pd-crumb-cat"))==null||p.addEventListener("click",r=>{r.preventDefault(),window.location.hash=`#/san-pham/${t.cat}`})}const gn=[{id:"all",label:"Tất cả"},{id:"buying-guide",label:"Tư vấn chọn mua"},{id:"tips",label:"Hướng dẫn sử dụng"},{id:"trends",label:"Xu hướng công nghệ"}],st=[{id:"chon-laptop-sinh-vien",featured:!0,category:"buying-guide",categoryLabel:"Tư vấn chọn mua",title:"Cách chọn laptop phù hợp cho sinh viên",date:"08/10/2025",readTime:"5 phút đọc",summary:"Tổng hợp kinh nghiệm chọn mua laptop tối ưu theo ngành học: Kinh tế, CNTT, Thiết kế đồ họa và Y dược với mức ngân sách hợp lý nhất.",content:`
       <p>Bước vào giảng đường đại học, một chiếc laptop phù hợp là người bạn đồng hành không thể thiếu. Tùy thuộc vào ngành học và nhu cầu sử dụng thực tế, sinh viên cần cân nhắc các yếu tố then chốt như CPU, RAM, thời lượng pin và trọng lượng máy.</p>
       <h3>1. Xác định nhu cầu theo chuyên ngành</h3>
       <p>• <strong>Khối Kinh tế, Xã hội, Ngôn ngữ:</strong> Ưu tiên laptop mỏng nhẹ dưới 1.5kg, pin từ 8-10 tiếng, cấu hình Core i3/i5 hoặc Ryzen 5, RAM 8GB - 16GB để phục vụ soạn thảo văn bản, làm slide và thuyết trình.</p>
@@ -1256,7 +1274,7 @@
       <p>Khi build PC hoặc nâng cấp laptop, người dùng thường băn khoăn liệu DDR5 đã thực sự cần thiết hay DDR4 vẫn còn đủ dùng:</p>
       <p>• <strong>Băng thông và tốc độ:</strong> DDR5 khởi điểm ở mức 4800MHz - 6400MHz, gần gấp đôi so với chuẩn DDR4 3200MHz, giúp giải quyết các tác vụ render video 4K và nạp texture game nhanh hơn đáng kể.</p>
       <p>• <strong>Mức giá và độ tương thích:</strong> Hiện nay giá RAM DDR5 đã hạ nhiệt rất nhiều và tiệm cận với DDR4, khiến đây trở thành sự lựa chọn đầu tư dài hạn thông minh cho các dàn máy mới thế hệ 13 và 14.</p>
-    `}];function st(t,n=!1){if(n)return`
+    `}];function Ct(t,n=!1){if(n)return`
       <svg viewBox="0 0 900 420" xmlns="http://www.w3.org/2000/svg" class="news-art-svg" style="width:100%;height:100%;object-fit:cover;display:block;">
         <defs>
           <!-- Room background -->
@@ -1405,21 +1423,21 @@
           <line x1="45" y1="109" x2="195" y2="109" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4,2"/>
           <text x="52" y="100" font-family="'Outfit',sans-serif" font-size="10" font-weight="700" fill="#94a3b8">DDR4 3200MHz</text>
         </svg>
-      `;default:return""}}function Gt(t="all"){const n=W.find(c=>c.featured)||W[0],e=W.filter(c=>!c.featured),i=Pt.map(c=>`
+      `;default:return""}}function un(t="all"){const n=st.find(h=>h.featured)||st[0],e=st.filter(h=>!h.featured),i=gn.map(h=>`
     <button 
-      class="news-filter-btn${c.id===t?" news-filter-btn--active":""}" 
-      data-filter="${c.id}"
-      id="filter-btn-${c.id}"
+      class="news-filter-btn${h.id===t?" news-filter-btn--active":""}" 
+      data-filter="${h.id}"
+      id="filter-btn-${h.id}"
     >
-      ${c.label}
+      ${h.label}
     </button>
-  `).join(""),s=t==="all"?e:e.filter(c=>c.category===t),a=t==="all"||n.category===t,h=s.length>0?s.map(c=>`
-        <article class="news-list-card" data-article-id="${c.id}" id="news-card-${c.id}">
+  `).join(""),s=t==="all"?e:e.filter(h=>h.category===t),a=t==="all"||n.category===t,c=s.length>0?s.map(h=>`
+        <article class="news-list-card" data-article-id="${h.id}" id="news-card-${h.id}">
           <div class="news-list-thumb">
-            ${st(c.id,!1)}
+            ${Ct(h.id,!1)}
           </div>
           <div class="news-list-content">
-            <h3 class="news-list-title">${c.title}</h3>
+            <h3 class="news-list-title">${h.title}</h3>
             <div class="news-list-date">
               <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
@@ -1427,11 +1445,11 @@
                 <line x1="8" y1="2" x2="8" y2="6"/>
                 <line x1="3" y1="10" x2="21" y2="10"/>
               </svg>
-              <span>${c.date}</span>
+              <span>${h.date}</span>
             </div>
           </div>
           <div class="news-list-badge-wrap">
-            <span class="news-badge news-badge--pill">${c.categoryLabel}</span>
+            <span class="news-badge news-badge--pill">${h.categoryLabel}</span>
           </div>
         </article>
       `).join(""):'<div class="news-empty-notice">Không có bài viết trong danh mục này.</div>';return`
@@ -1460,7 +1478,7 @@
         ${a?`
           <article class="news-hero-card" data-article-id="${n.id}" id="news-hero-article">
             <div class="news-hero-image-wrap">
-              ${st(n.id,!0)}
+              ${Ct(n.id,!0)}
             </div>
             <div class="news-hero-footer">
               <div class="news-hero-info">
@@ -1484,7 +1502,7 @@
 
         <!-- 5. ARTICLES STACK LIST (Vertical list cards) -->
         <div class="news-list-stack" id="news-list-stack">
-          ${h}
+          ${c}
         </div>
 
       </div>
@@ -1498,16 +1516,16 @@
         </div>
       </div>
     </section>
-  `}function Rt(t){var c;(c=document.getElementById("news-crumb-home"))==null||c.addEventListener("click",u=>{u.preventDefault(),window.location.hash="#/"}),document.querySelectorAll(".news-filter-btn").forEach(u=>{u.addEventListener("click",()=>{const r=u.dataset.filter;t&&t(r)})});const n=document.getElementById("news-modal"),e=document.getElementById("news-modal-body"),i=document.getElementById("news-modal-close"),s=document.getElementById("news-modal-backdrop");function a(u){const r=W.find(b=>b.id===u);!r||!n||!e||(e.innerHTML=`
-      <div class="news-detail-badge">${r.categoryLabel}</div>
-      <h2 class="news-detail-title">${r.title}</h2>
+  `}function mn(t){var h;(h=document.getElementById("news-crumb-home"))==null||h.addEventListener("click",v=>{v.preventDefault(),window.location.hash="#/"}),document.querySelectorAll(".news-filter-btn").forEach(v=>{v.addEventListener("click",()=>{const o=v.dataset.filter;t&&t(o)})});const n=document.getElementById("news-modal"),e=document.getElementById("news-modal-body"),i=document.getElementById("news-modal-close"),s=document.getElementById("news-modal-backdrop");function a(v){const o=st.find(f=>f.id===v);!o||!n||!e||(e.innerHTML=`
+      <div class="news-detail-badge">${o.categoryLabel}</div>
+      <h2 class="news-detail-title">${o.title}</h2>
       <div class="news-detail-meta">
-        <span>📅 ${r.date}</span>
-        <span>⏱️ ${r.readTime}</span>
+        <span>📅 ${o.date}</span>
+        <span>⏱️ ${o.readTime}</span>
       </div>
-      <div class="news-detail-summary">${r.summary}</div>
-      <div class="news-detail-content">${r.content}</div>
-    `,n.classList.add("news-modal--open"),n.setAttribute("aria-hidden","false"),document.body.style.overflow="hidden")}function h(){n&&(n.classList.remove("news-modal--open"),n.setAttribute("aria-hidden","true"),document.body.style.overflow="")}i==null||i.addEventListener("click",h),s==null||s.addEventListener("click",h),document.querySelectorAll("[data-article-id]").forEach(u=>{u.addEventListener("click",()=>{a(u.dataset.articleId)})})}function zt(){return`
+      <div class="news-detail-summary">${o.summary}</div>
+      <div class="news-detail-content">${o.content}</div>
+    `,n.classList.add("news-modal--open"),n.setAttribute("aria-hidden","false"),document.body.style.overflow="hidden")}function c(){n&&(n.classList.remove("news-modal--open"),n.setAttribute("aria-hidden","true"),document.body.style.overflow="")}i==null||i.addEventListener("click",c),s==null||s.addEventListener("click",c),document.querySelectorAll("[data-article-id]").forEach(v=>{v.addEventListener("click",()=>{a(v.dataset.articleId)})})}function vn(){return`
     <section class="contact-page" id="contact-page">
       <div class="contact-container">
 
@@ -1647,7 +1665,7 @@
 
       </div>
     </section>
-  `}function Kt(t){var i;(i=document.getElementById("contact-crumb-home"))==null||i.addEventListener("click",s=>{s.preventDefault(),window.location.hash="#/"});const n=document.getElementById("contact-form");n&&n.addEventListener("submit",s=>{var h,c;s.preventDefault();const a=(h=document.getElementById("contact-name"))==null?void 0:h.value;(c=document.getElementById("contact-phone"))==null||c.value,t&&t(`Cảm ơn ${a||"bạn"}! Tin nhắn liên hệ đã được gửi thành công.`),n.reset()});const e=document.getElementById("btn-partner-register");e&&e.addEventListener("click",s=>{s.preventDefault();const a=document.querySelector(".contact-form-section");if(a){a.scrollIntoView({behavior:"smooth"});const h=document.getElementById("contact-name");h&&h.focus()}t&&t("Vui lòng để lại thông tin, Ondata sẽ liên hệ tư vấn chính sách đại lý!")})}function K(t,n){return`<img class="sp-banner-img" src="${t}" alt="${n}" />`}function jt(){return`
+  `}function bn(t){var i;(i=document.getElementById("contact-crumb-home"))==null||i.addEventListener("click",s=>{s.preventDefault(),window.location.hash="#/"});const n=document.getElementById("contact-form");n&&n.addEventListener("submit",s=>{var c,h;s.preventDefault();const a=(c=document.getElementById("contact-name"))==null?void 0:c.value;(h=document.getElementById("contact-phone"))==null||h.value,t&&t(`Cảm ơn ${a||"bạn"}! Tin nhắn liên hệ đã được gửi thành công.`),n.reset()});const e=document.getElementById("btn-partner-register");e&&e.addEventListener("click",s=>{s.preventDefault();const a=document.querySelector(".contact-form-section");if(a){a.scrollIntoView({behavior:"smooth"});const c=document.getElementById("contact-name");c&&c.focus()}t&&t("Vui lòng để lại thông tin, Ondata sẽ liên hệ tư vấn chính sách đại lý!")})}function et(t,n){return`<img class="sp-banner-img" src="${t}" alt="${n}" />`}function fn(){return`
     <section class="sp-page" id="sp-page">
       <div class="sp-container">
 
@@ -1687,7 +1705,7 @@
 
       </div>
     </section>
-  `}function Ft(){return`
+  `}function yn(){return`
     <section class="sp-page" id="sp-sub-page">
       <div class="sp-detail-container sp-detail-container--policy">
         <nav class="catalog-breadcrumb sp-breadcrumb">
@@ -1704,7 +1722,7 @@
         </div>
 
         <div class="sp-sub-banner">
-          ${K("/images/banners/banner-warranty.jpg","Bảo hành và đổi trả")}
+          ${et("/images/banners/banner-warranty.jpg","Bảo hành và đổi trả")}
         </div>
 
         <div class="sp-block">
@@ -1856,7 +1874,7 @@
         </div>
       </div>
     </section>
-  `}function Wt(){return`
+  `}function kn(){return`
     <section class="sp-page" id="sp-sub-page">
       <div class="sp-detail-container sp-detail-container--policy">
         <nav class="catalog-breadcrumb sp-breadcrumb">
@@ -1873,7 +1891,7 @@
         </div>
 
         <div class="sp-sub-banner">
-          ${K("/images/banners/banner-tech.jpg","Hỗ trợ kỹ thuật")}
+          ${et("/images/banners/banner-tech.jpg","Hỗ trợ kỹ thuật")}
         </div>
 
         <div class="sp-block">
@@ -2047,7 +2065,7 @@
         </div>
       </div>
     </section>
-  `}function Qt(){return`
+  `}function wn(){return`
     <section class="sp-page" id="sp-sub-page">
       <div class="sp-detail-container sp-detail-container--policy">
         <nav class="catalog-breadcrumb sp-breadcrumb">
@@ -2064,7 +2082,7 @@
         </div>
 
         <div class="sp-sub-banner">
-          ${K("/images/banners/banner-track.jpg","Tra cứu đơn hàng")}
+          ${et("/images/banners/banner-track.jpg","Tra cứu đơn hàng")}
         </div>
 
         <!-- Tracking Search Form -->
@@ -2140,7 +2158,7 @@
         </div>
       </div>
     </section>
-  `}function Xt(){return`
+  `}function xn(){return`
     <section class="sp-page" id="sp-sub-page">
       <div class="sp-detail-container sp-detail-container--policy">
         <nav class="catalog-breadcrumb sp-breadcrumb">
@@ -2157,7 +2175,7 @@
         </div>
 
         <div class="sp-sub-banner">
-          ${K("/images/banners/banner-contact.jpg","Liên hệ hỗ trợ")}
+          ${et("/images/banners/banner-contact.jpg","Liên hệ hỗ trợ")}
         </div>
 
         <!-- Channels Grid -->
@@ -2225,7 +2243,7 @@
         </div>
       </div>
     </section>
-  `}function Ut(){return`
+  `}function Tn(){return`
     <section class="sp-page" id="sp-sub-page">
       <div class="sp-detail-container sp-detail-container--policy">
         <nav class="catalog-breadcrumb sp-breadcrumb">
@@ -2242,7 +2260,7 @@
         </div>
 
         <div class="sp-sub-banner">
-          ${K("/images/banners/banner-privacy.jpg","Chính sách bảo mật")}
+          ${et("/images/banners/banner-privacy.jpg","Chính sách bảo mật")}
         </div>
 
         <div class="sp-block">
@@ -2395,7 +2413,7 @@
         </div>
       </div>
     </section>
-  `}function Yt(t=null){switch(t){case"bao-hanh":case"warranty":return Ft();case"ky-thuat":return Wt();case"tra-cuu":return Qt();case"lien-he":return Xt();case"bao-mat":return Ut();default:return jt()}}function _t(t=null,n){var b;(b=document.getElementById("sp-crumb-home"))==null||b.addEventListener("click",y=>{y.preventDefault(),window.navigate?window.navigate("/"):window.location.assign("/")}),document.querySelectorAll(".sp-card[data-sub]").forEach(y=>{y.addEventListener("click",()=>{const f=y.dataset.sub;f&&(window.navigate?window.navigate(`/ho-tro/${f}`):window.location.assign(`/ho-tro/${f}`))})});const e=document.getElementById("btn-tab-warranty"),i=document.getElementById("btn-tab-exchange"),s=document.getElementById("panel-warranty"),a=document.getElementById("panel-exchange");e&&i&&s&&a&&(e.addEventListener("click",()=>{e.classList.add("sp-tab-pill--active"),i.classList.remove("sp-tab-pill--active"),s.classList.remove("sp-tab-panel--hidden"),a.classList.add("sp-tab-panel--hidden")}),i.addEventListener("click",()=>{i.classList.add("sp-tab-pill--active"),e.classList.remove("sp-tab-pill--active"),a.classList.remove("sp-tab-panel--hidden"),s.classList.add("sp-tab-panel--hidden")}));const h=document.getElementById("btn-track-submit"),c=document.getElementById("track-input"),u=document.getElementById("track-result");h&&c&&u&&h.addEventListener("click",()=>{const y=c.value.trim();if(!y){n&&n("Vui lòng nhập mã đơn hàng hoặc số điện thoại!");return}u.style.display="block",n&&n(`Đã tìm thấy thông tin đơn hàng: ${y}`)});const r=document.getElementById("sp-quick-form");r&&r.addEventListener("submit",y=>{y.preventDefault(),n&&n("Cảm ơn bạn! Yêu cầu hỗ trợ đã được gửi thành công."),r.reset()})}function Zt(){return`
+  `}function Cn(t=null){switch(t){case"bao-hanh":case"warranty":return yn();case"ky-thuat":return kn();case"tra-cuu":return wn();case"lien-he":return xn();case"bao-mat":return Tn();default:return fn()}}function An(t=null,n){var f;(f=document.getElementById("sp-crumb-home"))==null||f.addEventListener("click",u=>{u.preventDefault(),window.navigate?window.navigate("/"):window.location.assign("/")}),document.querySelectorAll(".sp-card[data-sub]").forEach(u=>{u.addEventListener("click",()=>{const p=u.dataset.sub;p&&(window.navigate?window.navigate(`/ho-tro/${p}`):window.location.assign(`/ho-tro/${p}`))})});const e=document.getElementById("btn-tab-warranty"),i=document.getElementById("btn-tab-exchange"),s=document.getElementById("panel-warranty"),a=document.getElementById("panel-exchange");e&&i&&s&&a&&(e.addEventListener("click",()=>{e.classList.add("sp-tab-pill--active"),i.classList.remove("sp-tab-pill--active"),s.classList.remove("sp-tab-panel--hidden"),a.classList.add("sp-tab-panel--hidden")}),i.addEventListener("click",()=>{i.classList.add("sp-tab-pill--active"),e.classList.remove("sp-tab-pill--active"),a.classList.remove("sp-tab-panel--hidden"),s.classList.add("sp-tab-panel--hidden")}));const c=document.getElementById("btn-track-submit"),h=document.getElementById("track-input"),v=document.getElementById("track-result");c&&h&&v&&c.addEventListener("click",()=>{const u=h.value.trim();if(!u){n&&n("Vui lòng nhập mã đơn hàng hoặc số điện thoại!");return}v.style.display="block",n&&n(`Đã tìm thấy thông tin đơn hàng: ${u}`)});const o=document.getElementById("sp-quick-form");o&&o.addEventListener("submit",u=>{u.preventDefault(),n&&n("Cảm ơn bạn! Yêu cầu hỗ trợ đã được gửi thành công."),o.reset()})}function Hn(){return`
     <div class="about-page" id="about-page">
       <!-- HERO BANNER -->
       <section class="about-hero">
@@ -2568,7 +2586,7 @@
         </div>
       </section>
     </div>
-  `}function Jt(){return`
+  `}function $n(){return`
     <!-- FLOATING CONTACT & CHATBOX WIDGET -->
     <div class="floating-contact-widget" id="floating-contact-widget">
       <!-- CỬA SỔ CHATBOX POPUP -->
@@ -2680,13 +2698,13 @@
         </button>
       </div>
     </div>
-  `}function tn(t){document.getElementById("floating-contact-widget");const n=document.getElementById("chatbox-window"),e=document.getElementById("chatbox-toggle-btn"),i=document.getElementById("chatbox-btn-close"),s=document.getElementById("chatbox-form"),a=document.getElementById("chatbox-input"),h=document.getElementById("chatbox-messages"),c=e==null?void 0:e.querySelector(".icon-chat-open"),u=e==null?void 0:e.querySelector(".icon-chat-close");if(!e||!n)return;function r(){n.classList.add("chatbox-window--active"),c&&(c.style.display="none"),u&&(u.style.display="inline-block"),setTimeout(()=>a==null?void 0:a.focus(),200)}function b(){n.classList.remove("chatbox-window--active"),c&&(c.style.display="inline-block"),u&&(u.style.display="none")}e.addEventListener("click",g=>{g.stopPropagation(),n.classList.contains("chatbox-window--active")?b():r()}),i==null||i.addEventListener("click",g=>{g.stopPropagation(),b()});function y(g,p=!0){if(!h)return;const m=document.createElement("div");m.className=`chat-msg ${p?"chat-msg--outgoing":"chat-msg--incoming"}`,m.innerHTML=`
-      <div class="msg-bubble">${g}</div>
+  `}function Bn(t){document.getElementById("floating-contact-widget");const n=document.getElementById("chatbox-window"),e=document.getElementById("chatbox-toggle-btn"),i=document.getElementById("chatbox-btn-close"),s=document.getElementById("chatbox-form"),a=document.getElementById("chatbox-input"),c=document.getElementById("chatbox-messages"),h=e==null?void 0:e.querySelector(".icon-chat-open"),v=e==null?void 0:e.querySelector(".icon-chat-close");if(!e||!n)return;function o(){n.classList.add("chatbox-window--active"),h&&(h.style.display="none"),v&&(v.style.display="inline-block"),setTimeout(()=>a==null?void 0:a.focus(),200)}function f(){n.classList.remove("chatbox-window--active"),h&&(h.style.display="inline-block"),v&&(v.style.display="none")}e.addEventListener("click",r=>{r.stopPropagation(),n.classList.contains("chatbox-window--active")?f():o()}),i==null||i.addEventListener("click",r=>{r.stopPropagation(),f()});function u(r,d=!0){if(!c)return;const m=document.createElement("div");m.className=`chat-msg ${d?"chat-msg--outgoing":"chat-msg--incoming"}`,m.innerHTML=`
+      <div class="msg-bubble">${r}</div>
       <span class="msg-time">Vừa xong</span>
-    `,h.appendChild(m),h.scrollTop=h.scrollHeight}function f(g){const p=document.createElement("div");p.className="chat-typing-indicator",p.innerHTML="<span></span><span></span><span></span>",h.appendChild(p),h.scrollTop=h.scrollHeight,setTimeout(()=>{p.remove();let m="Cảm ơn bạn đã nhắn tin! Chuyên viên Ondata đã nhận được yêu cầu và sẽ phản hồi ngay.";const k=g.toLowerCase();k.includes("all-in-one")||k.includes("aio")||k.includes("máy tính")?m='Dạ máy tính All-in-one Ondata One 24" và Pro 27" 2K hiện đang có sẵn cấu hình i5/i7 cực mạnh, bảo hành chính hãng 24-36 tháng. Quý khách vui lòng để lại SĐT hoặc gọi Hotline <strong>0867036698</strong> để được báo giá ưu đãi nhất ạ!':k.includes("màn hình")||k.includes("monitor")?m='Dạ Ondata có màn hình từ 24" IPS 100Hz đến màn hình cong 27" 165Hz và 34" Ultrawide sắc nét chuẩn màu đồ họa & gaming. Quý khách có thể xem chi tiết tại mục Sản phẩm hoặc liên hệ hotline <strong>0867036698</strong> để được hỗ trợ ạ!':k.includes("báo giá")||k.includes("đại lý")||k.includes("dự án")?m="Dạ phòng kinh doanh Ondata luôn có chính sách chiết khấu đại lý và giá dự án hấp dẫn. Vui lòng gửi email tới <strong>nchieu@xinchen.vn</strong> hoặc gọi hotline <strong>0867036698</strong> để nhận bảng báo giá ngay ạ!":(k.includes("bảo hành")||k.includes("kỹ thuật"))&&(m="Dạ sản phẩm Ondata được bảo hành chính hãng 24 đến 36 tháng (RAM bảo hành trọn đời), tiếp nhận xử lý tận nơi. Mọi sự cố kỹ thuật quý khách hãy liên hệ Hotline <strong>0867036698</strong> để được hỗ trợ tức thì!"),y(m,!1)},700)}s==null||s.addEventListener("submit",g=>{g.preventDefault();const p=a==null?void 0:a.value.trim();p&&(y(p,!0),a.value="",f(p))}),document.querySelectorAll(".chat-quick-btn").forEach(g=>{g.addEventListener("click",()=>{const p=g.dataset.query;p&&(y(p,!0),f(p))})})}const at=["monitor","cpu","gpu","ram","shield","hdd"];function nn(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function en(t){return String(t).replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi,"").replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi,"").replace(/\son\w+\s*=\s*(['"]).*?\1/gi,"").replace(/javascript:/gi,"")}function sn(t){const n=String(t||"").trim();return n?/<[a-z][\s\S]*>/i.test(n)?en(n):n.split(/\n{2,}/).map(e=>`<p>${nn(e).replace(/\n/g,"<br>")}</p>`).join(""):""}function gt(t){const n=t.trim(),e=n.indexOf("	");if(e!==-1)return[n.slice(0,e).trim(),n.slice(e+1).trim()];for(let i=0;i<n.length;i+=1){if(n[i]!==":")continue;const s=n[i-1]||"",a=n[i+1]||"";if(!(/\d/.test(s)&&/\d/.test(a)))return[n.slice(0,i).trim(),n.slice(i+1).trim()]}return[n,""]}function an(t){const n=[];return String(t||"").split(`
-`).forEach(e=>{const i=e.trim();if(!i||i.startsWith("@@"))return;const[s,a]=gt(i);(s||a)&&n.push([s,a])}),n.filter(([e,i])=>e||i)}function ct(t){const n=String(t||"").trim();if(!n||n.startsWith("@@"))return null;if(n===":")return{label:"",value:""};const[e,i]=gt(n);return{label:e,value:i}}function G(t){const n=String(t||"").replace(/\r/g,"").split(`
-`),e=n.indexOf("@@highlight"),i=n.indexOf("@@specs");if(e===-1){const h=an(t).map(([c,u])=>({label:c,value:u}));return{highlights:h.slice(0,6),rest:h}}const s=n.slice(e+1,i===-1?n.length:i),a=i===-1?[]:n.slice(i+1);return{highlights:s.map(ct).filter(Boolean),rest:a.map(ct).filter(Boolean)}}function cn(t){const n={title:"",description:"",keywords:""};return String(t||"").split(`
-`).forEach(e=>{const i=e.match(/^\s*(Tiêu đề SEO|Meta description|Từ khóa chính|Từ khóa phụ|Từ khóa)\s*:\s*(.*)$/i);if(!i)return;const s=i[1].toLowerCase(),a=i[2].trim();s.includes("tiêu")?n.title=a:s.includes("meta")?n.description=a:s.includes("phụ")?n.keywords=n.keywords?`${n.keywords}, ${a}`:a:(s.includes("chính")||s.startsWith("từ khóa"))&&(n.keywords=n.keywords?`${a}, ${n.keywords}`:a)}),n}function hn(t){return(Array.isArray(t)?t:[]).map(n=>String(n||"").trim()).filter(n=>/^https?:\/\//i.test(n)||n.startsWith("/"))}function on(t){const n=G(t.specs),e=n.rest.filter(h=>h.label||h.value).map(h=>[h.label,h.value]),i={};e.forEach(([h,c],u)=>{const r=i[h]?`${h} (${u+1})`:h;i[r]=c});const s=cn(t.notes),a=hn(t.images);return{id:t.id,cat:t.category,stt:Number(t.stt)||0,name:t.name,images:a,badge:"Mới",price:0,stars:5,reviews:0,seo:{title:s.title||t.name,description:s.description||t.shortDesc||"",keywords:s.keywords||""},specs:n.highlights.filter(h=>h.label||h.value).map((h,c)=>({icon:at[c%at.length],label:h.label,value:h.value})),desc:t.shortDesc||"",features:[],techSpecs:i,detailHtml:sn(t.detail),notes:t.notes||""}}function ln(t){return(Array.isArray(t)?t:[]).filter(e=>!e.hidden).map(on).sort((e,i)=>e.stt-i.stt||e.name.localeCompare(i.name,"vi"))}function Q(t){kt(ln(t))}async function rn(){try{const t=await fetch("/data/catalog.json",{cache:"no-store"});if(!t.ok)return null;const n=await t.json();return Array.isArray(n)?(Q(n),n):null}catch{return null}}function dn(t){var n;return((n=z.find(e=>e.id===t))==null?void 0:n.name)||t}function pn(t,n){const e=P(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"san-pham";let i=e,s=2;const a=new Set(n.map(h=>h.id));for(;a.has(i);)i=`${e}-${s}`,s+=1;return i}const L="ondata-admin-token",q={id:"",stt:1,category:"monitor",name:"",specs:"",notes:"",shortDesc:"",detail:"",images:[]};function w(t){return String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function R(t){return{"Content-Type":"application/json",Authorization:`Bearer ${t}`}}async function I(t,n={}){const e=await fetch(t,n),i=await e.text();let s=null;try{s=i?JSON.parse(i):null}catch{s=null}if(!s||typeof s!="object"||Array.isArray(s)){const a=new Error("Hosting chưa nhận đủ file lưu sản phẩm. Hãy tải lên thư mục api và data.");throw a.status=e.ok?502:e.status,a}if(s.ok!==!0){const a=new Error(s.message||"Không thực hiện được");throw a.status=e.ok?400:e.status,a}return s}function gn(){return'<div id="admin-root" class="admin-page"></div>'}function un(){const t=document.getElementById("admin-root");if(!t)return;const n=sessionStorage.getItem(L);if(!n){E(t);return}t.innerHTML='<p class="admin-status">Đang mở trang quản trị...</p>',I("/api/session.php",{headers:R(n)}).then(()=>ut(t,n)).catch(()=>{sessionStorage.removeItem(L),E(t,"Phiên đăng nhập đã hết. Hãy đăng nhập lại.")})}function E(t,n=""){t.innerHTML=`
+    `,c.appendChild(m),c.scrollTop=c.scrollHeight}function p(r){const d=document.createElement("div");d.className="chat-typing-indicator",d.innerHTML="<span></span><span></span><span></span>",c.appendChild(d),c.scrollTop=c.scrollHeight,setTimeout(()=>{d.remove();let m="Cảm ơn bạn đã nhắn tin! Chuyên viên Ondata đã nhận được yêu cầu và sẽ phản hồi ngay.";const x=r.toLowerCase();x.includes("all-in-one")||x.includes("aio")||x.includes("máy tính")?m='Dạ máy tính All-in-one Ondata One 24" và Pro 27" 2K hiện đang có sẵn cấu hình i5/i7 cực mạnh, bảo hành chính hãng 24-36 tháng. Quý khách vui lòng để lại SĐT hoặc gọi Hotline <strong>0867036698</strong> để được báo giá ưu đãi nhất ạ!':x.includes("màn hình")||x.includes("monitor")?m='Dạ Ondata có màn hình từ 24" IPS 100Hz đến màn hình cong 27" 165Hz và 34" Ultrawide sắc nét chuẩn màu đồ họa & gaming. Quý khách có thể xem chi tiết tại mục Sản phẩm hoặc liên hệ hotline <strong>0867036698</strong> để được hỗ trợ ạ!':x.includes("báo giá")||x.includes("đại lý")||x.includes("dự án")?m="Dạ phòng kinh doanh Ondata luôn có chính sách chiết khấu đại lý và giá dự án hấp dẫn. Vui lòng gửi email tới <strong>nchieu@xinchen.vn</strong> hoặc gọi hotline <strong>0867036698</strong> để nhận bảng báo giá ngay ạ!":(x.includes("bảo hành")||x.includes("kỹ thuật"))&&(m="Dạ sản phẩm Ondata được bảo hành chính hãng 24 đến 36 tháng (RAM bảo hành trọn đời), tiếp nhận xử lý tận nơi. Mọi sự cố kỹ thuật quý khách hãy liên hệ Hotline <strong>0867036698</strong> để được hỗ trợ tức thì!"),u(m,!1)},700)}s==null||s.addEventListener("submit",r=>{r.preventDefault();const d=a==null?void 0:a.value.trim();d&&(u(d,!0),a.value="",p(d))}),document.querySelectorAll(".chat-quick-btn").forEach(r=>{r.addEventListener("click",()=>{const d=r.dataset.query;d&&(u(d,!0),p(d))})})}const At=["monitor","cpu","gpu","ram","shield","hdd"];function En(t){return String(t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}const Mn=new Set(["H1","H2","H3","P","STRONG","B","EM","UL","OL","LI","BR"]);function Lt(t){const n=document.createElement("template");n.innerHTML=String(t||"");const e=i=>{[...i.childNodes].forEach(s=>{if(s.nodeType!==Node.TEXT_NODE){if(s.nodeType!==Node.ELEMENT_NODE){s.remove();return}if(!Mn.has(s.tagName)){for(;s.firstChild;)s.parentNode.insertBefore(s.firstChild,s);s.remove();return}[...s.attributes].forEach(a=>{s.tagName==="P"&&a.name==="class"&&a.value==="pd-note"||s.removeAttribute(a.name)}),e(s)}})};return e(n.content),n.innerHTML}function Dt(t){const n=String(t||"").trim();return n?/<[a-z][\s\S]*>/i.test(n)?Lt(n):n.split(/\n{2,}/).map(e=>`<p>${En(e).replace(/\n/g,"<br>")}</p>`).join(""):""}function Sn(t){return Dt(t)}function It(t){const n=t.trim(),e=n.indexOf("	");if(e!==-1)return[n.slice(0,e).trim(),n.slice(e+1).trim()];for(let i=0;i<n.length;i+=1){if(n[i]!==":")continue;const s=n[i-1]||"",a=n[i+1]||"";if(!(/\d/.test(s)&&/\d/.test(a)))return[n.slice(0,i).trim(),n.slice(i+1).trim()]}return[n,""]}function Ln(t){const n=[];return String(t||"").split(`
+`).forEach(e=>{const i=e.trim();if(!i||i.startsWith("@@"))return;const[s,a]=It(i);(s||a)&&n.push([s,a])}),n.filter(([e,i])=>e||i)}function Ht(t){const n=String(t||"").trim();if(!n||n.startsWith("@@"))return null;if(n===":")return{label:"",value:""};const[e,i]=It(n);return{label:e,value:i}}function J(t){const n=String(t||"").replace(/\r/g,"").split(`
+`),e=n.indexOf("@@highlight"),i=n.indexOf("@@specs");if(e===-1){const c=Ln(t).map(([h,v])=>({label:h,value:v}));return{highlights:c.slice(0,6),rest:c}}const s=n.slice(e+1,i===-1?n.length:i),a=i===-1?[]:n.slice(i+1);return{highlights:s.map(Ht).filter(Boolean),rest:a.map(Ht).filter(Boolean)}}function Dn(t){const n={title:"",description:"",keywords:""};return String(t||"").split(`
+`).forEach(e=>{const i=e.match(/^\s*(Tiêu đề SEO|Meta description|Từ khóa chính|Từ khóa phụ|Từ khóa)\s*:\s*(.*)$/i);if(!i)return;const s=i[1].toLowerCase(),a=i[2].trim();s.includes("tiêu")?n.title=a:s.includes("meta")?n.description=a:s.includes("phụ")?n.keywords=n.keywords?`${n.keywords}, ${a}`:a:(s.includes("chính")||s.startsWith("từ khóa"))&&(n.keywords=n.keywords?`${a}, ${n.keywords}`:a)}),n}function In(t){return(Array.isArray(t)?t:[]).map(n=>String(n||"").trim()).filter(n=>/^https?:\/\//i.test(n)||n.startsWith("/"))}function Nn(t){const n=J(t.specs),e=n.rest.filter(c=>c.label||c.value).map(c=>[c.label,c.value]),i={};e.forEach(([c,h],v)=>{const o=i[c]?`${c} (${v+1})`:c;i[o]=h});const s=Dn(t.notes),a=In(t.images);return{id:t.id,cat:t.category,stt:Number(t.stt)||0,name:t.name,images:a,badge:"Mới",price:Math.max(0,Math.round(Number(t.price)||0)),oldPrice:Math.max(0,Math.round(Number(t.oldPrice)||0)),stars:5,reviews:0,seo:{title:s.title||t.name,description:s.description||t.shortDesc||"",keywords:s.keywords||""},specs:n.highlights.filter(c=>c.label||c.value).map((c,h)=>({icon:At[h%At.length],label:c.label,value:c.value})),desc:t.shortDesc||"",features:[],techSpecs:i,detailHtml:Sn(t.detail),notes:t.notes||""}}function On(t){return(Array.isArray(t)?t:[]).filter(e=>!e.hidden).map(Nn).sort((e,i)=>e.stt-i.stt||e.name.localeCompare(i.name,"vi"))}function at(t){Qt(On(t))}async function bt(){try{const t=await fetch("/data/catalog.json",{cache:"no-store"});if(!t.ok)return null;const n=await t.json();return Array.isArray(n)?(at(n),n):null}catch{return null}}function qn(t){var n;return((n=tt.find(e=>e.id===t))==null?void 0:n.name)||t}function Vn(t,n){const e=Z(t).replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"san-pham";let i=e,s=2;const a=new Set(n.map(c=>c.id));for(;a.has(i);)i=`${e}-${s}`,s+=1;return i}const N="ondata-admin-token",Y={id:"",stt:1,category:"monitor",name:"",specs:"",notes:"",shortDesc:"",detail:"",images:[],price:0};function w(t){return String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function G(t){return{"Content-Type":"application/json",Authorization:`Bearer ${t}`}}async function I(t,n={}){const e=await fetch(t,n),i=await e.text();let s=null;try{s=i?JSON.parse(i):null}catch{s=null}if(!s||typeof s!="object"||Array.isArray(s)){const a=new Error("Hosting chưa nhận đủ file lưu sản phẩm. Hãy tải lên thư mục api và data.");throw a.status=e.ok?502:e.status,a}if(s.ok!==!0){const a=new Error(s.message||"Không thực hiện được");throw a.status=e.ok?400:e.status,a}return s}function Pn(){return'<div id="admin-root" class="admin-page"></div>'}function Gn(){const t=document.getElementById("admin-root");if(!t)return;const n=sessionStorage.getItem(N);if(!n){O(t);return}t.innerHTML='<p class="admin-status">Đang mở trang quản trị...</p>',I("/api/session.php",{headers:G(n)}).then(()=>Nt(t,n)).catch(()=>{sessionStorage.removeItem(N),O(t,"Phiên đăng nhập đã hết. Hãy đăng nhập lại.")})}function O(t,n=""){t.innerHTML=`
     <div class="admin-login">
       <div class="admin-login-panel">
         <form class="admin-login-form" id="admin-login-form">
@@ -2699,22 +2717,46 @@
         </form>
       </div>
     </div>
-  `,t.querySelector("#admin-login-form").addEventListener("submit",async e=>{e.preventDefault();const i=e.currentTarget,s=i.querySelector("button");s.disabled=!0;try{const a=await I("/api/login.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:i.username.value.trim(),password:i.password.value})});sessionStorage.setItem(L,a.token),ut(t,a.token)}catch(a){E(t,a.message)}})}async function ut(t,n){let e=[];try{e=await(await fetch("/data/catalog.json",{cache:"no-store"})).json(),Array.isArray(e)||(e=[])}catch{e=[]}let i={...q,stt:M(e)},s="",a="visible",h="all";const c=()=>{var k,A,O,B,N;const u=[...e].sort((d,o)=>Number(d.stt)-Number(o.stt)||d.name.localeCompare(o.name,"vi")),r=u.filter(d=>!d.hidden),b=u.filter(d=>d.hidden),y=a==="hidden"?b:r,f=h==="all"?y:y.filter(d=>d.category===h),g=new Map(z.map(d=>[d.id,y.filter(o=>o.category===d.id).length])),p=a==="hidden"?h==="all"?"Chưa có sản phẩm đang ẩn.":"Không có sản phẩm đang ẩn trong danh mục này.":h==="all"?"Chưa có sản phẩm đang hiển thị.":"Không có sản phẩm đang hiển thị trong danh mục này.",m=(d,o,v)=>d.length?d.map(l=>{var T;return`
-      <li class="admin-list-item ${l.id===i.id?"admin-list-item--active":""}">
+  `,t.querySelector("#admin-login-form").addEventListener("submit",async e=>{e.preventDefault();const i=e.currentTarget,s=i.querySelector("button");s.disabled=!0;try{const a=await I("/api/login.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({username:i.username.value.trim(),password:i.password.value})});sessionStorage.setItem(N,a.token),Nt(t,a.token)}catch(a){O(t,a.message)}})}async function Nt(t,n){let e=[];try{e=await(await fetch("/data/catalog.json",{cache:"no-store"})).json(),Array.isArray(e)||(e=[])}catch{e=[]}let i={...Y,stt:P(e)},s="",a="visible",c="all",h=[];const v=()=>a==="orders-new"||a==="orders-done",o=p=>(p==null?void 0:p.status)==="done"?"done":"new",f=async()=>{try{const p=await I("/api/orders.php",{headers:G(n)});h=Array.isArray(p.orders)?p.orders:[]}catch{h=[]}},u=()=>{var k,D,U,_,yt;const p=[...e].sort((l,g)=>Number(l.stt)-Number(g.stt)||l.name.localeCompare(g.name,"vi")),r=p.filter(l=>!l.hidden),d=p.filter(l=>l.hidden),m=a==="hidden"?d:r,x=c==="all"?m:m.filter(l=>l.category===c),V=new Map(tt.map(l=>[l.id,m.filter(g=>g.category===l.id).length])),L=h.filter(l=>o(l)==="new"),M=h.filter(l=>o(l)==="done"),Q=a==="orders-done"?M:L,X=(l,g,H,b)=>l.length?`<ul class="admin-order-list">${l.map(C=>`
+                <li class="admin-order">
+                  <div>
+                    <strong>${w(C.code)}</strong>
+                    <span>${w(Wn(C.createdAt))}</span>
+                  </div>
+                  <p>Họ và tên: ${w(C.name)}</p>
+                  <p>Số điện thoại: ${w(C.phone)}</p>
+                  <p>Địa chỉ nhận hàng: ${w(C.address)}</p>
+                  ${C.note?`<p>Ghi chú: ${w(C.note)}</p>`:""}
+                  <ul>
+                    ${(C.items||[]).map(z=>`
+                      <li>
+                        <p>${w(z.name)}</p>
+                        <p>Số lượng: ${Number(z.qty)||0}</p>
+                      </li>
+                    `).join("")}
+                  </ul>
+                  <p>Phí giao hàng: ${w(C.shippingNote||(Number(C.total)>=1e6?"Miễn phí":"Chờ xác nhận"))}</p>
+                  <strong>Tổng cộng: ${Number(C.total||0).toLocaleString("vi-VN")}đ</strong>
+                  <div class="admin-row-actions">
+                    <button type="button" data-order-status="${w(C.code)}" data-next-status="${b}">${H}</button>
+                  </div>
+                </li>
+              `).join("")}</ul>`:`<p class="admin-empty">${g}</p>`,y=a==="hidden"?c==="all"?"Chưa có sản phẩm đang ẩn.":"Không có sản phẩm đang ẩn trong danh mục này.":c==="all"?"Chưa có sản phẩm đang hiển thị.":"Không có sản phẩm đang hiển thị trong danh mục này.",T=(l,g,H)=>l.length?l.map(b=>{var C;return`
+      <li class="admin-list-item ${b.id===i.id?"admin-list-item--active":""}">
         <div class="admin-list-thumb">
-          ${(T=l.images)!=null&&T[0]?`<img src="${w(l.images[0])}" alt="">`:"<span>Ảnh</span>"}
+          ${(C=b.images)!=null&&C[0]?`<img src="${w(b.images[0])}" alt="">`:"<span>Ảnh</span>"}
         </div>
         <div class="admin-list-copy">
-          <strong>${w(l.name)}</strong>
-          <span>${w(dn(l.category))}</span>
+          <strong>${w(b.name)}</strong>
+          <span>${w(qn(b.category))} · ${Number(b.price)>0?`${Number(b.price).toLocaleString("vi-VN")}đ`:"Liên hệ"}</span>
         </div>
         <div class="admin-row-actions">
-          <button type="button" data-edit="${w(l.id)}">Sửa</button>
-          <button type="button" data-hide="${w(l.id)}">${v}</button>
-          <button type="button" class="admin-btn--danger" data-delete="${w(l.id)}">Xóa</button>
+          <button type="button" data-edit="${w(b.id)}">Sửa</button>
+          <button type="button" data-hide="${w(b.id)}">${H}</button>
+          <button type="button" class="admin-btn--danger" data-delete="${w(b.id)}">Xóa</button>
         </div>
       </li>
-    `}).join(""):`<li class="admin-empty">${o}</li>`;t.innerHTML=`
+    `}).join(""):`<li class="admin-empty">${g}</li>`;t.innerHTML=`
       <div class="admin-app">
         <aside class="admin-side">
           <div>
@@ -2727,10 +2769,18 @@
             </button>
             <button type="button" class="admin-nav-item ${a==="hidden"?"admin-nav-item--active":""}" data-section="hidden">
               <span>Sản phẩm đang ẩn</span>
-              <em>${b.length}</em>
+              <em>${d.length}</em>
             </button>
             <button type="button" class="admin-nav-item ${a==="add"?"admin-nav-item--active":""}" data-section="add">
               <span>Thêm sản phẩm mới</span>
+            </button>
+            <button type="button" class="admin-nav-item ${a==="orders-new"?"admin-nav-item--active":""}" data-section="orders-new">
+              <span>Đơn mới</span>
+              <em>${L.length}</em>
+            </button>
+            <button type="button" class="admin-nav-item ${a==="orders-done"?"admin-nav-item--active":""}" data-section="orders-done">
+              <span>Đơn đã xử lý</span>
+              <em>${M.length}</em>
             </button>
           </nav>
           <div class="admin-side-actions">
@@ -2742,13 +2792,17 @@
           <header class="admin-top">
             <div>
               <p class="admin-kicker">Danh mục sản phẩm</p>
-              <h1>${a==="add"?i.id?"Sửa sản phẩm":"Thêm sản phẩm mới":a==="hidden"?"Sản phẩm đang ẩn":"Sản phẩm đang hiển thị"}</h1>
+              <h1>${a==="add"?i.id?"Sửa sản phẩm":"Thêm sản phẩm mới":a==="orders-new"?"Đơn mới":a==="orders-done"?"Đơn đã xử lý":a==="hidden"?"Sản phẩm đang ẩn":"Sản phẩm đang hiển thị"}</h1>
             </div>
-            <div class="admin-stat">${r.length} đang hiện · ${b.length} đang ẩn</div>
+            <div class="admin-stat">${r.length} đang hiện · ${d.length} đang ẩn</div>
           </header>
           ${s?`<p class="admin-alert ${s.ok?"admin-alert--ok":""}">${w(s.text)}</p>`:""}
           <div class="admin-workspace">
-            ${a==="add"?`
+            ${v()?`
+            <div class="admin-card">
+              ${a==="orders-done"?X(Q,"Chưa có đơn đã xử lý.","Chuyển về đơn mới","new"):X(Q,"Chưa có đơn mới.","Đã xử lý","done")}
+            </div>
+            `:a==="add"?`
             <form class="admin-card admin-pd" id="admin-product-form">
               <div class="admin-pd-grid">
                 <div class="admin-pd-gallery">
@@ -2756,11 +2810,11 @@
                     ${(i.images||[])[0]?`<img src="${w(i.images[0])}" alt="">`:"<span>Ảnh bìa sẽ hiện ở đây</span>"}
                   </div>
                   <div class="admin-pd-thumbs">
-                    ${(i.images||[]).map((d,o)=>`
+                    ${(i.images||[]).map((l,g)=>`
                       <figure class="admin-pd-thumb">
-                        <img src="${w(d)}" alt="Ảnh ${o+1}">
-                        <button type="button" data-remove-image="${o}">Gỡ</button>
-                        ${o===0?"<span>Bìa</span>":""}
+                        <img src="${w(l)}" alt="Ảnh ${g+1}">
+                        <button type="button" data-remove-image="${g}">Gỡ</button>
+                        ${g===0?"<span>Bìa</span>":""}
                       </figure>
                     `).join("")}
                   </div>
@@ -2773,20 +2827,24 @@
                 <div class="admin-pd-info">
                   <label>Danh mục
                     <select name="category">
-                      ${z.map(d=>`
-                        <option value="${d.id}" ${d.id===i.category?"selected":""}>${w(d.name)}</option>
+                      ${tt.map(l=>`
+                        <option value="${l.id}" ${l.id===i.category?"selected":""}>${w(l.name)}</option>
                       `).join("")}
                     </select>
                   </label>
                   <label class="admin-pd-title">Tên sản phẩm
                     <input name="name" required value="${w(i.name)}" placeholder="Màn hình ONDATA ...">
                   </label>
-                  <p class="admin-pd-price">Liên hệ</p>
+                  <label>Giá bán (đồng)
+                    <input name="price" inputmode="numeric" value="${Number(i.price)>0?w(String(i.price)):""}" placeholder="Ví dụ 2590000">
+                  </label>
+                  <p class="admin-hint">Để trống hoặc 0 thì website hiện Liên hệ và không cho thêm vào giỏ.</p>
+                  <p class="admin-pd-price">${Number(i.price)>0?`${Number(i.price).toLocaleString("vi-VN")}đ`:"Liên hệ"}</p>
                   <div class="admin-spec-table admin-highlights">
-                    ${ot(G(i.specs).highlights).map(d=>`
+                    ${Bt(J(i.specs).highlights).map(l=>`
                       <div class="admin-spec-row">
-                        <input data-highlight-label value="${w(d.label)}" placeholder="Tên thông số">
-                        <input data-highlight-value value="${w(d.value)}" placeholder="Giá trị">
+                        <input data-highlight-label value="${w(l.label)}" placeholder="Tên thông số">
+                        <input data-highlight-value value="${w(l.value)}" placeholder="Giá trị">
                         <button type="button" data-remove-highlight>Gỡ</button>
                       </div>
                     `).join("")}
@@ -2798,16 +2856,26 @@
               <section class="admin-section">
                 <h3>Thông tin chi tiết</h3>
                 <label>Mô tả ngắn<textarea name="shortDesc" rows="3">${w(i.shortDesc)}</textarea></label>
-                <label>Mô tả chi tiết<textarea name="detail" rows="8" placeholder="Xuống dòng để tách đoạn. Một dòng trống để tách đoạn mới.">${w(i.detail)}</textarea></label>
+                <div class="admin-editor">
+                  <p class="admin-editor-label">Mô tả chi tiết</p>
+                  <div class="admin-editor-toolbar">
+                    <button type="button" data-editor="h2">Tiêu đề lớn</button>
+                    <button type="button" data-editor="h3">Tiêu đề nhỏ</button>
+                    <button type="button" data-editor="bold">Chữ đậm</button>
+                    <button type="button" data-editor="ul">Danh sách</button>
+                    <button type="button" data-editor="p">Đoạn văn</button>
+                  </div>
+                  <div id="admin-detail-editor" class="admin-editor-body" contenteditable="true" role="textbox" aria-label="Mô tả chi tiết">${Dt(i.detail)}</div>
+                </div>
               </section>
 
               <section class="admin-section">
                 <h3>Thông số kỹ thuật</h3>
                 <div class="admin-spec-table">
-                  ${ot(G(i.specs).rest).map(d=>`
+                  ${Bt(J(i.specs).rest).map(l=>`
                     <div class="admin-spec-row">
-                      <input data-spec-label value="${w(d.label)}" placeholder="Tên thông số">
-                      <input data-spec-value value="${w(d.value)}" placeholder="Giá trị">
+                      <input data-spec-label value="${w(l.label)}" placeholder="Tên thông số">
+                      <input data-spec-value value="${w(l.value)}" placeholder="Giá trị">
                       <button type="button" data-remove-spec>Gỡ</button>
                     </div>
                   `).join("")}
@@ -2830,38 +2898,162 @@
             `:`
             <section class="admin-card admin-list-card">
               <div class="admin-filters" role="group" aria-label="Lọc theo danh mục">
-                <button type="button" class="admin-filter ${h==="all"?"admin-filter--active":""}" data-category="all">
-                  Tất cả <em>${y.length}</em>
+                <button type="button" class="admin-filter ${c==="all"?"admin-filter--active":""}" data-category="all">
+                  Tất cả <em>${m.length}</em>
                 </button>
-                ${z.map(d=>`
-                  <button type="button" class="admin-filter ${h===d.id?"admin-filter--active":""}" data-category="${d.id}">
-                    ${w(d.name)} <em>${g.get(d.id)||0}</em>
+                ${tt.map(l=>`
+                  <button type="button" class="admin-filter ${c===l.id?"admin-filter--active":""}" data-category="${l.id}">
+                    ${w(l.name)} <em>${V.get(l.id)||0}</em>
                   </button>
                 `).join("")}
               </div>
               <ul class="admin-list">
-                ${a==="hidden"?m(f,p,"Hiện"):m(f,p,"Ẩn")}
+                ${a==="hidden"?T(x,y,"Hiện"):T(x,y,"Ẩn")}
               </ul>
             </section>
             `}
           </div>
         </main>
       </div>
-    `,t.querySelectorAll("[data-section]").forEach(d=>{d.addEventListener("click",()=>{a=d.dataset.section,a==="add"&&(i={...q,stt:M(e)}),s="",c()})}),t.querySelectorAll("[data-category]").forEach(d=>{d.addEventListener("click",()=>{h=d.dataset.category||"all",c()})}),t.querySelector("#admin-logout").addEventListener("click",()=>{sessionStorage.removeItem(L),E(t)}),(k=t.querySelector("#admin-image-input"))==null||k.addEventListener("change",async d=>{const o=[...d.target.files];if(!o.length)return;i=$(t,i);const v=t.querySelector(".admin-hint");v&&(v.textContent="Đang tải ảnh lên...");try{for(const l of o){if(i.images.length>=12)break;const T=await vn(l),D=await I("/api/upload.php",{method:"POST",headers:R(n),body:JSON.stringify({dataUrl:T})});i.images.push(D.image)}s={ok:!0,text:"Đã tải ảnh lên. Bấm lưu sản phẩm để cập nhật website."},c()}catch(l){if(l.status===401){sessionStorage.removeItem(L),E(t,l.message);return}s={ok:!1,text:l.message},c()}}),t.querySelectorAll("[data-remove-image]").forEach(d=>{d.addEventListener("click",()=>{i=$(t,i),i.images.splice(Number(d.dataset.removeImage),1),c()})}),(A=t.querySelector("#admin-add-highlight"))==null||A.addEventListener("click",()=>{i=$(t,i);const d=G(i.specs);d.highlights.push({label:"",value:""}),i.specs=Y(d),c()}),(O=t.querySelector("#admin-add-spec"))==null||O.addEventListener("click",()=>{i=$(t,i);const d=G(i.specs);d.rest.push({label:"",value:""}),i.specs=Y(d),c()}),t.querySelectorAll("[data-remove-highlight], [data-remove-spec]").forEach(d=>{d.addEventListener("click",()=>{var o;(o=d.closest(".admin-spec-row"))==null||o.remove(),i=$(t,i),c()})}),(B=t.querySelector("#admin-reset"))==null||B.addEventListener("click",()=>{i={...q,stt:M(e)},s="",c()}),(N=t.querySelector("#admin-product-form"))==null||N.addEventListener("submit",async d=>{var tt;d.preventDefault();const o=d.currentTarget,v=o.name.value.trim();if(!v)return;const l=$(t,i),T={id:i.id||pn(v,e),stt:i.id&&Number(i.stt)||M(e),category:o.category.value,name:v,specs:l.specs,notes:o.notes.value,shortDesc:o.shortDesc.value,detail:o.detail.value,images:i.images||[],hidden:!!i.hidden},D=i.id?e.map(C=>C.id===i.id?T:C):[...e,T],V=o.querySelector('button[type="submit"]');V.disabled=!0;try{const C=await I("/api/catalog.php",{method:"POST",headers:R(n),body:JSON.stringify({rows:D})});if(!Array.isArray(C.rows))throw new Error(C.message||"Không nhận được danh sách sản phẩm từ hosting.");e=C.rows,Q(e),a=T.hidden?"hidden":"visible",i={...q,stt:M(e)},s={ok:!0,text:"Đã lưu. Sản phẩm đã được cập nhật trên website."},c()}catch(C){if(C.status===401){sessionStorage.removeItem(L),E(t,C.message);return}V.disabled=!1;let S=t.querySelector(".admin-alert");S||(S=document.createElement("p"),S.className="admin-alert",(tt=t.querySelector(".admin-top"))==null||tt.insertAdjacentElement("afterend",S)),S.classList.remove("admin-alert--ok"),S.textContent=C.message}}),t.querySelectorAll("[data-edit]").forEach(d=>{d.addEventListener("click",()=>{const o=e.find(v=>v.id===d.dataset.edit);o&&(i={...o,images:[...o.images||[]]},s="",a="add",c())})}),t.querySelectorAll("[data-hide]").forEach(d=>{d.addEventListener("click",async()=>{const o=e.find(l=>l.id===d.dataset.hide);if(!o)return;const v=e.map(l=>l.id===o.id?{...l,hidden:!l.hidden}:l);try{const l=await I("/api/catalog.php",{method:"POST",headers:R(n),body:JSON.stringify({rows:v})});if(!Array.isArray(l.rows))throw new Error(l.message||"Không nhận được danh sách sản phẩm từ hosting.");e=l.rows,Q(e),i.id===o.id&&(i={...i,hidden:!o.hidden}),a=o.hidden?"visible":"hidden",s={ok:!0,text:o.hidden?"Đã hiện sản phẩm trên website.":"Đã ẩn sản phẩm khỏi website."},c()}catch(l){if(l.status===401){sessionStorage.removeItem(L),E(t,l.message);return}s={ok:!1,text:l.message},c()}})}),t.querySelectorAll("[data-delete]").forEach(d=>{d.addEventListener("click",async()=>{const o=e.find(l=>l.id===d.dataset.delete);if(!o||!window.confirm(`Xóa sản phẩm "${o.name}"?`))return;const v=e.filter(l=>l.id!==o.id);try{const l=await I("/api/catalog.php",{method:"POST",headers:R(n),body:JSON.stringify({rows:v})});if(!Array.isArray(l.rows))throw new Error(l.message||"Không nhận được danh sách sản phẩm từ hosting.");e=l.rows,Q(e),i.id===o.id&&(i={...q,stt:M(e)}),s={ok:!0,text:"Đã xóa sản phẩm."},c()}catch(l){s={ok:!1,text:l.message},c()}})})};c()}function ht(t,n){const e=String(t||"").trim(),i=String(n||"").trim();return!e&&!i?":":`${e}: ${i}`}function ot(t){return t.length?t:[{label:"",value:""}]}function Y(t){const n=(t.highlights||[]).map(i=>ht(i.label,i.value)),e=(t.rest||[]).map(i=>ht(i.label,i.value));return["@@highlight",...n,"@@specs",...e].join(`
-`)}function lt(t,n,e,i){const s=[...t.querySelectorAll(n)],a=[...t.querySelectorAll(e)];return s.map((c,u)=>{var r;return{label:c.value.trim(),value:(((r=a[u])==null?void 0:r.value)||"").trim()}})}function mn(t){const n=lt(t,"[data-highlight-label]","[data-highlight-value]"),e=lt(t,"[data-spec-label]","[data-spec-value]");return!n.length&&!e.length?"":Y({highlights:n,rest:e})}function $(t,n){const e=t.querySelector("#admin-product-form");if(!e)return n;const i=mn(t);return{...n,category:e.category.value,name:e.name.value,specs:i,notes:e.notes.value,shortDesc:e.shortDesc.value,detail:e.detail.value}}function vn(t){return new Promise((n,e)=>{if(!/^image\/(jpeg|png|webp|gif)$/.test(t.type)){e(new Error("Chỉ nhận ảnh JPG, PNG, WEBP hoặc GIF"));return}if(t.size>8e6){e(new Error("Mỗi ảnh tối đa 8MB"));return}const i=new FileReader;i.onload=()=>n(i.result),i.onerror=()=>e(new Error("Không đọc được ảnh trên máy")),i.readAsDataURL(t)})}function M(t){return t.reduce((e,i)=>Math.max(e,Number(i.stt)||0),0)+1}let mt=0,rt="all";const _={aio:{label:"Máy tính All-in-one",sub:"Thiết kế tinh gọn, hiệu năng vượt trội all-in-one"},monitor:{label:"Màn hình",sub:"Hiển thị sắc nét, công nghệ bảo vệ mắt đỉnh cao"},keyboard:{label:"Bàn phím",sub:"Cảm giác gõ êm ái, switch bền bỉ, thiết kế tinh xảo"},mouse:{label:"Chuột",sub:"Độ nhạy chuẩn xác, công thái học vừa vặn lòng bàn tay"},ram:{label:"RAM",sub:"Tốc độ vượt trội, đa nhiệm bền bỉ"},accessories:{label:"Phụ kiện",sub:"Hoàn thiện góc làm việc và trải nghiệm đỉnh cao"},laptop:{label:"Máy tính All-in-one",sub:"Thiết kế tinh gọn, hiệu năng vượt trội all-in-one"},desktop:{label:"Máy tính All-in-one",sub:"Thiết kế tinh gọn, hiệu năng vượt trội all-in-one"},all:{label:"Sản phẩm",sub:"Tất cả sản phẩm chính hãng Ondata"}};function X(t){let n=document.querySelector(".toast-container");n||(n=document.createElement("div"),n.className="toast-container",document.body.appendChild(n));const e=document.createElement("div");e.className="toast-alert",e.innerHTML=`<span style="color:#7ea835;font-weight:700;">✓</span> <span>${t}</span>`,n.appendChild(e),setTimeout(()=>{e.style.opacity="0",e.style.transform="translateY(10px)",setTimeout(()=>e.remove(),300)},3e3)}function bn(){if(window.location.hash&&window.location.hash.startsWith("#/")){const n=window.location.hash.slice(1);window.history.replaceState({},"",n)}let t=window.location.pathname.replace(/\/+$/,"")||"/";if(t.startsWith("/dist")&&(t=t.replace(/^\/dist/,"")||"/"),t.startsWith("/san-pham")){const n=t.split("/").filter(Boolean),e=n[1]||"all",i=n[2]||null;if(i)return{page:"detail",cat:e,id:i};if(e!=="all"){const s=pt(e);if(s)return{page:"detail",cat:s.cat,id:s.id}}return{page:"catalog",cat:e}}return t.startsWith("/ve-ondata")||t.startsWith("/gioi-thieu")?{page:"about"}:t.startsWith("/tin-tuc")?{page:"news"}:t.startsWith("/lien-he")?{page:"contact"}:t.startsWith("/ho-tro")?{page:"support",sub:t.split("/").filter(Boolean)[1]||null}:t.startsWith("/admin")?{page:"admin"}:{page:"home"}}function x(t){const n=t.startsWith("#/")?t.slice(1):t;window.location.pathname!==n&&window.history.pushState({},"",n),j(),window.scrollTo({top:0,behavior:"smooth"})}window.navigate=x;function fn(){return`
-    ${ft()}
-    ${Tt()}
-    ${Ct()}
-  `}function yn(){document.querySelectorAll(".sidebar-item a[data-cat]").forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),x(`/san-pham/${n.dataset.cat}`)})}),document.querySelectorAll('a[href="#featured-products"], a[href="/san-pham/all"]').forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),x("/san-pham/all")})});const t=document.getElementById("newsletter-form");t&&(t.onsubmit=n=>{n.preventDefault();const e=document.getElementById("newsletter-email");e!=null&&e.value&&(X(`Đã đăng ký nhận tin thành công: ${e.value}`),e.value="")}),document.querySelectorAll(".product-item-card").forEach(n=>{n.onclick=()=>{const e=n.dataset.id,i=n.dataset.cat;x(e&&i?`/san-pham/${i}/${e}`:"/san-pham/all")}})}function kn(t){qt(t),document.querySelectorAll(".catsidebar-link[data-cat]").forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),x(`/san-pham/${n.dataset.cat}`)})})}function wn(t){const n=_[t]||_.all;return Bt(t,n)}function xn(t){It(),document.querySelectorAll(".catsidebar-link[data-cat]").forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),x(`/san-pham/${n.dataset.cat}`)})})}function Tn(){const t=document.getElementById("nav-hamburger"),n=document.getElementById("nav-menu");if(t&&n){const p=m=>{n.classList.toggle("mobile-open",m),t.classList.toggle("is-open",m),document.body.classList.toggle("menu-open",m);const k=document.getElementById("navbar");m?(document.documentElement.style.setProperty("--mobile-nav-h",`${k?k.offsetHeight:120}px`),document.body.appendChild(n)):k&&n.parentElement===document.body&&k.querySelector(".nav-container").appendChild(n)};t.onclick=()=>p(!n.classList.contains("mobile-open")),n.querySelectorAll("a").forEach(m=>{m.addEventListener("click",()=>p(!1))})}const e=document.getElementById("nav-search-icon");e&&(e.onclick=()=>{const p=document.getElementById("search-input");p&&p.focus()});const i=document.getElementById("search-input"),s=document.getElementById("search-dropdown"),a=document.querySelector(".search-btn");if(i&&s){let p=[],m=-1;const k=o=>{switch(o){case"aio":case"laptop":case"desktop":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>';case"monitor":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="10.5" y2="17"/><line x1="16" y1="21" x2="13.5" y2="17"/></svg>';case"keyboard":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="7" y1="14" x2="17" y2="14"/></svg>';case"mouse":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>';case"ram":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><line x1="5" y1="16" x2="5" y2="18.5"/><line x1="8" y1="16" x2="8" y2="18.5"/><line x1="11" y1="16" x2="11" y2="18.5"/><line x1="13" y1="16" x2="13" y2="18.5"/><line x1="16" y1="16" x2="16" y2="18.5"/><line x1="19" y1="16" x2="19" y2="18.5"/></svg>';case"accessories":default:return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'}},A=o=>{var v;return((v=_[o])==null?void 0:v.label)||"Sản phẩm"},O=o=>{const v=(o||"").trim();v?(p=nt(v),m=-1,p.length>0?s.innerHTML=`
-            <div class="search-header-label">Tìm thấy ${p.length} sản phẩm</div>
-            ${p.map((l,T)=>`
-              <div class="search-item" data-id="${l.id}" data-cat="${l.cat}" data-idx="${T}">
-                <span class="search-item-icon">${k(l.cat)}</span>
+    `,t.querySelectorAll("[data-section]").forEach(l=>{l.addEventListener("click",async()=>{a=l.dataset.section,a==="add"&&(i={...Y,stt:P(e)}),(a==="orders-new"||a==="orders-done")&&await f(),s="",u()})}),t.querySelectorAll("[data-category]").forEach(l=>{l.addEventListener("click",()=>{c=l.dataset.category||"all",u()})}),t.querySelector("#admin-logout").addEventListener("click",()=>{sessionStorage.removeItem(N),O(t)}),t.querySelectorAll("[data-order-status]").forEach(l=>{l.addEventListener("click",async()=>{l.disabled=!0;try{const g=await I("/api/orders.php",{method:"POST",headers:G(n),body:JSON.stringify({code:l.dataset.orderStatus,status:l.dataset.nextStatus})});h=Array.isArray(g.orders)?g.orders:h,s={ok:!0,text:l.dataset.nextStatus==="done"?"Đã chuyển sang đơn đã xử lý.":"Đã chuyển về đơn mới."},u()}catch(g){if(g.status===401){sessionStorage.removeItem(N),O(t,g.message);return}s={ok:!1,text:g.message},u()}})}),(k=t.querySelector("#admin-image-input"))==null||k.addEventListener("change",async l=>{const g=[...l.target.files];if(!g.length)return;i=K(t,i);const H=t.querySelector(".admin-hint");H&&(H.textContent="Đang tải ảnh lên...");try{for(const b of g){if(i.images.length>=12)break;const C=await Fn(b),z=await I("/api/upload.php",{method:"POST",headers:G(n),body:JSON.stringify({dataUrl:C})});i.images.push(z.image)}s={ok:!0,text:"Đã tải ảnh lên. Bấm lưu sản phẩm để cập nhật website."},u()}catch(b){if(b.status===401){sessionStorage.removeItem(N),O(t,b.message);return}s={ok:!1,text:b.message},u()}}),t.querySelectorAll("[data-remove-image]").forEach(l=>{l.addEventListener("click",()=>{i=K(t,i),i.images.splice(Number(l.dataset.removeImage),1),u()})}),(D=t.querySelector("#admin-add-highlight"))==null||D.addEventListener("click",()=>{i=K(t,i);const l=J(i.specs);l.highlights.push({label:"",value:""}),i.specs=dt(l),u()}),(U=t.querySelector("#admin-add-spec"))==null||U.addEventListener("click",()=>{i=K(t,i);const l=J(i.specs);l.rest.push({label:"",value:""}),i.specs=dt(l),u()}),t.querySelectorAll("[data-remove-highlight], [data-remove-spec]").forEach(l=>{l.addEventListener("click",()=>{var g;(g=l.closest(".admin-spec-row"))==null||g.remove(),i=K(t,i),u()})}),jn(t),(_=t.querySelector("#admin-reset"))==null||_.addEventListener("click",()=>{i={...Y,stt:P(e)},s="",u()}),(yt=t.querySelector("#admin-product-form"))==null||yt.addEventListener("submit",async l=>{var wt;l.preventDefault();const g=l.currentTarget,H=g.name.value.trim();if(!H)return;const b=K(t,i),C={id:i.id||Vn(H,e),stt:i.id&&Number(i.stt)||P(e),category:g.category.value,name:H,specs:b.specs,notes:g.notes.value,shortDesc:g.shortDesc.value,detail:b.detail,images:i.images||[],hidden:!!i.hidden,price:Kn(g.price.value)};if(C.price===null){s={ok:!1,text:"Giá bán không hợp lệ."},u();return}const z=i.id?e.map(E=>E.id===i.id?C:E):[...e,C],kt=g.querySelector('button[type="submit"]');kt.disabled=!0;try{const E=await I("/api/catalog.php",{method:"POST",headers:G(n),body:JSON.stringify({rows:z})});if(!Array.isArray(E.rows))throw new Error(E.message||"Không nhận được danh sách sản phẩm từ hosting.");e=E.rows,at(e),a=C.hidden?"hidden":"visible",i={...Y,stt:P(e)},s={ok:!0,text:"Đã lưu. Sản phẩm đã được cập nhật trên website."},u()}catch(E){if(E.status===401){sessionStorage.removeItem(N),O(t,E.message);return}kt.disabled=!1;let j=t.querySelector(".admin-alert");j||(j=document.createElement("p"),j.className="admin-alert",(wt=t.querySelector(".admin-top"))==null||wt.insertAdjacentElement("afterend",j)),j.classList.remove("admin-alert--ok"),j.textContent=E.message}}),t.querySelectorAll("[data-edit]").forEach(l=>{l.addEventListener("click",()=>{const g=e.find(H=>H.id===l.dataset.edit);g&&(i={...g,images:[...g.images||[]],price:Number(g.price)||0},s="",a="add",u())})}),t.querySelectorAll("[data-hide]").forEach(l=>{l.addEventListener("click",async()=>{const g=e.find(b=>b.id===l.dataset.hide);if(!g)return;const H=e.map(b=>b.id===g.id?{...b,hidden:!b.hidden}:b);try{const b=await I("/api/catalog.php",{method:"POST",headers:G(n),body:JSON.stringify({rows:H})});if(!Array.isArray(b.rows))throw new Error(b.message||"Không nhận được danh sách sản phẩm từ hosting.");e=b.rows,at(e),i.id===g.id&&(i={...i,hidden:!g.hidden}),a=g.hidden?"visible":"hidden",s={ok:!0,text:g.hidden?"Đã hiện sản phẩm trên website.":"Đã ẩn sản phẩm khỏi website."},u()}catch(b){if(b.status===401){sessionStorage.removeItem(N),O(t,b.message);return}s={ok:!1,text:b.message},u()}})}),t.querySelectorAll("[data-delete]").forEach(l=>{l.addEventListener("click",async()=>{const g=e.find(b=>b.id===l.dataset.delete);if(!g||!window.confirm(`Xóa sản phẩm "${g.name}"?`))return;const H=e.filter(b=>b.id!==g.id);try{const b=await I("/api/catalog.php",{method:"POST",headers:G(n),body:JSON.stringify({rows:H})});if(!Array.isArray(b.rows))throw new Error(b.message||"Không nhận được danh sách sản phẩm từ hosting.");e=b.rows,at(e),i.id===g.id&&(i={...Y,stt:P(e)}),s={ok:!0,text:"Đã xóa sản phẩm."},u()}catch(b){s={ok:!1,text:b.message},u()}})})};await f(),u()}function $t(t,n){const e=String(t||"").trim(),i=String(n||"").trim();return!e&&!i?":":`${e}: ${i}`}function Bt(t){return t.length?t:[{label:"",value:""}]}function dt(t){const n=(t.highlights||[]).map(i=>$t(i.label,i.value)),e=(t.rest||[]).map(i=>$t(i.label,i.value));return["@@highlight",...n,"@@specs",...e].join(`
+`)}function Et(t,n,e,i){const s=[...t.querySelectorAll(n)],a=[...t.querySelectorAll(e)];return s.map((h,v)=>{var o;return{label:h.value.trim(),value:(((o=a[v])==null?void 0:o.value)||"").trim()}})}function Rn(t){const n=Et(t,"[data-highlight-label]","[data-highlight-value]"),e=Et(t,"[data-spec-label]","[data-spec-value]");return!n.length&&!e.length?"":dt({highlights:n,rest:e})}function zn(t,n){const e=t.querySelector("#admin-detail-editor");return e?Lt(e.innerHTML).trim():n}function jn(t){const n=t.querySelector("#admin-detail-editor");n&&t.querySelectorAll("[data-editor]").forEach(e=>{e.addEventListener("mousedown",i=>i.preventDefault()),e.addEventListener("click",()=>{n.focus();const i=e.dataset.editor;i==="bold"?document.execCommand("bold"):i==="ul"?document.execCommand("insertUnorderedList"):document.execCommand("formatBlock",!1,i)})})}function K(t,n){const e=t.querySelector("#admin-product-form");if(!e)return n;const i=Rn(t);return{...n,category:e.category.value,name:e.name.value,specs:i,notes:e.notes.value,shortDesc:e.shortDesc.value,detail:zn(t,n.detail),price:e.price?e.price.value:n.price}}function Kn(t){const n=String(t||"").replace(/[^\d]/g,"");if(!n)return 0;const e=Number(n);return!Number.isFinite(e)||e>5e8?null:e}function Fn(t){return new Promise((n,e)=>{if(!/^image\/(jpeg|png|webp|gif)$/.test(t.type)){e(new Error("Chỉ nhận ảnh JPG, PNG, WEBP hoặc GIF"));return}if(t.size>8e6){e(new Error("Mỗi ảnh tối đa 8MB"));return}const i=new FileReader;i.onload=()=>n(i.result),i.onerror=()=>e(new Error("Không đọc được ảnh trên máy")),i.readAsDataURL(t)})}function Wn(t){const n=new Date(t);if(Number.isNaN(n.getTime()))return String(t||"");const e=i=>String(i).padStart(2,"0");return`${e(n.getDate())}/${e(n.getMonth()+1)}/${n.getFullYear()} ${e(n.getHours())}:${e(n.getMinutes())}:${e(n.getSeconds())}`}function P(t){return t.reduce((e,i)=>Math.max(e,Number(i.stt)||0),0)+1}const Ot="ondata-cart";function F(){try{const t=JSON.parse(localStorage.getItem(Ot)||"[]");return Array.isArray(t)?t.map(n=>({id:String((n==null?void 0:n.id)||""),qty:Math.min(99,Math.max(1,Math.round(Number(n==null?void 0:n.qty)||1)))})).filter(n=>n.id):[]}catch{return[]}}function ot(t){localStorage.setItem(Ot,JSON.stringify(t))}function qt(){return F()}function ft(){return F().reduce((t,n)=>t+n.qty,0)}function Qn(t,n=1){const e=String(t||""),i=Math.min(99,Math.max(1,Math.round(Number(n)||1)));if(!e)return F();const s=F(),a=s.find(c=>c.id===e);return a?a.qty=Math.min(99,a.qty+i):s.push({id:e,qty:i}),ot(s),s}function rt(t,n){const e=Math.round(Number(n)||0),i=F().map(s=>s.id===t?{...s,qty:Math.min(99,e)}:s).filter(s=>s.qty>0);return ot(i),i}function Xn(t){const n=F().filter(e=>e.id!==t);return ot(n),n}function Un(){ot([])}const Vt=1e6,_n="Chờ xác nhận";function Pt(t){return Number(t)>=Vt?"Miễn phí":_n}function $(t){return String(t??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}function R(){return qt().map(t=>{var e;const n=ct(t.id);return!n||!ut(n)?null:{id:n.id,cat:n.cat,name:n.name,image:((e=n.images)==null?void 0:e[0])||"",price:Number(n.price)||0,qty:t.qty}}).filter(Boolean)}function ht(){const t=new Set(R().map(n=>n.id));return qt().filter(n=>!t.has(n.id)).length}function Gt(){return ht()?'<p class="shop-note">Có sản phẩm chưa có giá bán hoặc không còn trên website nên chưa đặt hàng được.</p>':""}function Rt(t=R()){const n=t.reduce((i,s)=>i+s.price*s.qty,0),e=Pt(n);return{subtotal:n,shipping:e,freeShip:n>=Vt,total:n}}function Yn(){const t=R(),n=Rt(t);return`
+    <section class="shop-page" id="cart-page">
+      <div class="shop-container">
+        <nav class="shop-crumb" aria-label="Breadcrumb">
+          <a href="/">Trang chủ</a>
+          <span>›</span>
+          <span>Giỏ hàng</span>
+        </nav>
+        <h1>Giỏ hàng</h1>
+        ${t.length?`
+          <div class="shop-layout">
+            <div class="shop-lines">
+              ${t.map(e=>`
+                <article class="shop-line" data-cart-id="${$(e.id)}">
+                  <a class="shop-line-thumb" href="/san-pham/${$(e.cat)}/${$(e.id)}">
+                    ${e.image?`<img src="${$(e.image)}" alt="">`:"<span>ONDATA</span>"}
+                  </a>
+                  <div class="shop-line-info">
+                    <a href="/san-pham/${$(e.cat)}/${$(e.id)}">${$(e.name)}</a>
+                    <p>${B(e.price)}</p>
+                    <div class="shop-qty">
+                      <button type="button" data-qty-minus="${$(e.id)}" aria-label="Giảm số lượng">−</button>
+                      <input type="number" min="1" max="99" value="${e.qty}" data-qty-input="${$(e.id)}" aria-label="Số lượng">
+                      <button type="button" data-qty-plus="${$(e.id)}" aria-label="Tăng số lượng">+</button>
+                    </div>
+                  </div>
+                  <div class="shop-line-side">
+                    <strong>${B(e.price*e.qty)}</strong>
+                    <button type="button" data-remove-cart="${$(e.id)}">Xóa</button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+            <aside class="shop-summary">
+              <h2>Tóm tắt</h2>
+              <p><span>Tạm tính</span><strong>${B(n.subtotal)}</strong></p>
+              <p class="shop-shipping"><span>Phí giao hàng</span><strong>${n.shipping}</strong></p>
+              <p class="shop-summary-total"><span>Tổng cộng</span><strong>${B(n.total)}</strong></p>
+              ${n.freeShip?"":'<p class="shop-note">Tổng cộng chưa gồm phí giao hàng.</p>'}
+              <a class="shop-primary" href="/dat-hang">Đặt hàng</a>
+              <a class="shop-secondary" href="/san-pham/all">Tiếp tục mua</a>
+            </aside>
+          </div>
+        `:`
+          <div class="shop-empty">
+            <p>${ht()?"Sản phẩm trong giỏ chưa có giá bán nên chưa đặt hàng được.":"Giỏ hàng đang trống."}</p>
+            ${Gt()}
+            <a class="shop-primary" href="/san-pham/all">Xem sản phẩm</a>
+          </div>
+        `}
+      </div>
+    </section>
+  `}function Zn(){const t=R(),n=Rt(t);return t.length?`
+    <section class="shop-page" id="checkout-page">
+      <div class="shop-container">
+        <nav class="shop-crumb" aria-label="Breadcrumb">
+          <a href="/">Trang chủ</a>
+          <span>›</span>
+          <a href="/gio-hang">Giỏ hàng</a>
+          <span>›</span>
+          <span>Đặt hàng</span>
+        </nav>
+        <h1>Đặt hàng trực tuyến</h1>
+        <div class="shop-layout">
+          <form class="shop-form" id="checkout-form">
+            <p class="shop-note">Các mục có dấu * là bắt buộc.</p>
+            <label>
+              <span>Họ và tên <abbr class="shop-required" title="Bắt buộc">*</abbr></span>
+              <input name="name" required maxlength="80" autocomplete="name" placeholder="Nguyễn Văn A" aria-required="true">
+            </label>
+            <label>
+              <span>Số điện thoại <abbr class="shop-required" title="Bắt buộc">*</abbr></span>
+              <input name="phone" required maxlength="15" inputmode="tel" autocomplete="tel" placeholder="0916 666 804" aria-required="true">
+            </label>
+            <label>
+              <span>Địa chỉ nhận hàng <abbr class="shop-required" title="Bắt buộc">*</abbr></span>
+              <textarea name="address" required maxlength="300" rows="3" placeholder="Số nhà, đường, phường, tỉnh/thành" aria-required="true"></textarea>
+            </label>
+            <label>
+              <span>Ghi chú</span>
+              <textarea name="note" maxlength="500" rows="3" placeholder="Giờ nhận hàng, xuất hóa đơn..."></textarea>
+            </label>
+            <p class="shop-form-error" id="checkout-error" hidden></p>
+            <button class="shop-primary" type="submit" disabled>Đặt hàng</button>
+          </form>
+          <aside class="shop-summary">
+            <h2>Đơn hàng</h2>
+            ${t.map(e=>`
+              <p class="shop-summary-line">
+                <span>${$(e.name)} × ${e.qty}</span>
+                <strong>${B(e.price*e.qty)}</strong>
+              </p>
+            `).join("")}
+            <p><span>Tạm tính</span><strong>${B(n.subtotal)}</strong></p>
+            <p class="shop-shipping"><span>Phí giao hàng</span><strong>${n.shipping}</strong></p>
+            <p class="shop-summary-total"><span>Tổng cộng</span><strong>${B(n.total)}</strong></p>
+            ${n.freeShip?"":'<p class="shop-note">Tổng cộng chưa gồm phí giao hàng.</p>'}
+          </aside>
+        </div>
+      </div>
+    </section>
+  `:`
+      <section class="shop-page">
+        <div class="shop-container">
+          <div class="shop-empty">
+            <h1>Đặt hàng</h1>
+            <p>${ht()?"Sản phẩm trong giỏ chưa có giá bán nên chưa đặt hàng được.":"Giỏ hàng đang trống nên chưa thể đặt hàng."}</p>
+            ${Gt()}
+            <a class="shop-primary" href="/san-pham/all">Xem sản phẩm</a>
+          </div>
+        </div>
+      </section>
+    `}function Jn(t){return`
+    <section class="shop-page">
+      <div class="shop-container">
+        <div class="shop-empty">
+          <h1>Đã nhận đơn hàng</h1>
+          <p>Mã đơn <strong>${$(t.code)}</strong>. Ondata sẽ gọi lại để xác nhận.</p>
+          <p>Tổng cộng: <strong>${B(t.total)}</strong></p>
+          <p>Phí giao hàng: <strong>${$(t.shippingNote||Pt(t.total))}</strong></p>
+          <a class="shop-primary" href="/">Về trang chủ</a>
+        </div>
+      </div>
+    </section>
+  `}let nt=ft(),pt=null,Mt="all";const gt={aio:{label:"Máy tính All-in-one",sub:"Thiết kế tinh gọn, hiệu năng vượt trội all-in-one"},monitor:{label:"Màn hình",sub:"Hiển thị sắc nét, công nghệ bảo vệ mắt đỉnh cao"},keyboard:{label:"Bàn phím",sub:"Cảm giác gõ êm ái, switch bền bỉ, thiết kế tinh xảo"},mouse:{label:"Chuột",sub:"Độ nhạy chuẩn xác, công thái học vừa vặn lòng bàn tay"},ram:{label:"RAM",sub:"Tốc độ vượt trội, đa nhiệm bền bỉ"},accessories:{label:"Phụ kiện",sub:"Hoàn thiện góc làm việc và trải nghiệm đỉnh cao"},laptop:{label:"Máy tính All-in-one",sub:"Thiết kế tinh gọn, hiệu năng vượt trội all-in-one"},desktop:{label:"Máy tính All-in-one",sub:"Thiết kế tinh gọn, hiệu năng vượt trội all-in-one"},all:{label:"Sản phẩm",sub:"Tất cả sản phẩm chính hãng Ondata"}};function W(t){let n=document.querySelector(".toast-container");n||(n=document.createElement("div"),n.className="toast-container",document.body.appendChild(n));const e=document.createElement("div");e.className="toast-alert",e.innerHTML=`<span style="color:#7ea835;font-weight:700;">✓</span> <span>${t}</span>`,n.appendChild(e),setTimeout(()=>{e.style.opacity="0",e.style.transform="translateY(10px)",setTimeout(()=>e.remove(),300)},3e3)}function te(){if(window.location.hash&&window.location.hash.startsWith("#/")){const n=window.location.hash.slice(1);window.history.replaceState({},"",n)}let t=window.location.pathname.replace(/\/+$/,"")||"/";if(t.startsWith("/dist")&&(t=t.replace(/^\/dist/,"")||"/"),t.startsWith("/san-pham")){const n=t.split("/").filter(Boolean),e=n[1]||"all",i=n[2]||null;if(i)return{page:"detail",cat:e,id:i};if(e!=="all"){const s=ct(e);if(s)return{page:"detail",cat:s.cat,id:s.id}}return{page:"catalog",cat:e}}return t.startsWith("/ve-ondata")||t.startsWith("/gioi-thieu")?{page:"about"}:t.startsWith("/tin-tuc")?{page:"news"}:t.startsWith("/lien-he")?{page:"contact"}:t.startsWith("/ho-tro")?{page:"support",sub:t.split("/").filter(Boolean)[1]||null}:t.startsWith("/gio-hang")?{page:"cart"}:t.startsWith("/dat-hang")?{page:"checkout"}:t.startsWith("/admin")?{page:"admin"}:{page:"home"}}function A(t){const n=t.startsWith("#/")?t.slice(1):t;window.location.pathname!==n&&window.history.pushState({},"",n),S(),window.scrollTo({top:0,behavior:"smooth"})}window.navigate=A;function ne(){return`
+    ${Ft()}
+    ${_t()}
+    ${Yt()}
+  `}function ee(){document.querySelectorAll(".sidebar-item a[data-cat]").forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),A(`/san-pham/${n.dataset.cat}`)})}),document.querySelectorAll('a[href="#featured-products"], a[href="/san-pham/all"]').forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),A("/san-pham/all")})});const t=document.getElementById("newsletter-form");t&&(t.onsubmit=n=>{n.preventDefault();const e=document.getElementById("newsletter-email");e!=null&&e.value&&(W(`Đã đăng ký nhận tin thành công: ${e.value}`),e.value="")}),document.querySelectorAll(".product-item-card").forEach(n=>{n.onclick=()=>{const e=n.dataset.id,i=n.dataset.cat;A(e&&i?`/san-pham/${i}/${e}`:"/san-pham/all")}})}function ie(){nt=ft();const t=document.getElementById("cart-badge");t&&(t.textContent=String(nt))}function zt(t,n=1,e=!1){const i=ct(t);if(!i||!ut(i)){W("Sản phẩm này đang để giá Liên hệ.");return}if(Qn(i.id,n),ie(),e){A("/dat-hang");return}W(`Đã thêm ${i.name} vào giỏ hàng.`)}window.addProductToCart=zt;function se(){document.querySelectorAll("[data-qty-minus]").forEach(t=>{t.addEventListener("click",()=>{const n=t.getAttribute("data-qty-minus"),e=R().find(i=>i.id===n);e&&(rt(n,e.qty-1),S())})}),document.querySelectorAll("[data-qty-plus]").forEach(t=>{t.addEventListener("click",()=>{const n=t.getAttribute("data-qty-plus"),e=R().find(i=>i.id===n);e&&(rt(n,e.qty+1),S())})}),document.querySelectorAll("[data-qty-input]").forEach(t=>{t.addEventListener("change",()=>{rt(t.getAttribute("data-qty-input"),t.value),S()})}),document.querySelectorAll("[data-remove-cart]").forEach(t=>{t.addEventListener("click",()=>{Xn(t.getAttribute("data-remove-cart")),S()})})}function ae(){const t=document.getElementById("checkout-form");if(!t)return;const n=t.querySelector('button[type="submit"]'),e=()=>{const i=t.name.value.trim(),s=t.phone.value.trim(),a=t.address.value.trim();n.disabled=!i||!s||!a};t.addEventListener("input",e),e(),t.addEventListener("submit",async i=>{i.preventDefault();const s=document.getElementById("checkout-error");if(e(),!n.disabled){n.disabled=!0,s&&(s.hidden=!0);try{await bt();const a=R();if(!a.length||ht())throw new Error("Sản phẩm trong giỏ chưa có giá bán nên chưa đặt hàng được.");const h=await(await fetch("/api/order.php",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({name:t.name.value.trim(),phone:t.phone.value.trim(),address:t.address.value.trim(),note:t.note.value.trim(),items:a.map(v=>({id:v.id,qty:v.qty}))})})).json().catch(()=>null);if(!h||h.ok!==!0)throw new Error((h==null?void 0:h.message)||"Chưa đặt được đơn hàng. Hãy thử lại.");Un(),pt=h,A("/dat-hang/thanh-cong")}catch(a){e(),s&&(s.hidden=!1,s.textContent=a.message)}}})}function ce(t){pn(t,(n,e,i)=>{zt(n.id,e,!!i)}),document.querySelectorAll(".catsidebar-link[data-cat]").forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),A(`/san-pham/${n.dataset.cat}`)})})}function oe(t){const n=gt[t]||gt.all;return tn(t,n)}function he(t){hn(),document.querySelectorAll(".catsidebar-link[data-cat]").forEach(n=>{n.addEventListener("click",e=>{e.preventDefault(),A(`/san-pham/${n.dataset.cat}`)})})}function le(){const t=document.getElementById("nav-hamburger"),n=document.getElementById("nav-menu");if(t&&n){const d=m=>{n.classList.toggle("mobile-open",m),t.classList.toggle("is-open",m),document.body.classList.toggle("menu-open",m);const x=document.getElementById("navbar");m?(document.documentElement.style.setProperty("--mobile-nav-h",`${x?x.offsetHeight:120}px`),document.body.appendChild(n)):x&&n.parentElement===document.body&&x.querySelector(".nav-container").appendChild(n)};t.onclick=()=>d(!n.classList.contains("mobile-open")),n.querySelectorAll("a").forEach(m=>{m.addEventListener("click",()=>d(!1))})}const e=document.getElementById("nav-search-icon");e&&(e.onclick=()=>{const d=document.getElementById("search-input");d&&d.focus()});const i=document.getElementById("search-input"),s=document.getElementById("search-dropdown"),a=document.querySelector(".search-btn");if(i&&s){let d=[],m=-1;const x=y=>{switch(y){case"aio":case"laptop":case"desktop":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="13" rx="2"/><line x1="12" y1="16" x2="12" y2="20"/><line x1="8" y1="20" x2="16" y2="20"/></svg>';case"monitor":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="10.5" y2="17"/><line x1="16" y1="21" x2="13.5" y2="17"/></svg>';case"keyboard":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2.5"/><line x1="7" y1="14" x2="17" y2="14"/></svg>';case"mouse":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="3" width="12" height="18" rx="6"/><circle cx="12" cy="7.5" r="1.2" fill="currentColor"/></svg>';case"ram":return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="9" rx="1.5"/><line x1="5" y1="16" x2="5" y2="18.5"/><line x1="8" y1="16" x2="8" y2="18.5"/><line x1="11" y1="16" x2="11" y2="18.5"/><line x1="13" y1="16" x2="13" y2="18.5"/><line x1="16" y1="16" x2="16" y2="18.5"/><line x1="19" y1="16" x2="19" y2="18.5"/></svg>';case"accessories":default:return'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="2" x2="12" y2="22"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>'}},V=y=>{var T;return((T=gt[y])==null?void 0:T.label)||"Sản phẩm"},L=y=>{const T=(y||"").trim();T?(d=xt(T),m=-1,d.length>0?s.innerHTML=`
+            <div class="search-header-label">Tìm thấy ${d.length} sản phẩm</div>
+            ${d.map((k,D)=>`
+              <div class="search-item" data-id="${k.id}" data-cat="${k.cat}" data-idx="${D}">
+                <span class="search-item-icon">${x(k.cat)}</span>
                 <div class="search-item-details">
-                  <span class="search-item-name">${l.name}</span>
-                  <span class="search-item-cat">${l.badge?`<span class="search-badge">${l.badge}</span>`:""} ${A(l.cat)}</span>
+                  <span class="search-item-name">${k.name}</span>
+                  <span class="search-item-cat">${k.badge?`<span class="search-badge">${k.badge}</span>`:""} ${V(k.cat)}</span>
                 </div>
-                <span class="search-item-price">Liên hệ</span>
+                <span class="search-item-price">${B(k.price)}</span>
               </div>
             `).join("")}
           `:s.innerHTML=`
@@ -2869,34 +3061,36 @@
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" opacity="0.4">
                 <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
               </svg>
-              <span>Không tìm thấy sản phẩm cho "<strong>${v}</strong>"</span>
+              <span>Không tìm thấy sản phẩm cho "<strong>${T}</strong>"</span>
             </div>
-          `):(p=H.slice(0,5),m=-1,s.innerHTML=`
+          `):(d=q.slice(0,5),m=-1,s.innerHTML=`
           <div class="search-header-label">Sản phẩm gợi ý</div>
-          ${p.map((l,T)=>`
-            <div class="search-item" data-id="${l.id}" data-cat="${l.cat}" data-idx="${T}">
-              <span class="search-item-icon">${k(l.cat)}</span>
+          ${d.map((k,D)=>`
+            <div class="search-item" data-id="${k.id}" data-cat="${k.cat}" data-idx="${D}">
+              <span class="search-item-icon">${x(k.cat)}</span>
               <div class="search-item-details">
-                <span class="search-item-name">${l.name}</span>
-                <span class="search-item-cat">${l.badge?`<span class="search-badge">${l.badge}</span>`:""} ${A(l.cat)}</span>
+                <span class="search-item-name">${k.name}</span>
+                <span class="search-item-cat">${k.badge?`<span class="search-badge">${k.badge}</span>`:""} ${V(k.cat)}</span>
               </div>
-              <span class="search-item-price">Liên hệ</span>
+              <span class="search-item-price">${B(k.price)}</span>
             </div>
           `).join("")}
-        `),s.querySelectorAll(".search-item").forEach(l=>{l.addEventListener("mousedown",T=>{T.preventDefault();const D=l.dataset.id,V=l.dataset.cat;D&&V&&B(V,D)})})},B=(o,v)=>{s.classList.remove("show"),i.blur(),x(`/san-pham/${o}/${v}`)},N=()=>{if(m>=0&&p[m]){const l=p[m];B(l.cat,l.id);return}const o=i.value.trim();if(!o){p.length>0&&B(p[0].cat,p[0].id);return}const v=nt(o);v.length>0?B(v[0].cat,v[0].id):X(`Không tìm thấy sản phẩm phù hợp với "${o}"`)};i.addEventListener("focus",()=>{O(i.value),s.classList.add("show")}),i.addEventListener("input",()=>{O(i.value),s.classList.add("show")}),i.addEventListener("keydown",o=>{const v=s.querySelectorAll(".search-item");o.key==="ArrowDown"?(o.preventDefault(),v.length>0&&(m=(m+1)%v.length,d(v))):o.key==="ArrowUp"?(o.preventDefault(),v.length>0&&(m=(m-1+v.length)%v.length,d(v))):o.key==="Enter"?(o.preventDefault(),N()):o.key==="Escape"&&s.classList.remove("show")});const d=o=>{o.forEach((v,l)=>{v.classList.toggle("search-item--active",l===m),l===m&&v.scrollIntoView({block:"nearest"})})};a&&a.addEventListener("click",o=>{o.preventDefault(),N()}),document.addEventListener("click",o=>{!i.contains(o.target)&&!s.contains(o.target)&&!(a!=null&&a.contains(o.target))&&s.classList.remove("show")})}const h=document.getElementById("back-to-top");window.addEventListener("scroll",()=>{h&&h.classList.toggle("visible",window.scrollY>300)}),h&&(h.onclick=()=>window.scrollTo({top:0,behavior:"smooth"}));const c=document.getElementById("menu-home");c&&c.addEventListener("click",p=>{p.preventDefault(),x("/")});const u=document.getElementById("menu-about");u&&u.addEventListener("click",p=>{p.preventDefault(),x("/ve-ondata")});const r=document.getElementById("menu-products");r&&r.addEventListener("click",p=>{p.preventDefault(),x("/san-pham/all")});const b=document.getElementById("menu-news");b&&b.addEventListener("click",p=>{p.preventDefault(),x("/tin-tuc")});const y=document.getElementById("menu-contact");y&&y.addEventListener("click",p=>{p.preventDefault(),x("/lien-he")});const f=document.getElementById("menu-support");f&&f.addEventListener("click",p=>{p.preventDefault(),x("/ho-tro")});const g=document.getElementById("cart-badge");g&&(g.textContent=mt)}const dt={title:"Ondata Việt Nam – Hiệu Năng Vượt Trội Cho Mọi Nhu Cầu",description:"Ondata Việt Nam - Máy tính xách tay, máy tính để bàn, màn hình, linh kiện và phụ kiện công nghệ chính hãng Onda."};function Cn(t){var i,s,a;document.title=((i=t==null?void 0:t.seo)==null?void 0:i.title)||dt.title;const n=document.querySelector('meta[name="description"]');n&&n.setAttribute("content",((s=t==null?void 0:t.seo)==null?void 0:s.description)||dt.description);let e=document.querySelector('meta[name="keywords"]');(a=t==null?void 0:t.seo)!=null&&a.keywords?(e||(e=document.createElement("meta"),e.setAttribute("name","keywords"),document.head.appendChild(e)),e.setAttribute("content",t.seo.keywords)):e&&e.remove()}function j(){var y,f,g,p,m,k;const t=document.querySelector("#app");if(!t)return;const n=bn(),e=n.page==="home",i=n.page==="about",s=n.page==="catalog",a=n.page==="detail",h=n.page==="news",c=n.page==="contact",u=n.page==="support",r=n.page==="admin";if(document.body.classList.add("theme-onda-dark"),r){document.title="Quản trị sản phẩm | Ondata",t.innerHTML=gn(),un();return}let b=null;a&&(b=pt(n.id)),Cn(a?b:null),t.innerHTML=`
-    ${vt(mt)}
+        `),s.querySelectorAll(".search-item").forEach(k=>{k.addEventListener("mousedown",D=>{D.preventDefault();const U=k.dataset.id,_=k.dataset.cat;U&&_&&M(_,U)})})},M=(y,T)=>{s.classList.remove("show"),i.blur(),A(`/san-pham/${y}/${T}`)},Q=()=>{if(m>=0&&d[m]){const k=d[m];M(k.cat,k.id);return}const y=i.value.trim();if(!y){d.length>0&&M(d[0].cat,d[0].id);return}const T=xt(y);T.length>0?M(T[0].cat,T[0].id):W(`Không tìm thấy sản phẩm phù hợp với "${y}"`)};i.addEventListener("focus",()=>{L(i.value),s.classList.add("show")}),i.addEventListener("input",()=>{L(i.value),s.classList.add("show")}),i.addEventListener("keydown",y=>{const T=s.querySelectorAll(".search-item");y.key==="ArrowDown"?(y.preventDefault(),T.length>0&&(m=(m+1)%T.length,X(T))):y.key==="ArrowUp"?(y.preventDefault(),T.length>0&&(m=(m-1+T.length)%T.length,X(T))):y.key==="Enter"?(y.preventDefault(),Q()):y.key==="Escape"&&s.classList.remove("show")});const X=y=>{y.forEach((T,k)=>{T.classList.toggle("search-item--active",k===m),k===m&&T.scrollIntoView({block:"nearest"})})};a&&a.addEventListener("click",y=>{y.preventDefault(),Q()}),document.addEventListener("click",y=>{!i.contains(y.target)&&!s.contains(y.target)&&!(a!=null&&a.contains(y.target))&&s.classList.remove("show")})}const c=document.getElementById("back-to-top");window.addEventListener("scroll",()=>{c&&c.classList.toggle("visible",window.scrollY>300)}),c&&(c.onclick=()=>window.scrollTo({top:0,behavior:"smooth"}));const h=document.getElementById("menu-home");h&&h.addEventListener("click",d=>{d.preventDefault(),A("/")});const v=document.getElementById("menu-about");v&&v.addEventListener("click",d=>{d.preventDefault(),A("/ve-ondata")});const o=document.getElementById("menu-products");o&&o.addEventListener("click",d=>{d.preventDefault(),A("/san-pham/all")});const f=document.getElementById("menu-news");f&&f.addEventListener("click",d=>{d.preventDefault(),A("/tin-tuc")});const u=document.getElementById("menu-contact");u&&u.addEventListener("click",d=>{d.preventDefault(),A("/lien-he")});const p=document.getElementById("menu-support");p&&p.addEventListener("click",d=>{d.preventDefault(),A("/ho-tro")});const r=document.getElementById("cart-badge");r&&(r.textContent=nt)}const St={title:"Ondata Việt Nam – Hiệu Năng Vượt Trội Cho Mọi Nhu Cầu",description:"Ondata Việt Nam - Máy tính xách tay, máy tính để bàn, màn hình, linh kiện và phụ kiện công nghệ chính hãng Onda."};function re(t){var i,s,a;document.title=((i=t==null?void 0:t.seo)==null?void 0:i.title)||St.title;const n=document.querySelector('meta[name="description"]');n&&n.setAttribute("content",((s=t==null?void 0:t.seo)==null?void 0:s.description)||St.description);let e=document.querySelector('meta[name="keywords"]');(a=t==null?void 0:t.seo)!=null&&a.keywords?(e||(e=document.createElement("meta"),e.setAttribute("name","keywords"),document.head.appendChild(e)),e.setAttribute("content",t.seo.keywords)):e&&e.remove()}async function S(){var r,d,m,x,V,L;const t=document.querySelector("#app");if(!t)return;nt=ft();const n=te(),e=n.page==="home",i=n.page==="about",s=n.page==="catalog",a=n.page==="detail",c=n.page==="news",h=n.page==="contact",v=n.page==="support",o=n.page==="cart",f=n.page==="checkout",u=n.page==="admin";if((o||f||s||a)&&await bt(),document.body.classList.add("theme-onda-dark"),u){document.title="Quản trị sản phẩm | Ondata",t.innerHTML=Pn(),Gn();return}let p=null;a&&(p=ct(n.id)),re(a?p:null),t.innerHTML=`
+    ${jt(nt)}
     <main id="main-content">
-      ${e?fn():""}
-      ${i?Zt():""}
-      ${s?wn(n.cat):""}
-      ${a?Vt(b):""}
-      ${h?Gt(rt):""}
-      ${c?zt():""}
-      ${u?Yt(n.sub):""}
+      ${e?ne():""}
+      ${i?Hn():""}
+      ${s?oe(n.cat):""}
+      ${a?dn(p):""}
+      ${c?un(Mt):""}
+      ${h?vn():""}
+      ${v?Cn(n.sub):""}
+      ${o?Yn():""}
+      ${f?window.location.pathname.replace(/\/+$/,"")==="/dat-hang/thanh-cong"&&pt?Jn(pt):Zn():""}
     </main>
-    ${Ht()}
-    ${Jt()}
+    ${Zt()}
+    ${$n()}
     <button class="back-to-top" id="back-to-top" aria-label="Lên đầu trang">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
     </button>
-  `,window.scrollTo({top:0}),Tn(),tn(),e&&yn(),s&&xn(n.cat),a&&kn(b),h&&Rt(A=>{rt=A,j()}),c&&Kt(X),u&&_t(n.sub,X),(y=document.getElementById("menu-home"))==null||y.classList.toggle("active",e),(f=document.getElementById("menu-about"))==null||f.classList.toggle("active",i),(g=document.getElementById("menu-products"))==null||g.classList.toggle("active",s||a),(p=document.getElementById("menu-news"))==null||p.classList.toggle("active",h),(m=document.getElementById("menu-contact"))==null||m.classList.toggle("active",c),(k=document.getElementById("menu-support"))==null||k.classList.toggle("active",u)}window.addEventListener("popstate",j);window.addEventListener("hashchange",j);document.addEventListener("click",t=>{const n=t.target.closest("a");if(!n)return;const e=n.getAttribute("href");if(e){if(e.startsWith("#")&&!e.startsWith("#/")){const i=document.querySelector(e);i&&(t.preventDefault(),i.scrollIntoView({behavior:"smooth"}));return}if(e.startsWith("/")&&!e.startsWith("//")){t.preventDefault(),x(e);return}if(e.startsWith("#/")){t.preventDefault(),x(e.slice(1));return}}});rn().finally(j);
+  `,window.scrollTo({top:0}),le(),Bn(),e&&ee(),s&&he(n.cat),a&&ce(p),c&&mn(M=>{Mt=M,S()}),h&&bn(W),v&&An(n.sub,W),o&&se(),f&&ae(),(r=document.getElementById("menu-home"))==null||r.classList.toggle("active",e),(d=document.getElementById("menu-about"))==null||d.classList.toggle("active",i),(m=document.getElementById("menu-products"))==null||m.classList.toggle("active",s||a),(x=document.getElementById("menu-news"))==null||x.classList.toggle("active",c),(V=document.getElementById("menu-contact"))==null||V.classList.toggle("active",h),(L=document.getElementById("menu-support"))==null||L.classList.toggle("active",v)}window.addEventListener("popstate",S);window.addEventListener("hashchange",S);document.addEventListener("click",t=>{const n=t.target.closest("a");if(!n)return;const e=n.getAttribute("href");if(e){if(e.startsWith("#")&&!e.startsWith("#/")){const i=document.querySelector(e);i&&(t.preventDefault(),i.scrollIntoView({behavior:"smooth"}));return}if(e.startsWith("/")&&!e.startsWith("//")){t.preventDefault(),A(e);return}if(e.startsWith("#/")){t.preventDefault(),A(e.slice(1));return}}});bt().finally(S);

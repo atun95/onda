@@ -1,4 +1,4 @@
-import { PRODUCTS, CATEGORIES_LIST } from '../data/products.js';
+import { PRODUCTS, CATEGORIES_LIST, formatPrice } from '../data/products.js';
 
 function getDeviceSvg(cat, name) {
   switch (cat) {
@@ -109,7 +109,7 @@ export function renderHomeFeatured() {
             ${p.name} <span class="product-ext-icon">↗</span>
           </h3>
           <div class="product-pricing">
-            <span class="current-price" style="color:#527d24;">Liên hệ</span>
+            <span class="current-price" style="color:#527d24;">${formatPrice(p.price)}</span>
           </div>
           <div class="product-stars-row">
             <span class="stars-gold">${'★'.repeat(Math.floor(p.stars))}${p.stars % 1 >= 0.5 ? '½' : ''}</span>

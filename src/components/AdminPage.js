@@ -1,5 +1,5 @@
 import { CATEGORIES_LIST } from '../data/products.js';
-import { applyCatalogRows, categoryName, makeProductId, readSpecBlocks } from '../data/catalogStore.js';
+import { applyCatalogRows, categoryName, detailToEditorHtml, makeProductId, readSpecBlocks, sanitizeDetailHtml } from '../data/catalogStore.js';
 
 const TOKEN_KEY = 'ondata-admin-token';
 const EMPTY_FORM = {
@@ -12,6 +12,7 @@ const EMPTY_FORM = {
   shortDesc: '',
   detail: '',
   images: [],
+  price: 0,
 };
 
 function escapeHtml(value) {
@@ -122,6 +123,18 @@ async function paintDashboard(root, token) {
   let notice = '';
   let section = 'visible';
   let listCategory = 'all';
+  let orders = [];
+  const isOrderSection = () => section === 'orders-new' || section === 'orders-done';
+  const orderStatus = (order) => (order?.status === 'done' ? 'done' : 'new');
+
+  const loadOrders = async () => {
+    try {
+      const data = await api('/api/orders.php', { headers: authHeaders(token) });
+      orders = Array.isArray(data.orders) ? data.orders : [];
+    } catch {
+      orders = [];
+    }
+  };
 
   const draw = () => {
     const sorted = [...rows].sort((a, b) => Number(a.stt) - Number(b.stt) || a.name.localeCompare(b.name, 'vi'));
@@ -135,6 +148,34 @@ async function paintDashboard(root, token) {
       category.id,
       sourceRows.filter((row) => row.category === category.id).length,
     ]));
+    const newOrders = orders.filter((order) => orderStatus(order) === 'new');
+    const doneOrders = orders.filter((order) => orderStatus(order) === 'done');
+    const shownOrders = section === 'orders-done' ? doneOrders : newOrders;
+    const renderOrders = (list, emptyText, actionLabel, nextStatus) => (list.length ? `<ul class="admin-order-list">${list.map((order) => `
+                <li class="admin-order">
+                  <div>
+                    <strong>${escapeHtml(order.code)}</strong>
+                    <span>${escapeHtml(formatOrderTime(order.createdAt))}</span>
+                  </div>
+                  <p>Họ và tên: ${escapeHtml(order.name)}</p>
+                  <p>Số điện thoại: ${escapeHtml(order.phone)}</p>
+                  <p>Địa chỉ nhận hàng: ${escapeHtml(order.address)}</p>
+                  ${order.note ? `<p>Ghi chú: ${escapeHtml(order.note)}</p>` : ''}
+                  <ul>
+                    ${(order.items || []).map((item) => `
+                      <li>
+                        <p>${escapeHtml(item.name)}</p>
+                        <p>Số lượng: ${Number(item.qty) || 0}</p>
+                      </li>
+                    `).join('')}
+                  </ul>
+                  <p>Phí giao hàng: ${escapeHtml(order.shippingNote || (Number(order.total) >= 1000000 ? 'Miễn phí' : 'Chờ xác nhận'))}</p>
+                  <strong>Tổng cộng: ${Number(order.total || 0).toLocaleString('vi-VN')}đ</strong>
+                  <div class="admin-row-actions">
+                    <button type="button" data-order-status="${escapeHtml(order.code)}" data-next-status="${nextStatus}">${actionLabel}</button>
+                  </div>
+                </li>
+              `).join('')}</ul>` : `<p class="admin-empty">${emptyText}</p>`);
     const listEmptyText = section === 'hidden'
       ? (listCategory === 'all'
         ? 'Chưa có sản phẩm đang ẩn.'
@@ -151,7 +192,7 @@ async function paintDashboard(root, token) {
         </div>
         <div class="admin-list-copy">
           <strong>${escapeHtml(row.name)}</strong>
-          <span>${escapeHtml(categoryName(row.category))}</span>
+          <span>${escapeHtml(categoryName(row.category))} · ${Number(row.price) > 0 ? `${Number(row.price).toLocaleString('vi-VN')}đ` : 'Liên hệ'}</span>
         </div>
         <div class="admin-row-actions">
           <button type="button" data-edit="${escapeHtml(row.id)}">Sửa</button>
@@ -178,6 +219,14 @@ async function paintDashboard(root, token) {
             <button type="button" class="admin-nav-item ${section === 'add' ? 'admin-nav-item--active' : ''}" data-section="add">
               <span>Thêm sản phẩm mới</span>
             </button>
+            <button type="button" class="admin-nav-item ${section === 'orders-new' ? 'admin-nav-item--active' : ''}" data-section="orders-new">
+              <span>Đơn mới</span>
+              <em>${newOrders.length}</em>
+            </button>
+            <button type="button" class="admin-nav-item ${section === 'orders-done' ? 'admin-nav-item--active' : ''}" data-section="orders-done">
+              <span>Đơn đã xử lý</span>
+              <em>${doneOrders.length}</em>
+            </button>
           </nav>
           <div class="admin-side-actions">
             <a class="admin-link" href="/">Xem website</a>
@@ -188,13 +237,19 @@ async function paintDashboard(root, token) {
           <header class="admin-top">
             <div>
               <p class="admin-kicker">Danh mục sản phẩm</p>
-              <h1>${section === 'add' ? (formState.id ? 'Sửa sản phẩm' : 'Thêm sản phẩm mới') : section === 'hidden' ? 'Sản phẩm đang ẩn' : 'Sản phẩm đang hiển thị'}</h1>
+              <h1>${section === 'add' ? (formState.id ? 'Sửa sản phẩm' : 'Thêm sản phẩm mới') : section === 'orders-new' ? 'Đơn mới' : section === 'orders-done' ? 'Đơn đã xử lý' : section === 'hidden' ? 'Sản phẩm đang ẩn' : 'Sản phẩm đang hiển thị'}</h1>
             </div>
             <div class="admin-stat">${visibleRows.length} đang hiện · ${hiddenRows.length} đang ẩn</div>
           </header>
           ${notice ? `<p class="admin-alert ${notice.ok ? 'admin-alert--ok' : ''}">${escapeHtml(notice.text)}</p>` : ''}
           <div class="admin-workspace">
-            ${section === 'add' ? `
+            ${isOrderSection() ? `
+            <div class="admin-card">
+              ${section === 'orders-done'
+                ? renderOrders(shownOrders, 'Chưa có đơn đã xử lý.', 'Chuyển về đơn mới', 'new')
+                : renderOrders(shownOrders, 'Chưa có đơn mới.', 'Đã xử lý', 'done')}
+            </div>
+            ` : section === 'add' ? `
             <form class="admin-card admin-pd" id="admin-product-form">
               <div class="admin-pd-grid">
                 <div class="admin-pd-gallery">
@@ -229,7 +284,11 @@ async function paintDashboard(root, token) {
                   <label class="admin-pd-title">Tên sản phẩm
                     <input name="name" required value="${escapeHtml(formState.name)}" placeholder="Màn hình ONDATA ...">
                   </label>
-                  <p class="admin-pd-price">Liên hệ</p>
+                  <label>Giá bán (đồng)
+                    <input name="price" inputmode="numeric" value="${Number(formState.price) > 0 ? escapeHtml(String(formState.price)) : ''}" placeholder="Ví dụ 2590000">
+                  </label>
+                  <p class="admin-hint">Để trống hoặc 0 thì website hiện Liên hệ và không cho thêm vào giỏ.</p>
+                  <p class="admin-pd-price">${Number(formState.price) > 0 ? `${Number(formState.price).toLocaleString('vi-VN')}đ` : 'Liên hệ'}</p>
                   <div class="admin-spec-table admin-highlights">
                     ${rowsOrBlank(readSpecBlocks(formState.specs).highlights).map((pair) => `
                       <div class="admin-spec-row">
@@ -246,7 +305,17 @@ async function paintDashboard(root, token) {
               <section class="admin-section">
                 <h3>Thông tin chi tiết</h3>
                 <label>Mô tả ngắn<textarea name="shortDesc" rows="3">${escapeHtml(formState.shortDesc)}</textarea></label>
-                <label>Mô tả chi tiết<textarea name="detail" rows="8" placeholder="Xuống dòng để tách đoạn. Một dòng trống để tách đoạn mới.">${escapeHtml(formState.detail)}</textarea></label>
+                <div class="admin-editor">
+                  <p class="admin-editor-label">Mô tả chi tiết</p>
+                  <div class="admin-editor-toolbar">
+                    <button type="button" data-editor="h2">Tiêu đề lớn</button>
+                    <button type="button" data-editor="h3">Tiêu đề nhỏ</button>
+                    <button type="button" data-editor="bold">Chữ đậm</button>
+                    <button type="button" data-editor="ul">Danh sách</button>
+                    <button type="button" data-editor="p">Đoạn văn</button>
+                  </div>
+                  <div id="admin-detail-editor" class="admin-editor-body" contenteditable="true" role="textbox" aria-label="Mô tả chi tiết">${detailToEditorHtml(formState.detail)}</div>
+                </div>
               </section>
 
               <section class="admin-section">
@@ -300,9 +369,10 @@ async function paintDashboard(root, token) {
     `;
 
     root.querySelectorAll('[data-section]').forEach((button) => {
-      button.addEventListener('click', () => {
+      button.addEventListener('click', async () => {
         section = button.dataset.section;
         if (section === 'add') formState = { ...EMPTY_FORM, stt: nextStt(rows) };
+        if (section === 'orders-new' || section === 'orders-done') await loadOrders();
         notice = '';
         draw();
       });
@@ -316,6 +386,35 @@ async function paintDashboard(root, token) {
     root.querySelector('#admin-logout').addEventListener('click', () => {
       sessionStorage.removeItem(TOKEN_KEY);
       paintLogin(root);
+    });
+    root.querySelectorAll('[data-order-status]').forEach((button) => {
+      button.addEventListener('click', async () => {
+        button.disabled = true;
+        try {
+          const saved = await api('/api/orders.php', {
+            method: 'POST',
+            headers: authHeaders(token),
+            body: JSON.stringify({
+              code: button.dataset.orderStatus,
+              status: button.dataset.nextStatus,
+            }),
+          });
+          orders = Array.isArray(saved.orders) ? saved.orders : orders;
+          notice = {
+            ok: true,
+            text: button.dataset.nextStatus === 'done' ? 'Đã chuyển sang đơn đã xử lý.' : 'Đã chuyển về đơn mới.',
+          };
+          draw();
+        } catch (error) {
+          if (error.status === 401) {
+            sessionStorage.removeItem(TOKEN_KEY);
+            paintLogin(root, error.message);
+            return;
+          }
+          notice = { ok: false, text: error.message };
+          draw();
+        }
+      });
     });
     root.querySelector('#admin-image-input')?.addEventListener('change', async (event) => {
       const files = [...event.target.files];
@@ -374,6 +473,7 @@ async function paintDashboard(root, token) {
         draw();
       });
     });
+    initDetailEditor(root);
     root.querySelector('#admin-reset')?.addEventListener('click', () => {
       formState = { ...EMPTY_FORM, stt: nextStt(rows) };
       notice = '';
@@ -393,10 +493,16 @@ async function paintDashboard(root, token) {
         specs: current.specs,
         notes: form.notes.value,
         shortDesc: form.shortDesc.value,
-        detail: form.detail.value,
+        detail: current.detail,
         images: formState.images || [],
         hidden: Boolean(formState.hidden),
+        price: parsePrice(form.price.value),
       };
+      if (draft.price === null) {
+        notice = { ok: false, text: 'Giá bán không hợp lệ.' };
+        draw();
+        return;
+      }
       const next = formState.id
         ? rows.map((row) => (row.id === formState.id ? draft : row))
         : [...rows, draft];
@@ -441,6 +547,7 @@ async function paintDashboard(root, token) {
         formState = {
           ...row,
           images: [...(row.images || [])],
+          price: Number(row.price) || 0,
         };
         notice = '';
         section = 'add';
@@ -506,6 +613,7 @@ async function paintDashboard(root, token) {
     });
   };
 
+  await loadOrders();
   draw();
 }
 
@@ -543,6 +651,27 @@ function readSpecs(root) {
   return writeSpecBlocks({ highlights, rest });
 }
 
+function readDetailEditor(root, fallback) {
+  const editor = root.querySelector('#admin-detail-editor');
+  if (!editor) return fallback;
+  return sanitizeDetailHtml(editor.innerHTML).trim();
+}
+
+function initDetailEditor(root) {
+  const editor = root.querySelector('#admin-detail-editor');
+  if (!editor) return;
+  root.querySelectorAll('[data-editor]').forEach((button) => {
+    button.addEventListener('mousedown', (event) => event.preventDefault());
+    button.addEventListener('click', () => {
+      editor.focus();
+      const action = button.dataset.editor;
+      if (action === 'bold') document.execCommand('bold');
+      else if (action === 'ul') document.execCommand('insertUnorderedList');
+      else document.execCommand('formatBlock', false, action);
+    });
+  });
+}
+
 function readForm(root, current) {
   const form = root.querySelector('#admin-product-form');
   if (!form) return current;
@@ -554,8 +683,17 @@ function readForm(root, current) {
     specs,
     notes: form.notes.value,
     shortDesc: form.shortDesc.value,
-    detail: form.detail.value,
+    detail: readDetailEditor(root, current.detail),
+    price: form.price ? form.price.value : current.price,
   };
+}
+
+function parsePrice(value) {
+  const digits = String(value || '').replace(/[^\d]/g, '');
+  if (!digits) return 0;
+  const amount = Number(digits);
+  if (!Number.isFinite(amount) || amount > 500000000) return null;
+  return amount;
 }
 
 function readFile(file) {
@@ -573,6 +711,13 @@ function readFile(file) {
     reader.onerror = () => reject(new Error('Không đọc được ảnh trên máy'));
     reader.readAsDataURL(file);
   });
+}
+
+function formatOrderTime(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return String(value || '');
+  const pad = (part) => String(part).padStart(2, '0');
+  return `${pad(date.getDate())}/${pad(date.getMonth() + 1)}/${date.getFullYear()} ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
 }
 
 function nextStt(rows) {

@@ -192,9 +192,19 @@ function normalizeRows($rows): array
             'detail' => cleanText($row['detail'] ?? '', 100000),
             'images' => array_slice($savedImages, 0, 12),
             'hidden' => !empty($row['hidden']),
+            'price' => normalizePrice($row['price'] ?? 0),
         ];
     }
     return $clean;
+}
+
+function normalizePrice($value): int
+{
+    $amount = (int) round((float) $value);
+    if ($amount < 0 || $amount > 500000000) {
+        return 0;
+    }
+    return $amount;
 }
 
 function saveUploadedImage(string $dataUrl): string

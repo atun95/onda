@@ -304,7 +304,13 @@ export function getProductsByCat(cat) {
 }
 
 export function formatPrice(n) {
-  return 'Liên hệ';
+  const value = Number(n) || 0;
+  if (value <= 0) return 'Liên hệ';
+  return `${value.toLocaleString('vi-VN')}đ`;
+}
+
+export function hasPrice(product) {
+  return Number(product?.price) > 0;
 }
 
 export function replaceProducts(list) {

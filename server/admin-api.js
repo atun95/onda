@@ -81,6 +81,79 @@ function cleanText(value, max) {
   return String(value || '').slice(0, max);
 }
 
+function normalizePrice(value) {
+  const amount = Math.round(Number(value) || 0);
+  if (!Number.isFinite(amount) || amount < 0 || amount > 500000000) return 0;
+  return amount;
+}
+
+function ordersPath(root) {
+  return path.join(root, 'public', 'data', 'orders.json');
+}
+
+function readOrders(root) {
+  const file = ordersPath(root);
+  if (!fs.existsSync(file)) return [];
+  try {
+    const rows = JSON.parse(fs.readFileSync(file, 'utf8'));
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
+function writeOrders(root, orders) {
+  const file = ordersPath(root);
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  const tmp = `${file}.tmp`;
+  fs.writeFileSync(tmp, JSON.stringify(orders, null, 2), 'utf8');
+  fs.renameSync(tmp, file);
+}
+
+function placeOrder(root, body) {
+  const name = cleanText(body.name, 80).trim();
+  const phone = cleanText(body.phone, 20).trim();
+  const address = cleanText(body.address, 300).trim();
+  const note = cleanText(body.note, 500).trim();
+  if (!name) throw new Error('Vui lòng nhập họ tên');
+  if (!phone) throw new Error('Vui lòng nhập số điện thoại');
+  if (!address) throw new Error('Vui lòng nhập địa chỉ nhận hàng');
+  const items = Array.isArray(body.items) ? body.items : [];
+  if (!items.length || items.length > 30) throw new Error('Giỏ hàng không hợp lệ');
+  const catalog = readCatalog(root);
+  const lines = items.map((item) => {
+    const id = cleanText(item?.id, 120).trim();
+    const qty = Math.round(Number(item?.qty) || 0);
+    const product = catalog.find((row) => row.id === id);
+    if (!product || product.hidden) throw new Error('Sản phẩm không còn trên website');
+    const price = normalizePrice(product.price);
+    if (price <= 0) throw new Error('Sản phẩm chưa có giá bán nên chưa đặt hàng được');
+    if (qty < 1 || qty > 99) throw new Error('Số lượng không hợp lệ');
+    return { id, name: product.name, price, qty };
+  });
+  const subtotal = lines.reduce((sum, line) => sum + line.price * line.qty, 0);
+  const freeShip = subtotal >= 1000000;
+  const order = {
+    code: `OD${Date.now().toString().slice(-8)}`,
+    createdAt: new Date().toISOString(),
+    name,
+    phone,
+    address,
+    note,
+    payment: 'cod',
+    items: lines,
+    subtotal,
+    shipping: 0,
+    shippingNote: freeShip ? 'Miễn phí' : 'Chờ xác nhận',
+    status: 'new',
+    total: subtotal,
+  };
+  const orders = readOrders(root);
+  orders.unshift(order);
+  writeOrders(root, orders.slice(0, 500));
+  return order;
+}
+
 function validateRows(rows) {
   if (!Array.isArray(rows) || rows.length > 500) return 'Danh sách sản phẩm không hợp lệ';
   for (const row of rows) {
@@ -99,7 +172,12 @@ export function createAdminApi(root) {
     const session = url === '/api/session.php' || url === '/api/admin/session';
     const upload = url === '/api/upload.php' || url === '/api/admin/upload';
     const catalog = url === '/api/catalog.php' || url === '/api/admin/catalog';
-    if (!login && !session && !upload && !catalog) return next();
+    const order = url === '/api/order.php' || url === '/api/admin/order';
+    const orders = url === '/api/orders.php' || url === '/api/admin/orders';
+    if (url === '/data/orders.json' || url === '/data/.sessions.json') {
+      return send(res, 404, { ok: false, message: 'Không tìm thấy' });
+    }
+    if (!login && !session && !upload && !catalog && !order && !orders) return next();
 
     try {
       if (req.method === 'POST' && login) {
@@ -143,9 +221,43 @@ export function createAdminApi(root) {
           detail: cleanText(row.detail, 100000),
           images: row.images.map((image) => cleanText(image, 500).trim()).filter(Boolean).slice(0, 12),
           hidden: Boolean(row.hidden),
+          price: normalizePrice(row.price),
         }));
         writeCatalog(root, rows);
         return send(res, 200, { ok: true, rows });
+      }
+
+      if (req.method === 'POST' && order) {
+        const body = JSON.parse((await readBody(req, 200000)) || '{}');
+        try {
+          const saved = placeOrder(root, body);
+          return send(res, 200, { ok: true, code: saved.code, total: saved.total, shippingNote: saved.shippingNote });
+        } catch (error) {
+          return send(res, 400, { ok: false, message: error.message || 'Không đặt được hàng' });
+        }
+      }
+
+      if (req.method === 'GET' && orders) {
+        if (!tokens.has(tokenFrom(req))) {
+          return send(res, 401, { ok: false, message: 'Phiên đăng nhập đã hết. Hãy đăng nhập lại.' });
+        }
+        return send(res, 200, { ok: true, orders: readOrders(root) });
+      }
+
+      if (req.method === 'POST' && orders) {
+        if (!tokens.has(tokenFrom(req))) {
+          return send(res, 401, { ok: false, message: 'Phiên đăng nhập đã hết. Hãy đăng nhập lại.' });
+        }
+        const body = JSON.parse((await readBody(req, 20000)) || '{}');
+        const code = cleanText(body.code, 40).trim();
+        const status = body.status === 'done' ? 'done' : body.status === 'new' ? 'new' : '';
+        if (!code || !status) return send(res, 400, { ok: false, message: 'Đơn hàng không hợp lệ' });
+        const list = readOrders(root);
+        const target = list.find((item) => item.code === code);
+        if (!target) return send(res, 404, { ok: false, message: 'Không tìm thấy đơn hàng' });
+        target.status = status;
+        writeOrders(root, list);
+        return send(res, 200, { ok: true, orders: list });
       }
 
       return send(res, 404, { ok: false, message: 'Không tìm thấy' });

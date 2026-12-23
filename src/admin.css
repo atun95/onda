@@ -231,6 +231,74 @@
   border-color: transparent;
 }
 
+.admin-editor {
+  margin-top: 14px;
+}
+
+.admin-editor-label {
+  margin: 0 0 7px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #d5dece;
+}
+
+.admin-editor-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.admin-editor-toolbar button {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  background: transparent;
+  color: #d7e2cf;
+  padding: 8px 12px;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin-editor-body {
+  min-height: 220px;
+  max-height: 480px;
+  overflow: auto;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #0e1211;
+  color: #fff;
+  padding: 14px 16px;
+}
+
+.admin-editor-body:focus {
+  outline: 2px solid rgba(168, 187, 104, 0.45);
+  border-color: transparent;
+}
+
+.admin-editor-body h2 {
+  margin: 0 0 12px;
+  font-size: 1.2rem;
+}
+
+.admin-editor-body h3 {
+  margin: 16px 0 8px;
+  font-size: 1rem;
+}
+
+.admin-editor-body p,
+.admin-editor-body li {
+  margin: 0 0 10px;
+  color: #d5dece;
+  line-height: 1.6;
+}
+
+.admin-editor-body ul {
+  margin: 0 0 12px;
+  padding-left: 1.2rem;
+}
+
 .admin-page textarea {
   resize: vertical;
   line-height: 1.55;
@@ -561,6 +629,52 @@
 .admin-pd-title input {
   font-size: 0.95rem;
   font-weight: 500;
+}
+
+.admin-order-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.admin-order {
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+}
+
+.admin-order > div:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: baseline;
+}
+
+.admin-order > p {
+  margin: 4px 0 0;
+}
+
+.admin-order ul {
+  margin: 8px 0;
+  padding-left: 18px;
+}
+
+.admin-order li p {
+  margin: 0;
+}
+
+.admin-order p,
+.admin-order span,
+.admin-order li {
+  color: #c5d0c7;
+  font-size: 0.88rem;
+}
+
+.admin-order .admin-row-actions {
+  margin-top: 12px;
 }
 
 .admin-pd-price {

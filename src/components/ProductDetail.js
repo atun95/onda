@@ -393,9 +393,9 @@ export function renderProductDetail(product) {
                 ${product.badge ? `<span class="pd-top-badge">${product.badge}</span>` : ''}
               </div>
 
-              <!-- Price section: Liên hệ -->
               <div class="pd-pricing-box">
-                <span class="pd-price" id="pd-price">Liên hệ</span>
+                <span class="pd-price" id="pd-price">${priceStr}</span>
+                ${product.oldPrice > product.price && product.price > 0 ? `<span class="pd-old-price">${oldPriceStr}</span>` : ''}
               </div>
 
               <!-- Key Specs List with Grey Icons -->
@@ -403,8 +403,16 @@ export function renderProductDetail(product) {
                 ${specsHtml}
               </ul>
 
-              <!-- Actions: Liên hệ báo giá & Hotline (k bán lẻ) -->
               <div class="pd-actions-group">
+                ${product.price > 0 ? `
+                <div class="pd-qty-control">
+                  <button type="button" class="pd-qty-btn" id="pd-qty-minus" aria-label="Giảm số lượng">−</button>
+                  <input class="pd-qty-field" id="pd-qty-input" type="number" min="1" max="99" value="1" aria-label="Số lượng">
+                  <button type="button" class="pd-qty-btn" id="pd-qty-plus" aria-label="Tăng số lượng">+</button>
+                </div>
+                <button type="button" class="pd-btn-cart" id="pd-btn-cart">Thêm vào giỏ</button>
+                <button type="button" class="pd-btn-buy" id="pd-btn-buy">Mua ngay</button>
+                ` : `
                 <a href="/lien-he" class="pd-btn-quote" id="pd-btn-quote">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
@@ -418,6 +426,7 @@ export function renderProductDetail(product) {
                   </svg>
                   <span>Hotline: 0867036698</span>
                 </a>
+                `}
               </div>
 
             </div>
@@ -434,8 +443,8 @@ export function renderProductDetail(product) {
               </svg>
             </div>
             <div class="pd-trust-text">
-              <h4 class="pd-trust-title">Miễn phí giao hàng toàn quốc</h4>
-              <p class="pd-trust-sub">Cho đơn hàng từ 1.000.000đ</p>
+              <h4 class="pd-trust-title">Phí giao hàng</h4>
+              <p class="pd-trust-sub">Từ 1.000.000đ miễn phí, dưới mức này chờ xác nhận</p>
             </div>
           </div>
 
@@ -671,7 +680,7 @@ export function initProductDetailInteractions(product, onAddToCart) {
   if (buyBtn) {
     buyBtn.addEventListener('click', () => {
       const qty = parseInt(qtyInput?.value, 10) || 1;
-      if (onAddToCart) onAddToCart(product, qty);
+      if (onAddToCart) onAddToCart(product, qty, true);
     });
   }
 

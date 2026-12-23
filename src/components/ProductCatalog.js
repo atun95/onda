@@ -1,4 +1,4 @@
-import { getProductsByCat, formatPrice } from '../data/products.js';
+import { getProductsByCat, formatPrice, hasPrice } from '../data/products.js';
 import bannerProducts from '../assets/banners/banner-products.jpg';
 
 export function renderProductCatalog(activeCat = 'all', meta = { label: 'Sản phẩm', sub: 'Tất cả sản phẩm chính hãng Ondata' }) {
@@ -44,8 +44,9 @@ export function renderProductCatalog(activeCat = 'all', meta = { label: 'Sản p
           <div class="catalog-product-info">
             <p class="catalog-product-name">${p.name}</p>
             <div class="catalog-product-pricing">
-              <span class="catalog-product-price" style="color:#527d24;">Liên hệ</span>
+              <span class="catalog-product-price" style="color:#527d24;">${formatPrice(p.price)}</span>
             </div>
+            ${hasPrice(p) ? `<button type="button" class="catalog-add-cart" data-add-cart="${p.id}">Thêm giỏ</button>` : ''}
             <div class="catalog-product-stars">
               <span class="stars-gold">${'★'.repeat(Math.floor(p.stars))}${p.stars % 1 >= 0.5 ? '½' : ''}</span>
               <span class="reviews-count">(${p.reviews})</span>
@@ -372,6 +373,15 @@ export function initCatalogInteractions() {
       if (id && cat) {
         window.location.hash = `#/san-pham/${cat}/${id}`;
       }
+    });
+  });
+
+  document.querySelectorAll('[data-add-cart]').forEach((button) => {
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      const id = button.getAttribute('data-add-cart');
+      if (id && typeof window.addProductToCart === 'function') window.addProductToCart(id, 1);
     });
   });
 }

@@ -10,22 +10,46 @@ function escapeHtml(value) {
     .replace(/"/g, '&quot;');
 }
 
-function sanitizeHtml(html) {
-  return String(html)
-    .replace(/<script[\s\S]*?>[\s\S]*?<\/script>/gi, '')
-    .replace(/<iframe[\s\S]*?>[\s\S]*?<\/iframe>/gi, '')
-    .replace(/\son\w+\s*=\s*(['"]).*?\1/gi, '')
-    .replace(/javascript:/gi, '');
+const DETAIL_TAGS = new Set(['H1', 'H2', 'H3', 'P', 'STRONG', 'B', 'EM', 'UL', 'OL', 'LI', 'BR']);
+
+export function sanitizeDetailHtml(html) {
+  const template = document.createElement('template');
+  template.innerHTML = String(html || '');
+  const clean = (node) => {
+    [...node.childNodes].forEach((child) => {
+      if (child.nodeType === Node.TEXT_NODE) return;
+      if (child.nodeType !== Node.ELEMENT_NODE) {
+        child.remove();
+        return;
+      }
+      if (!DETAIL_TAGS.has(child.tagName)) {
+        while (child.firstChild) child.parentNode.insertBefore(child.firstChild, child);
+        child.remove();
+        return;
+      }
+      [...child.attributes].forEach((attr) => {
+        const keepNote = child.tagName === 'P' && attr.name === 'class' && attr.value === 'pd-note';
+        if (!keepNote) child.removeAttribute(attr.name);
+      });
+      clean(child);
+    });
+  };
+  clean(template.content);
+  return template.innerHTML;
 }
 
-function toDetailHtml(detail) {
+export function detailToEditorHtml(detail) {
   const raw = String(detail || '').trim();
   if (!raw) return '';
-  if (/<[a-z][\s\S]*>/i.test(raw)) return sanitizeHtml(raw);
+  if (/<[a-z][\s\S]*>/i.test(raw)) return sanitizeDetailHtml(raw);
   return raw
     .split(/\n{2,}/)
     .map((block) => `<p>${escapeHtml(block).replace(/\n/g, '<br>')}</p>`)
     .join('');
+}
+
+function toDetailHtml(detail) {
+  return detailToEditorHtml(detail);
 }
 
 function splitSpecLine(line) {
@@ -119,7 +143,8 @@ export function rowToProduct(row) {
     name: row.name,
     images,
     badge: 'Mới',
-    price: 0,
+    price: Math.max(0, Math.round(Number(row.price) || 0)),
+    oldPrice: Math.max(0, Math.round(Number(row.oldPrice) || 0)),
     stars: 5,
     reviews: 0,
     seo: {
