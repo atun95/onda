@@ -8,6 +8,18 @@
    5. Chính sách bảo mật
    ============================================================ */
 
+import {
+  renderSubBaoMat,
+  renderSubKhieuNai,
+  renderSubChinhSachGia,
+  renderSubThanhToan,
+  renderSubDoiTra,
+  renderSubVanChuyen,
+  renderSubQuyenNghiaVu,
+} from './PolicyPages.js';
+
+export { renderSubBaoMat };
+
 function supportBanner(src, alt) {
   return `<img class="sp-banner-img" src="${src}" alt="${alt}" />`;
 }
@@ -661,183 +673,6 @@ export function renderSubLienHe() {
 }
 
 /* ═══════════════════════════════════════════════════════
-   6. DETAIL SUBPAGE 5: CHÍNH SÁCH BẢO MẬT
-   ══════════════════════════════════════════════════════ */
-export function renderSubBaoMat() {
-  return `
-    <section class="sp-page" id="sp-sub-page">
-      <div class="sp-detail-container sp-detail-container--policy">
-        <nav class="catalog-breadcrumb sp-breadcrumb">
-          <a href="/">Trang chủ</a>
-          <span class="crumb-sep">›</span>
-          <a href="/ho-tro">Hỗ trợ</a>
-          <span class="crumb-sep">›</span>
-          <span class="crumb-current">Chính sách bảo mật</span>
-        </nav>
-
-        <div class="sp-sub-header">
-          <h1 class="sp-sub-title">Chính sách bảo mật thông tin</h1>
-          <p class="sp-sub-desc">Áp dụng cho khách hàng, đối tác và người truy cập website onda.vn. Trong chính sách này, “ONDATA” hoặc “Công ty” chỉ hoạt động kinh doanh sản phẩm thương hiệu ONDATA tại Việt Nam do Công ty TNHH Máy Tính Xin Chen thực hiện.</p>
-        </div>
-
-        <div class="sp-sub-banner">
-          ${supportBanner('/images/banners/banner-privacy.jpg', 'Chính sách bảo mật')}
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">1. Mục đích và phạm vi áp dụng</h2>
-          <p class="sp-muted">Công ty TNHH Máy Tính Xin Chen (đơn vị nhập khẩu, phân phối và vận hành kinh doanh thương hiệu ONDATA tại Việt Nam) coi việc bảo vệ thông tin cá nhân của khách hàng là trách nhiệm quan trọng. Chính sách này nêu rõ mục đích, phạm vi thu thập, cách sử dụng, thời gian lưu trữ và các biện pháp bảo vệ thông tin cá nhân khi khách hàng truy cập website onda.vn, liên hệ tư vấn, đăng ký làm đại lý hoặc mua sản phẩm ONDATA tại Công ty.</p>
-          <p class="sp-muted">Chính sách được xây dựng phù hợp với quy định của pháp luật Việt Nam về bảo vệ dữ liệu cá nhân, bảo vệ quyền lợi người tiêu dùng và thương mại điện tử.</p>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">2. Mục đích thu thập thông tin</h2>
-          <ul class="sp-checklist">
-            <li><span class="sp-check">✓</span> Tiếp nhận, xử lý đơn hàng, báo giá, hợp đồng; giao hàng và thực hiện bảo hành, đổi trả.</li>
-            <li><span class="sp-check">✓</span> Liên hệ tư vấn sản phẩm, xác nhận thông tin đơn hàng, chăm sóc khách hàng và hỗ trợ kỹ thuật.</li>
-            <li><span class="sp-check">✓</span> Đăng ký, xét duyệt và quản lý đại lý, nhà phân phối.</li>
-            <li><span class="sp-check">✓</span> Gửi thông tin về sản phẩm, chương trình khuyến mại khi khách hàng đồng ý nhận.</li>
-            <li><span class="sp-check">✓</span> Cải thiện chất lượng website, sản phẩm và dịch vụ; phòng ngừa gian lận, bảo đảm an toàn giao dịch.</li>
-            <li><span class="sp-check">✓</span> Thực hiện nghĩa vụ kế toán, thuế và các nghĩa vụ khác theo quy định của pháp luật.</li>
-          </ul>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">3. Phạm vi thông tin thu thập</h2>
-          <div class="sp-table-wrap">
-            <table class="sp-table">
-              <thead>
-                <tr>
-                  <th>Nhóm thông tin</th>
-                  <th>Nội dung</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Thông tin định danh, liên hệ</td>
-                  <td>Họ tên, tên công ty, số điện thoại, email, địa chỉ nhận hàng, địa chỉ xuất hóa đơn.</td>
-                </tr>
-                <tr>
-                  <td>Thông tin giao dịch</td>
-                  <td>Sản phẩm đặt mua, số lượng, giá trị đơn hàng, hình thức thanh toán, lịch sử mua hàng, thông tin bảo hành.</td>
-                </tr>
-                <tr>
-                  <td>Thông tin doanh nghiệp</td>
-                  <td>Dành cho đại lý và khách hàng B2B: tên doanh nghiệp, mã số thuế, người đại diện, thông tin liên hệ phục vụ hợp đồng và hóa đơn.</td>
-                </tr>
-                <tr>
-                  <td>Thông tin kỹ thuật</td>
-                  <td>Địa chỉ IP, loại thiết bị, trình duyệt, thời gian truy cập, cookie nhằm vận hành và cải thiện website.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-          <p class="sp-muted">Công ty không thu thập số thẻ thanh toán của khách hàng. Khi thanh toán chuyển khoản, khách hàng thực hiện trực tiếp qua ngân hàng của mình.</p>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">4. Phạm vi sử dụng và chia sẻ thông tin</h2>
-          <p class="sp-muted">Công ty chỉ sử dụng thông tin cho các mục đích nêu tại mục 2. Công ty không bán, trao đổi hoặc cho thuê thông tin cá nhân của khách hàng cho bên thứ ba. Thông tin chỉ được chia sẻ trong các trường hợp:</p>
-          <ul class="sp-checklist">
-            <li><span class="sp-check">✓</span> Đơn vị vận chuyển, đối tác thanh toán, đơn vị bảo hành được ủy quyền, trong phạm vi cần thiết để thực hiện đơn hàng và dịch vụ; các đơn vị này có nghĩa vụ bảo mật thông tin.</li>
-            <li><span class="sp-check">✓</span> Có sự đồng ý của khách hàng.</li>
-            <li><span class="sp-check">✓</span> Theo yêu cầu bằng văn bản của cơ quan nhà nước có thẩm quyền theo quy định của pháp luật.</li>
-            <li><span class="sp-check">✓</span> Cần thiết để bảo vệ quyền, lợi ích hợp pháp của Công ty hoặc của khách hàng khác trong trường hợp có hành vi vi phạm.</li>
-          </ul>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">5. Thời gian lưu trữ</h2>
-          <p class="sp-muted">Thông tin cá nhân được lưu trữ trong thời gian cần thiết để thực hiện các mục đích nêu trên và theo thời hạn lưu trữ chứng từ kế toán, thuế theo quy định. Khi hết mục đích sử dụng hoặc khi khách hàng yêu cầu hợp lệ, Công ty sẽ xóa hoặc ẩn danh thông tin, trừ trường hợp pháp luật yêu cầu phải lưu giữ.</p>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">6. Biện pháp bảo vệ thông tin</h2>
-          <ul class="sp-checklist">
-            <li><span class="sp-check">✓</span> Dữ liệu được lưu trữ trên hệ thống có kiểm soát truy cập; chỉ nhân viên có nhiệm vụ liên quan mới được tiếp cận.</li>
-            <li><span class="sp-check">✓</span> Nhân viên được yêu cầu cam kết bảo mật thông tin khách hàng.</li>
-            <li><span class="sp-check">✓</span> Áp dụng các biện pháp kỹ thuật phù hợp (mật khẩu, phân quyền, sao lưu dữ liệu, kết nối bảo mật) để phòng ngừa truy cập trái phép, mất mát hoặc thay đổi dữ liệu.</li>
-            <li><span class="sp-check">✓</span> Khi phát hiện sự cố lộ lọt thông tin, Công ty sẽ kịp thời xử lý, thông báo cho khách hàng bị ảnh hưởng và cơ quan có thẩm quyền theo quy định.</li>
-          </ul>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">7. Quyền của khách hàng</h2>
-          <p class="sp-muted">Khách hàng có quyền: được biết về việc xử lý thông tin của mình; đồng ý hoặc không đồng ý, rút lại sự đồng ý; truy cập, xem, chỉnh sửa thông tin; yêu cầu cung cấp, xóa, hạn chế xử lý thông tin; từ chối nhận thông tin quảng cáo; khiếu nại, tố cáo theo quy định của pháp luật.</p>
-          <p class="sp-muted">Để thực hiện các quyền này, khách hàng gửi yêu cầu về email <a href="mailto:nchieu@xinchen.vn" class="sp-inline-link">nchieu@xinchen.vn</a> hoặc gọi hotline <a href="tel:0867036698" class="sp-inline-link">0867036698</a>. Công ty sẽ phản hồi trong thời hạn quy định của pháp luật và không quá 07 ngày làm việc đối với yêu cầu thông thường.</p>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">8. Cookie</h2>
-          <p class="sp-muted">Website có thể sử dụng cookie để ghi nhớ thiết lập của người dùng và thống kê lượng truy cập. Người dùng có thể tắt hoặc xóa cookie trong trình duyệt; việc này có thể làm một số chức năng của website hoạt động không đầy đủ.</p>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">9. Thay đổi chính sách</h2>
-          <p class="sp-muted">Công ty có thể cập nhật chính sách này khi cần thiết. Phiên bản mới được đăng trên website onda.vn và có hiệu lực kể từ thời điểm đăng tải. Việc tiếp tục sử dụng website, dịch vụ sau thời điểm đó được hiểu là khách hàng chấp nhận nội dung cập nhật.</p>
-        </div>
-
-        <div class="sp-block">
-          <h2 class="sp-block-title">Thông tin liên hệ</h2>
-          <div class="sp-table-wrap">
-            <table class="sp-table">
-              <tbody>
-                <tr>
-                  <td>Thương hiệu</td>
-                  <td>ONDATA</td>
-                </tr>
-                <tr>
-                  <td>Đơn vị phân phối</td>
-                  <td>Công ty TNHH Máy Tính Xin Chen (XIN CHEN Computer Company Limited)</td>
-                </tr>
-                <tr>
-                  <td>Trụ sở chính</td>
-                  <td>68 đường Ký Hoà, phường Chợ Lớn, TP. Hồ Chí Minh</td>
-                </tr>
-                <tr>
-                  <td>Văn phòng Hà Nội</td>
-                  <td>167 Louis I, LK34, KĐT mới Hoàng Văn Thụ, Hoàng Mai, Hà Nội</td>
-                </tr>
-                <tr>
-                  <td>Hotline</td>
-                  <td><a href="tel:0867036698" class="sp-inline-link">0867036698</a></td>
-                </tr>
-                <tr>
-                  <td>Phòng Kinh doanh</td>
-                  <td><a href="tel:0916666804" class="sp-inline-link">0916666804</a></td>
-                </tr>
-                <tr>
-                  <td>Email</td>
-                  <td><a href="mailto:nchieu@xinchen.vn" class="sp-inline-link">nchieu@xinchen.vn</a></td>
-                </tr>
-                <tr>
-                  <td>Website</td>
-                  <td><a href="https://onda.vn" class="sp-inline-link" target="_blank" rel="noopener">onda.vn</a></td>
-                </tr>
-                <tr>
-                  <td>Thời gian làm việc</td>
-                  <td>Thứ Hai đến hết sáng Thứ Bảy (8h30 – 12h00 và 13h30 – 18h00)</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        <div class="sp-notice-box sp-notice-box--center">
-          <div>
-            ONDATA VIỆT NAM — đơn vị vận hành: <strong>Công ty TNHH Máy Tính Xin Chen</strong>.
-          </div>
-        </div>
-
-        <div class="sp-back-wrap">
-          <a href="/ho-tro" class="sp-btn-back">← Quay lại danh mục hỗ trợ</a>
-        </div>
-      </div>
-    </section>
-  `;
-}
-
-/* ═══════════════════════════════════════════════════════
    7. MAIN RENDER ROUTER FOR SUPPORT
    ══════════════════════════════════════════════════════ */
 export function renderSupportPage(subRoute = null) {
@@ -848,6 +683,13 @@ export function renderSupportPage(subRoute = null) {
     case 'tra-cuu': return renderSubTraCuu();
     case 'lien-he': return renderSubLienHe();
     case 'bao-mat': return renderSubBaoMat();
+    case 'khieu-nai': return renderSubKhieuNai();
+    case 'chinh-sach-gia': return renderSubChinhSachGia();
+    case 'thanh-toan': return renderSubThanhToan();
+    case 'doi-tra':
+    case 'returns': return renderSubDoiTra();
+    case 'van-chuyen': return renderSubVanChuyen();
+    case 'quyen-va-nghia-vu': return renderSubQuyenNghiaVu();
     default: return renderMainSupportHub();
   }
 }

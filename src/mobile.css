@@ -400,8 +400,15 @@
   }
 
   .footer-col-brand,
+  .footer-col-policy,
   .footer-col-connect {
     grid-column: 1 / -1;
+  }
+
+  .footer-col-policy .footer-link-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
   }
 
   .footer-link-list a {

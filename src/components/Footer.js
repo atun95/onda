@@ -6,14 +6,12 @@ export function renderFooter() {
           <!-- Col 1: Brand -->
           <div class="footer-col-brand">
             <a href="/" class="footer-brand-logo">
-              <img src="/logo tach nen.png" alt="ONDATA" class="footer-logo-img" style="height: 34px; width: auto; filter: brightness(0) invert(1);" />
+              <img src="/logo tach nen.png" alt="ONDATA" class="footer-logo-img" style="height: 34px; width: auto; filter: brightness(0) invert(1); margin-bottom: 14px;" />
             </a>
-            <p style="color: #9aa89b; font-size: 0.88rem; margin-top: 12px; line-height: 1.6;">
-              Thương hiệu công nghệ tiên phong cung cấp giải pháp máy tính All-in-one, màn hình và linh kiện phần cứng chính hãng tại Việt Nam.
-            </p>
-            <div style="margin-top: 10px; font-size: 0.84rem; color: #b5c2b6; line-height: 1.6;">
-              <p>167 Louis I, LK34, KĐT mới Hoàng Văn Thụ, Hoàng Mai</p>
-              <p>Hotline: <a href="tel:0867036698" style="color: #a8bb68; font-weight: 600;">0867036698</a></p>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 0.84rem; color: #b5c2b6; line-height: 1.55;">
+              <p style="color: #e2e8f0; font-weight: 600;">Công Ty TNHH Máy Tính Xin Chen GPKD số 0319656332 do Sở Tài Chính Thành Phố Hồ Chí Minh cấp ngày 29/07/2026</p>
+              <p>Địa chỉ trụ sở: 68 Đường Ký Hoà, Phường Chợ Lớn, Thành phố Hồ Chí Minh, Việt Nam</p>
+              <p>Số điện thoại: <a href="tel:0867036698" style="color: #a8bb68; font-weight: 600;">0867036698</a></p>
               <p>Email: <a href="mailto:nchieu@xinchen.vn" style="color: #a8bb68;">nchieu@xinchen.vn</a></p>
             </div>
           </div>
@@ -43,7 +41,22 @@ export function renderFooter() {
             </ul>
           </div>
 
-          <!-- Col 4: Kết nối với Ondata & Đăng ký nhận tin -->
+          <!-- Col 4: Chính sách -->
+          <div class="footer-col-nav footer-col-policy">
+            <h4 class="footer-col-heading">Chính sách</h4>
+            <ul class="footer-link-list">
+              <li><a href="/ho-tro/bao-mat">Chính sách bảo mật</a></li>
+              <li><a href="/ho-tro/khieu-nai">Chính sách xử lý khiếu nại</a></li>
+              <li><a href="/ho-tro/chinh-sach-gia">Chính sách giá</a></li>
+              <li><a href="/ho-tro/thanh-toan">Chính sách thanh toán</a></li>
+              <li><a href="/ho-tro/doi-tra">Chính sách đổi trả và hoàn tiền</a></li>
+              <li><a href="/ho-tro/van-chuyen">Chính sách vận chuyển</a></li>
+              <li><a href="/ho-tro/quyen-va-nghia-vu">Quyền và nghĩa vụ các bên</a></li>
+              <li><a href="#">Các điều kiện hàng hóa</a></li>
+            </ul>
+          </div>
+
+          <!-- Col 5: Kết nối với Ondata & Đăng ký nhận tin -->
           <div class="footer-col-connect">
             <h4 class="footer-col-heading">Kết nối với Ondata</h4>
             <div class="social-links-row">

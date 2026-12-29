@@ -1116,8 +1116,9 @@ input {
 
 .footer-main-grid {
   display: grid;
-  grid-template-columns: 1.3fr 1fr 1fr 1.4fr;
-  gap: 36px;
+  grid-template-columns: 1.5fr 0.85fr 0.95fr 1.15fr 1.25fr;
+  gap: 28px;
+  align-items: start;
   padding-bottom: 36px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
@@ -1206,6 +1207,8 @@ input {
 
 .newsletter-form input {
   flex: 1;
+  min-width: 0;
+  width: 100%;
   border: none;
   background: transparent;
   font-size: 0.85rem;
@@ -1222,7 +1225,9 @@ input {
   color: #0c150e;
   font-size: 0.85rem;
   font-weight: 700;
-  padding: 7px 16px;
+  padding: 7px 14px;
+  white-space: nowrap;
+  flex-shrink: 0;
   border-radius: var(--radius-full);
   transition: var(--transition);
 }
@@ -1335,6 +1340,10 @@ input {
 
   .footer-main-grid {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-col-brand {
+    grid-column: 1 / -1;
   }
 }
 
@@ -2358,10 +2367,17 @@ input {
 .pd-pricing-box {
   display: flex;
   align-items: baseline;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 10px 14px;
   padding-bottom: 20px;
   margin-bottom: 24px;
   border-bottom: 1px solid var(--border);
+}
+
+.pd-vat-note {
+  font-size: 0.85rem;
+  color: #64748b;
+  font-weight: 500;
 }
 
 .pd-price {

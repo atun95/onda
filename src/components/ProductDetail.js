@@ -396,6 +396,7 @@ export function renderProductDetail(product) {
               <div class="pd-pricing-box">
                 <span class="pd-price" id="pd-price">${priceStr}</span>
                 ${product.oldPrice > product.price && product.price > 0 ? `<span class="pd-old-price">${oldPriceStr}</span>` : ''}
+                ${product.price > 0 ? `<span class="pd-vat-note">(Đã bao gồm VAT)</span>` : ''}
               </div>
 
               <!-- Key Specs List with Grey Icons -->
